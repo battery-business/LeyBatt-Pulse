@@ -1,5 +1,197 @@
 [
  {
+  "id": "n300",
+  "date": "2026-11-28",
+  "day": "28 Nov",
+  "headline": "Haryana puts 100 nine-metre electric buses on 20 Gurugram routes under PM e-Bus Sewa and opens a ₹17 crore e-bus depot; 450 smaller e-buses are planned for seven more cities",
+  "seg": "CVs",
+  "so": "100 more PM e-Bus Sewa buses in Gurugram and 450 planned across Haryana: a steady pipeline for nine-metre city e-buses and their packs.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "policy",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "100 e-buses deployed",
+  "direction": "up",
+  "source": "The Tribune",
+  "url": "https://www.tribuneindia.com/news/haryana/haryana-cm-flags-off-100-e-buses-in-gurugram",
+  "sources": "The Tribune · NationPress",
+  "source2": "NationPress",
+  "url2": "https://www.nationpress.com/all/gurugram-gets-100-e-buses-fleet-hits-250"
+ },
+ {
+  "id": "n301",
+  "date": "2026-11-26",
+  "day": "26 Nov",
+  "headline": "Odisha will add 400 electric buses under PM e-Bus Sewa in Bhubaneswar, Cuttack, Rourkela, Sambalpur and Berhampur, on top of the 440 that state operator CRUT already runs in six cities",
+  "seg": "CVs",
+  "so": "400 more e-buses planned for five Odisha cities: another state pipeline of city e-bus orders under PM e-Bus Sewa.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "400 e-buses planned",
+  "direction": "up",
+  "source": "OmmCom News",
+  "url": "https://ommcomnews.com/odisha-news/odisha-to-add-400-more-e-buses-under-pm-e-bus-sewa-scheme/",
+  "sources": "OmmCom News · NationPress",
+  "source2": "NationPress",
+  "url2": "https://www.nationpress.com/national/majhi-400-e-buses-for-odisha-cities"
+ },
+ {
+  "id": "n302",
+  "date": "2026-11-27",
+  "day": "27 Nov",
+  "headline": "MAN delivers 21 Lion's City 18 E articulated electric buses to Nuremberg operator VAG, each carrying 712 kWh in eight packs built at MAN's Nuremberg plant, for up to 480 km of range",
+  "seg": "CVs",
+  "so": "Articulated city e-buses now carry about 700 kWh for some 480 km: a reference point for pack size on long city-bus duty cycles.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "712 kWh bus packs",
+  "direction": "flat",
+  "source": "Sustainable Bus",
+  "url": "https://www.sustainable-bus.com/electric-bus/man-vag-nuremberg-delivery-electric-buses/",
+  "sources": "Sustainable Bus"
+ },
+ {
+  "id": "n303",
+  "date": "2026-11-27",
+  "day": "27 Nov",
+  "headline": "SECI moves online bids for its 800 MW / 3,200 MWh four-hour standalone storage tender (ESS-IV) to 3 Dec, with bids opening on 8 Dec, in its third amendment",
+  "seg": "BESS",
+  "so": "SECI's 3.2 GWh storage auction slips again: cell and container orders from it come a little later.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 0
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "Bids moved to 3 Dec",
+  "direction": "flat",
+  "source": "Saur Energy",
+  "url": "https://www.saurenergy.com/solar-energy-news/seci-extends-bidding-deadline-for-800-mw3200-mwh-standalone-bess-tender-12844723",
+  "sources": "Saur Energy"
+ },
+ {
+  "id": "n304",
+  "date": "2026-11-26",
+  "day": "26 Nov",
+  "headline": "Zhejiang Xingchen Xinneng ranks Hithium, CORNEX and CALB first to third for its 10 GWh LFP storage-cell framework for 2027: 5 GWh of 314 Ah cells and 5 GWh of 587 Ah-plus cells, with prices left to final contracts",
+  "seg": "Batteries",
+  "so": "A 10 GWh cell framework split evenly between 314 Ah and 587 Ah-plus cells: the larger storage format is reaching volume orders.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Cell makers & competitors",
+  "effect": "587 Ah cells win volume",
+  "direction": "flat",
+  "source": "EnergyTrend",
+  "url": "https://www.energytrend.com/news/20261126-52620.html",
+  "sources": "EnergyTrend · OFweek",
+  "source2": "OFweek",
+  "url2": "https://mp.ofweek.com/libattery/a556714728697"
+ },
+ {
+  "id": "n305",
+  "date": "2026-11-27",
+  "day": "27 Nov",
+  "headline": "Guangzhou's new lithium hydroxide futures fall 7.2% on their first day (June 2027 contract about $10,390/t) while lithium carbonate futures drop more than 3% to their lowest in over a year",
+  "seg": "Batteries",
+  "so": "A second Chinese lithium contract opens weak and carbonate sits at a one-year low: cell-cost relief for buyers continues into early 2027.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Lithium & materials",
+  "effect": "Lithium at 1-year low",
+  "direction": "down",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/DNMCUSGXJTGTH5HYFT2IXJ4V7FTBPFHPOBLLDAY-lithium-hydroxide-futures-debut-on-gfex-june-2027-contract-falls-72-lithium-carbonate-hits-yearly-low",
+  "sources": "SMM"
+ },
+ {
+  "id": "n306",
+  "date": "2026-11-27",
+  "day": "27 Nov",
+  "headline": "CATL unveils its 100 kWh '30#' Choco-swap pack for cars: about 700 km of CLTC range, 600 kW peak charging and a 99-second swap, with 6,000 swap stations planned by 2027",
+  "seg": "EVs",
+  "so": "Standard swappable packs grow to 100 kWh: block-type swapping is scaling up in China's car market.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Packs & BMS",
+  "effect": "100 kWh swap pack",
+  "direction": "flat",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/11/27/catl-introduces-100kwh-30-swappable-battery-for-passenger-cars/",
+  "sources": "electrive · CarNewsChina",
+  "source2": "CarNewsChina",
+  "url2": "https://carnewschina.com/2026/11/27/catl-unveils-30-chocolate-battery-with-a-100-kwh-capacity"
+ },
+ {
+  "id": "n307",
+  "date": "2026-11-27",
+  "day": "27 Nov",
+  "headline": "China's lithium-ion battery exports reach $89.7 bn in January–October (+43.9%); shipments to India more than double (+109%) while those to the US fall 14.6%",
+  "seg": "Batteries",
+  "so": "India is among the fastest-growing markets for Chinese batteries: local cell and pack demand still leans heavily on imports.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Regulation & trade",
+  "effect": "India imports +109%",
+  "direction": "up",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/TGEO6YXCA6CQNNV4J2W4OALXNX2OQN7JJ7PFN2A-battery-china-lithium-ion-battery-exports-hit-usd-8973-billion-in-jan-oct-up-439",
+  "sources": "SMM"
+ },
+ {
   "id": "n278",
   "date": "2026-11-24",
   "day": "24 Nov",
@@ -1422,27 +1614,6 @@
   "sources": "TradingView"
  },
  {
-  "id": "n230",
-  "date": "2026-11-13",
-  "day": "13 Nov",
-  "headline": "BMW opens its $700 million pack plant at Woodruff, South Carolina: it builds Gen6 cell-to-pack batteries from 46 mm-wide cylindrical cells (144 kWh usable in the US iX5), with AESC supplying cells for now and LG Energy Solution later from Arizona",
-  "seg": "Batteries",
-  "so": "Another carmaker moves to large cylindrical cells packed without modules, the cell-to-pack layout spreading across premium EVs.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "Packs & BMS",
-  "effect": "Cell-to-pack plant",
-  "direction": "flat",
-  "source": "BMWBLOG",
-  "url": "https://bmwblog.com/2026/11/13/bmw-woodruff-battery-plant-ix5",
-  "sources": "BMWBLOG"
- },
- {
   "id": "n219",
   "date": "2026-11-10",
   "day": "10 Nov",
@@ -1498,31 +1669,6 @@
   "sources": "Autocar Professional"
  },
  {
-  "id": "n221",
-  "date": "2026-11-13",
-  "day": "13 Nov",
-  "headline": "CATL now targets 6,000 Choco-swap stations for passenger cars in China in 2027 (5,000 urban, 1,000 highway, 297 cities), up from 2,520 built by late September; Nio has 4,254",
-  "seg": "EVs",
-  "so": "CATL doubles its car swap-station goal: standard swappable packs gain ground in China against fixed packs and plug-in charging.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 1,
-  "category": "Packs & BMS",
-  "effect": "Swap network push",
-  "direction": "flat",
-  "source": "CnEVPost",
-  "url": "https://cnevpost.com/2026/11/13/catl-targets-6000-passenger-car-swap-stations-2027/",
-  "sources": "CnEVPost"
- },
- {
   "id": "n223",
   "date": "2026-11-13",
   "day": "13 Nov",
@@ -1545,48 +1691,6 @@
   "direction": "flat",
   "source": "ESS News",
   "url": "https://www.ess-news.com/2026/11/13/clarifying-the-catl-tener-sodium-with-new-specifications-and-availability/",
-  "sources": "ESS News"
- },
- {
-  "id": "n225",
-  "date": "2026-11-13",
-  "day": "13 Nov",
-  "headline": "Canadian Solar's e-Storage aims to supply at least 1 GW of battery storage for Brazil's first battery capacity auction on 2 Dec (local-content rules apply; a second, open auction follows on 4 Dec), with 15-year contracts",
-  "seg": "BESS",
-  "so": "Brazil opens a new grid-storage market with local-content rules: more global demand for storage systems from 2028.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "Energy storage",
-  "effect": "New storage auction",
-  "direction": "up",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/11/13/canadian-solar-targets-1-gw-of-bess-supply-for-brazil-battery-auction/",
-  "sources": "ESS News"
- },
- {
-  "id": "n226",
-  "date": "2026-11-12",
-  "day": "12 Nov",
-  "headline": "Grepow launches five sodium-ion pouch cells (2–7 Ah, 3.0 V) for cold-weather industrial uses such as vehicle starting, telecom backup and robots; it reports high pulse power at −20°C and 94% capacity after 2,000 lab cycles",
-  "seg": "Batteries",
-  "so": "Sodium-ion moves into small cold-climate niches first: useful for backup and starter packs, not yet for EV or grid cells.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": 0
-   }
-  ],
-  "weight": 1,
-  "category": "R&D & new products",
-  "effect": "Sodium-ion pouch cells",
-  "direction": "flat",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/11/13/sodium-ion-pouch-cells-target-cold-climate-industrial-niche/",
   "sources": "ESS News"
  },
  {
@@ -1740,50 +1844,6 @@
   "source": "Powerpeak Digest",
   "url": "https://powerpeakdigest.com/pai-kane-energy-gooree-5gw-bess-partnership/",
   "sources": "Powerpeak Digest"
- },
- {
-  "id": "n216",
-  "date": "2026-11-12",
-  "day": "12 Nov",
-  "headline": "Lithium carbonate futures in Guangzhou climb about 2.8% to some $13,570 a tonne on 12 Nov, while SMM's battery-grade spot average of about $13,530 is 3.2% below last Friday",
-  "seg": "Batteries",
-  "so": "Lithium bounces for a second day but stays near its lows: no lift yet for cell prices.",
-  "impact": [
-   {
-    "k": "cost",
-    "s": 0
-   }
-  ],
-  "weight": 1,
-  "category": "Lithium & materials",
-  "effect": "Futures rebound",
-  "direction": "up",
-  "source": "JRJ",
-  "url": "https://finance.jrj.com.cn/2026/11/12152859118289.shtml",
-  "sources": "JRJ · SMM",
-  "source2": "SMM",
-  "url2": "https://news.metal.com/newscontent/V75RJOKZWET4Z7CQV2J7AK243HXJOZBYAXEMHHA-lithium-carbonate-prices-rebound-after-dip-inventory-continues-to-decline"
- },
- {
-  "id": "n218",
-  "date": "2026-11-12",
-  "day": "12 Nov",
-  "headline": "CATL becomes the exclusive battery partner of EVT Aerotechnics for its passenger and cargo eVTOL aircraft, its second such deal this month; no specifications, value or timing were given",
-  "seg": "Batteries",
-  "so": "CATL widens into aviation batteries: a signal of where high-energy cell development is heading, with no near-term effect on vehicle or storage cells.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": 0
-   }
-  ],
-  "weight": 1,
-  "category": "Cell makers & competitors",
-  "effect": "eVTOL deal",
-  "direction": "flat",
-  "source": "CnEVPost",
-  "url": "https://cnevpost.com/2026/11/12/catl-evtol-battery-partnership-evt/",
-  "sources": "CnEVPost"
  },
  {
   "id": "n203",
@@ -3336,29 +3396,6 @@
   "id": "n286",
   "day": "17 Nov",
   "brief": "India has relied on state auctions to build grid batteries, expecting established power companies to bid. Many winners instead came from unrelated trades, among them tiles, plastic packaging and an ayurvedic-medicine group, and won by quoting very low tariffs on the assumption that imported Chinese cells would keep getting cheaper.\n\nJMK Research counts almost three-quarters of bids for the most common project type as unrealistically low. A plastic-packaging firm has already pulled out of a 450 MW Gujarat project, which is being re-tendered, and Tata Power's COO expects roughly half of the awarded projects never to be built. On the positive side, integrator Pace Digitek plans to double its pack and container output to 10 GWh a year and move more production to India."
- },
- {
-  "date": "2026-11-13",
-  "headline": "Sungrow, after a 68% fall in third-quarter profit, turns to home batteries: it sees residential storage installations reaching 320 GWh by 2030 plus 80 GWh for small businesses, and is launching its 30 kW PowerHarbor inverter-and-battery unit",
-  "seg": "BESS",
-  "so": "Utility-scale storage margins are thin enough that one of the biggest integrators is moving into homes and small businesses: price competition in large BESS stays tough.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 1,
-  "category": "Energy storage",
-  "effect": "Integrator margins squeezed",
-  "direction": "flat",
-  "url": "https://www.bloomberg.com/news/articles/2026-11-13/sungrow-turns-to-home-batteries-for-growth-after-profit-squeeze",
-  "source": "Bloomberg",
-  "sources": "Bloomberg (subscriber copy)",
-  "via": "subscriber",
-  "id": "n291",
-  "day": "13 Nov",
-  "brief": "Sungrow, best known for utility-scale storage, is turning to home batteries after its third-quarter profit fell 68%. It expects storage for homes to reach 320 GWh by 2030, plus 80 GWh for small businesses, with the market growing about 25% a year.\n\nIts lead product is PowerHarbor, a 30 kW unit combining inverter, battery and energy management, already on sale in Europe and Australia, with a wider launch planned next year."
  },
  {
   "id": "n292",

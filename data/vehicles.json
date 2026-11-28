@@ -335,6 +335,42 @@
    "note": "Reference from Europe: EU battery passport being prepared with Circulor",
    "source": "electrive",
    "url": "https://www.electrive.com/2026/11/20/ford-trucks-partners-with-circulor-for-battery-passport/"
+  },
+  {
+   "id": "v-man-lionscity18e-nbg",
+   "date": "2026-11-27",
+   "group": "Reference",
+   "maker": "MAN (Germany)",
+   "model": "Lion's City 18 E",
+   "type": "18 m articulated city bus",
+   "pack_kwh": "712 (eight MAN BatteryPacks)",
+   "kwh": 712,
+   "km": 480,
+   "chemistry": null,
+   "cell_supplier": null,
+   "charging": null,
+   "range_km": "Up to 480",
+   "note": "Reference from Europe: 21 buses for VAG Nuremberg; packs made at MAN's Nuremberg plant",
+   "source": "Sustainable Bus",
+   "url": "https://www.sustainable-bus.com/electric-bus/man-vag-nuremberg-delivery-electric-buses/"
+  },
+  {
+   "id": "v-kimlong-sleeper12",
+   "date": "2026-11-26",
+   "group": "Reference",
+   "maker": "Kim Long Motor (Vietnam)",
+   "model": "12 m electric sleeper bus",
+   "type": "12 m intercity sleeper coach (34 berths)",
+   "pack_kwh": "357",
+   "kwh": 357,
+   "km": 400,
+   "chemistry": null,
+   "cell_supplier": "Kim Long (in-house, BYD-supported lines)",
+   "charging": "240 kW, about 90 minutes",
+   "range_km": "About 400 (maker)",
+   "note": "Reference for intercity sleeper buses: 100 delivered to Futa Bus Lines",
+   "source": "electrive",
+   "url": "https://www.electrive.com/2026/11/26/kim-long-motor-delivers-100-electric-sleeper-buses-in-vietnam/"
   }
  ]
 }

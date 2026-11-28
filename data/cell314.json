@@ -196,5 +196,14 @@
   "source": "InfoLink weekly",
   "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261118",
   "note": "314 Ah cell down about 0.7% vs 11 Nov as cheaper materials restart price competition; DC systems down 1%"
+ },
+ {
+  "date": "2026-11-25",
+  "usd_kwh": 45.3,
+  "lo": 42.3,
+  "hi": 48.2,
+  "source": "InfoLink weekly",
+  "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261125",
+  "note": "314 Ah cell down about 0.7% vs 18 Nov as falling lithium and cathode prices weaken cost support; systems flat"
  }
 ]

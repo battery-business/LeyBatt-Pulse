@@ -582,5 +582,21 @@
   "source": "SMM lithium carbonate daily review",
   "url": "https://news.metal.com/newscontent/O7SVS3Y5JNCYFWJT6R7OD7XG5EPYOBZXGTSYXRI-smm-lithium-carbonate-daily-review-on-november-25-spot-lithium-carbonate-fell-sharply-while-futures-opened-lower-moved-lower-and-closed-down-with-reduced-open-interest",
   "note": "SMM battery-grade spot average about $12,820 on 25 Nov, down about $660 on the day"
+ },
+ {
+  "date": "2026-11-25",
+  "series": "Spot",
+  "usd_t": 12840,
+  "source": "InfoLink weekly",
+  "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261125",
+  "note": "InfoLink battery-grade spot average about $12,840 on 25 Nov, down 2.8% on the week"
+ },
+ {
+  "date": "2026-11-27",
+  "series": "Spot",
+  "usd_t": 12590,
+  "source": "SMM spot price report",
+  "url": "https://news.metal.com/newscontent/7LRXMPRVURGJO3WPKZ75BQBGVC4BG6UJIWQR7DQ-brazil-spodumene-falls-to-1105t-as-lithium-carbonate-slips-below-cost",
+  "note": "SMM battery-grade spot about $12,590 on 27 Nov, down 7.8% on the week; SMM puts it below the cash cost of making carbonate from bought-in spodumene"
  }
 ]

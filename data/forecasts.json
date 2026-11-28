@@ -1,5 +1,13 @@
 [
  {
+  "who": "Mysteel",
+  "period": "2027 average (battery-grade spot)",
+  "low": 11940,
+  "high": 17910,
+  "source": "Mysteel, 24 Nov 2026 (about $14,930 expected, range $11,940–17,910)",
+  "url": "https://www.mysteel.net/analysis/5150281-lithium-carbonate-in-2027-narrowing-deficit-meets-slowing-demand-growth"
+ },
+ {
   "who": "Cochilco (FOB South America)",
   "period": "2027 average",
   "low": 18500,
@@ -20,14 +28,6 @@
   "period": "2027 average",
   "low": 14930,
   "high": 14930,
-  "source": "BigGo Finance",
-  "url": "https://finance.biggo.com/news/f7cf11d0-f978-4dda-8015-7d9217dabd65"
- },
- {
-  "who": "Goldman Sachs",
-  "period": "2028 average",
-  "low": 12540,
-  "high": 12540,
   "source": "BigGo Finance",
   "url": "https://finance.biggo.com/news/f7cf11d0-f978-4dda-8015-7d9217dabd65"
  },

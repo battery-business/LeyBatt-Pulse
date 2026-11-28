@@ -70,6 +70,13 @@
   "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261118"
  },
  {
+  "m": "cell_ess",
+  "date": "2026-11-25",
+  "v": 45.3,
+  "source": "InfoLink weekly",
+  "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261125"
+ },
+ {
   "m": "cell_ev",
   "date": "2026-10-22",
   "v": 54.2,

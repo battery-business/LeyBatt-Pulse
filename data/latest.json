@@ -3,13 +3,13 @@
   "id": "lithium",
   "layer": "Raw material",
   "label": "Lithium carbonate futures",
-  "price": "$12,330",
+  "price": "$12,030",
   "unit": "per tonne",
-  "asof": "25 Nov",
-  "move": "−9.7% vs 19 Nov",
+  "asof": "26 Nov",
+  "move": "−11.9% vs 19 Nov",
   "direction": "down",
-  "source": "SMM lithium carbonate daily review (GFEX most-traded LC2701)",
-  "url": "https://news.metal.com/newscontent/O7SVS3Y5JNCYFWJT6R7OD7XG5EPYOBZXGTSYXRI-smm-lithium-carbonate-daily-review-on-november-25-spot-lithium-carbonate-fell-sharply-while-futures-opened-lower-moved-lower-and-closed-down-with-reduced-open-interest"
+  "source": "SMM (GFEX lithium carbonate futures)",
+  "url": "https://news.metal.com/newscontent/DNMCUSGXJTGTH5HYFT2IXJ4V7FTBPFHPOBLLDAY-lithium-hydroxide-futures-debut-on-gfex-june-2027-contract-falls-72-lithium-carbonate-hits-yearly-low"
  },
  {
   "id": "cathode",

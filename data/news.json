@@ -1,5 +1,195 @@
 [
  {
+  "id": "n308",
+  "date": "2026-11-28",
+  "day": "28 Nov",
+  "headline": "Six bidders enter Chennai MTC's tender for 1,000 twelve-metre AC electric buses on 12-year gross-cost contracts, including OHM Global Mobility (Ashok Leyland) and PMI Electro Mobility; MTC cut assured running to 6,000 km per bus a month and wants makers able to build at least 60% of what they bid",
+  "seg": "CVs",
+  "so": "Six bidders for 1,000 AC e-buses in Chennai: one of India's largest single-city e-bus contracts, keeping heavy demand for 12 m bus packs.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "1,000 e-bus tender",
+  "direction": "up",
+  "source": "DT Next",
+  "url": "https://www.dtnext.in/news/chennai/chennai-6-companies-enter-bid-for-1000-ac-e-buses-for-mtc",
+  "sources": "DT Next"
+ },
+ {
+  "id": "n309",
+  "date": "2026-11-30",
+  "day": "30 Nov",
+  "headline": "At the Power Ministers' Conference (27–28 Nov), states and union territories agree to expand energy storage about 15-fold in 'mission mode', with NTPC and SECI each planning about 40 GWh; resource-adequacy plans to FY2029-30 are due within a month",
+  "seg": "BESS",
+  "so": "States commit to a 15-fold storage build-out with 40 GWh each planned by NTPC and SECI: a long pipeline of Indian BESS tenders ahead.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "policy",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "India BESS",
+  "effect": "Storage push",
+  "direction": "up",
+  "source": "Power Peak Digest",
+  "url": "https://powerpeakdigest.com/power-sector-rs-200-lakh-crore-investment/",
+  "sources": "Power Peak Digest"
+ },
+ {
+  "id": "n310",
+  "date": "2026-11-30",
+  "day": "30 Nov",
+  "headline": "Adani Green units sign power sale agreements with an Adani Energy Solutions trading arm for 10,258 MWh of battery storage (out of 11,348 MWh installed in five companies) at ₹4.94/kWh plus charging power",
+  "seg": "BESS",
+  "so": "Over 10 GWh of Adani's installed batteries now have a buyer: a sign of how quickly large Indian storage fleets are being built and contracted.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "10 GWh contracted",
+  "direction": "up",
+  "source": "Power Peak Digest",
+  "url": "https://powerpeakdigest.com/adani-green-psa-10258-mwh-battery-storage/",
+  "sources": "Power Peak Digest"
+ },
+ {
+  "id": "n311",
+  "date": "2026-11-27",
+  "day": "27 Nov",
+  "headline": "Jula Logistics and EcoLink order 20 more Scania R45 battery-electric trucks (40 in all, for delivery in 2027), each with 802 kWh of batteries including extra packs behind the cab for up to 720 km of range",
+  "seg": "CVs",
+  "so": "802 kWh packs for long-haul tractors show where heavy e-truck pack sizes are heading in Europe: about 1.1 kWh per km of range.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "Bigger truck packs",
+  "direction": "up",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/11/27/jula-logistics-orders-20-more-battery-electric-trucks-from-scania/",
+  "sources": "electrive · Electrek",
+  "source2": "Electrek",
+  "url2": "https://electrek.co/2026/11/30/802-kwh-battery-447-mile-range-and-20-more-on-order-scania-r45-rolls-on/"
+ },
+ {
+  "id": "n312",
+  "date": "2026-11-26",
+  "day": "26 Nov",
+  "headline": "Kim Long Motor delivers 100 twelve-metre electric sleeper buses to Futa Bus Lines in Vietnam, each with a 357 kWh battery for about 400 km and 90-minute charging at 240 kW; its battery plant in Hue has BYD technical support",
+  "seg": "CVs",
+  "so": "100 intercity electric sleepers with 357 kWh packs in Vietnam: a nearby benchmark for long-distance e-coaches in Asia.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Sleeper e-buses",
+  "direction": "up",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/11/26/kim-long-motor-delivers-100-electric-sleeper-buses-in-vietnam/",
+  "sources": "electrive"
+ },
+ {
+  "id": "n313",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "LG Energy Solution sets up Xensol Energy in Nanjing, its first storage business in China, converting EV lines to prismatic LFP storage cells; it signs agreements for a 400 MWh storage plant in Nanjing and for joint work with integrator HyperStrong",
+  "seg": "Batteries",
+  "so": "A Korean maker starts LFP storage cells inside China: more competition in an already oversupplied storage-cell market.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Cell makers & competitors",
+  "effect": "New LFP capacity",
+  "direction": "down",
+  "source": "Seoul Economic Daily",
+  "url": "https://en.sedaily.com/business/2026/12/01/lg-energy-solution-sets-up-china-unit-to-enter-local-ess",
+  "sources": "Seoul Economic Daily",
+  "source2": "Seoul Economic Daily",
+  "url2": "https://en.sedaily.com/business/2026/11/30/lg-energy-solution-builds-first-ess-battery-base-in-china"
+ },
+ {
+  "id": "n314",
+  "date": "2026-11-28",
+  "day": "28 Nov",
+  "headline": "Tailan New Energy starts trial production on its first solid-state battery line in Qianjiang, Hubei: 500 MWh for hybrid solid-liquid and all-solid-state cells, up to 1.2 GWh at peak",
+  "seg": "Batteries",
+  "so": "A first solid-state pilot line moves into trial output: still far below LFP volumes and costs, but a step towards commercial cells.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "R&D & new products",
+  "effect": "Solid-state line",
+  "direction": "flat",
+  "source": "Sina Tech",
+  "url": "https://finance.sina.com.cn/tech/roll/2026-11-28/doc-inkahkve7338168.shtml",
+  "sources": "Sina Tech"
+ },
+ {
+  "id": "n315",
+  "date": "2026-11-30",
+  "day": "30 Nov",
+  "headline": "Congo, which supplies about three-quarters of the world's cobalt, suspends cobalt exports from all mines from 30 Nov until further notice, with no exemption for quota holders",
+  "seg": "Batteries",
+  "so": "Cobalt supply halts at the source: higher costs for nickel-cobalt cells, which strengthens the price case for cobalt-free LFP.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": -1
+   },
+   {
+    "k": "cost",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Lithium & materials",
+  "effect": "Cobalt exports halted",
+  "direction": "up",
+  "source": "AP via BNN Bloomberg",
+  "url": "https://www.bnnbloomberg.ca/business/international/2026/11/30/worlds-biggest-producer-congo-suspends-export-of-cobalt-critical-for-rechargeable-batteries/",
+  "sources": "AP via BNN Bloomberg · Skillings",
+  "source2": "Skillings Mining Review",
+  "url2": "https://www.skillings.net/congos-cobalt-export-halt-starts-monday/"
+ },
+ {
   "id": "n300",
   "date": "2026-11-28",
   "day": "28 Nov",
@@ -1488,52 +1678,6 @@
   "source": "Business Upturn",
   "url": "https://businessupturn.com/business/waaree-energies-subsidiary-commissions-new-5-15-gwh-battery-manufacturing-line/",
   "sources": "Business Upturn"
- },
- {
-  "id": "n234",
-  "date": "2026-11-16",
-  "day": "16 Nov",
-  "headline": "Flower and DCES plan a 500 MW / 2 GWh four-hour battery at the Ragow substation in Lübbenau, about 100 km south-east of Berlin; permits are filed and operation is planned for 2029",
-  "seg": "BESS",
-  "so": "Europe keeps moving to four-hour, GWh-size projects: more global demand for storage cells and containers later this decade.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "Energy storage",
-  "effect": "2 GWh project",
-  "direction": "up",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/11/16/flower-plans-2-gwh-bess-in-germany-near-berlin/",
-  "sources": "ESS News"
- },
- {
-  "id": "n235",
-  "date": "2026-11-16",
-  "day": "16 Nov",
-  "headline": "A Schneider Electric Research Institute study of 40,500 scenarios finds that solar, batteries and electrified demand built together could cut total power-system costs by up to 40% in the 2030s, while badly sized storage durations can raise them by up to 35%",
-  "seg": "BESS",
-  "so": "Study argues storage sized to the grid's needs lowers system costs: supports policy pushes for storage alongside solar.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "policy",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "Energy storage",
-  "effect": "Storage cuts costs",
-  "direction": "up",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/11/16/batteries-could-help-cut-global-power-costs-by-40-in-2030s/",
-  "sources": "ESS News"
  },
  {
   "id": "n227",

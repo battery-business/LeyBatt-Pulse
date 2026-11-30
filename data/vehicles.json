@@ -371,6 +371,24 @@
    "note": "Reference for intercity sleeper buses: 100 delivered to Futa Bus Lines",
    "source": "electrive",
    "url": "https://www.electrive.com/2026/11/26/kim-long-motor-delivers-100-electric-sleeper-buses-in-vietnam/"
+  },
+  {
+   "id": "v-scania-r45-802",
+   "date": "2026-11-27",
+   "group": "Reference",
+   "maker": "Scania",
+   "model": "R45 battery-electric tractor",
+   "type": "Long-haul truck tractor",
+   "pack_kwh": "802",
+   "kwh": 802,
+   "km": 720,
+   "chemistry": null,
+   "cell_supplier": null,
+   "charging": null,
+   "range_km": "Up to 720 (maker)",
+   "note": "Reference for long-haul e-trucks: 40 ordered by Jula Logistics and EcoLink for 2027, extra packs behind the cab",
+   "source": "electrive",
+   "url": "https://www.electrive.com/2026/11/27/jula-logistics-orders-20-more-battery-electric-trucks-from-scania/"
   }
  ]
 }

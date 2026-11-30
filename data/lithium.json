@@ -598,5 +598,13 @@
   "source": "SMM spot price report",
   "url": "https://news.metal.com/newscontent/7LRXMPRVURGJO3WPKZ75BQBGVC4BG6UJIWQR7DQ-brazil-spodumene-falls-to-1105t-as-lithium-carbonate-slips-below-cost",
   "note": "SMM battery-grade spot about $12,590 on 27 Nov, down 7.8% on the week; SMM puts it below the cash cost of making carbonate from bought-in spodumene"
+ },
+ {
+  "date": "2026-11-26",
+  "series": "Futures",
+  "usd_t": 12030,
+  "source": "SMM (GFEX lithium carbonate futures)",
+  "url": "https://news.metal.com/newscontent/DNMCUSGXJTGTH5HYFT2IXJ4V7FTBPFHPOBLLDAY-lithium-hydroxide-futures-debut-on-gfex-june-2027-contract-falls-72-lithium-carbonate-hits-yearly-low",
+  "note": "GFEX lithium carbonate futures fell more than 3% to about $12,030 on 26 Nov, the lowest in over a year (SMM; contract not named in the article)"
  }
 ]

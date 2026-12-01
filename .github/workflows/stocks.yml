@@ -1,0 +1,35 @@
+# Battery makers' share prices for the Stocks tab: refreshed on weekdays after Asian markets close
+# (Seoul 3:30 pm, Shenzhen/Shanghai 3 pm, Hong Kong 4 pm local), at about 2:15 pm IST, and on demand.
+name: LeyBatt Pulse share prices
+on:
+  schedule:
+    - cron: "45 8 * * 1-5"   # 08:45 UTC = 14:15 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: stocks
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch share prices
+        run: python3 scripts/stocks.py
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stocks.json
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "Share prices $(TZ=Asia/Kolkata date +'%-d %b %Y')"
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then break; fi
+            sleep 7
+          done
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null 2>&1 || echo "Pages rebuild request not accepted; the next push will publish it."

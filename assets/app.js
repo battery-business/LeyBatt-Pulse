@@ -2843,7 +2843,8 @@
     li.appendChild(el('span', 'stk-evn' + (n ? '' : ' none'), n ? String(n) : ''));
     const c = el('div'); const meta = el('div', 'stk-evd', stkDay(parse(e.date)));
     if (opts.move) { meta.append(document.createTextNode(' · shares '), el('b', stkTone(opts.move.v), stkPct(opts.move.v)), document.createTextNode(opts.moveWhere ? ` (${opts.moveWhere})` : '')); }
-    c.append(meta, el('b', 'stk-evt', e.title), el('p', null, e.text));
+    const ttl = link(e.title, e.url); ttl.className = 'stk-evt'; ttl.title = `Open the article on ${e.source}`; ttl.appendChild(el('span', 'stk-ext', ' ↗'));
+    c.append(meta, ttl, el('p', null, e.text));
     const ft = el('div', 'stk-evf');
     if (!opts.hideCos) { const names = stkNotes().companies; (e.cos || []).forEach((k) => { if (!names[k]) return; const b = el('button', 'stk-chip', names[k].name); b.type = 'button'; b.addEventListener('click', () => stkOpen(k)); ft.appendChild(b); }); }
     const src = el('span', 'stk-src'); src.append(document.createTextNode('Source: '), link(e.source, e.url)); (e.more || []).forEach((m) => src.append(document.createTextNode(', '), link(m.source, m.url))); ft.appendChild(src);

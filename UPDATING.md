@@ -196,20 +196,33 @@ The search box in the header (also Ctrl K / ⌘K, or `/`) runs entirely in the v
 - A "Didn't find what you needed?" link under the results opens an email to `profile.json` → `feedback_email` with the search filled in; it is hidden while that field is empty.
 
 
-## Stocks tab (share prices)
+## Stocks tab (share prices, and why they moved)
 
-- **What it shows:** end-of-day share prices of the big Chinese, Hong Kong and Korean battery makers. The list is in `data/stocks_config.json`; add or remove a company there.
-  - Prices are shown in US$ only. Never show yuan.
-  - Day, week, month, this-year and 1-year changes are in each share's own currency.
-  - Also shown: the 1-year range, a 12-month sparkline, a chart rebased to 100 (1M/3M/6M/1Y), and the Hong Kong vs Shenzhen gap for CATL and BYD.
-- **How it updates:** `.github/workflows/stocks.yml` runs `scripts/stocks.py` on weekdays at 14:15 IST, after the Asian markets close, and commits `data/stocks.json`. It never triggers the email or the risk run.
-- **Sources:**
-  - Shenzhen, Shanghai and Hong Kong: Eastmoney, with Tencent and Sina as back-ups.
-  - Seoul: Naver Finance.
-  - Yahoo is the last resort; it blocks GitHub's servers with error 429.
-  - FX: ECB reference rates.
-- **If a fetch fails:** the company keeps its last good row with `stale: true`, and the tab shows "Last price D Mon". Rows marked `optional` (Farasis, Great Power) are simply dropped.
-- **Notes:**
-  - SK On (SK's battery arm) isn't listed, so the tab shows its parent, SK Innovation, with a note saying so.
+- **The front page** has four parts:
+  - A ranked bar chart of the 12 makers for a chosen period (Day, Week, Month, This year, 1 year), with the Chinese and Korean averages.
+  - "What moved the sector this year": the average Chinese and Korean lines, each rebased to 100, with numbered event dots and an event list.
+  - "The forces behind the moves": theme cards.
+  - A folded "All the numbers" table.
+- **Clicking a company** opens `#stocks?co=<key>` (catl, byd, calb, gotion, eve, rept, sunwoda, farasis, greatpower, lges, sdi, skinno). The company view shows:
+  - US$ price, changes and the 1-year range;
+  - for CATL and BYD, the Hong Kong vs Shenzhen gap;
+  - a rebased chart with the country average and compare chips;
+  - numbered events, with that day's share move from the data;
+  - strategy lines;
+  - matching stories from the News tab (matched on `aliases` in the headline).
+- **Share prices** (`data/stocks.json`) fill themselves: `.github/workflows/stocks.yml` runs `scripts/stocks.py` on weekdays at 14:15 IST. **Never edit stocks.json by hand.**
+  - The list of companies is in `data/stocks_config.json`.
+  - Sources: Eastmoney, then Tencent or Sina for China and Hong Kong; Naver for Seoul; Yahoo only as a last resort, since it blocks GitHub with error 429. Exchange rates are ECB reference rates.
+  - A failed fetch keeps the last row with `stale: true`.
+- **Why it moved** (`data/stocknotes.json`) is written by hand, only from articles that were opened:
+  - `events[]`: `{date (YYYY-MM-DD, the trading day the shares reacted), cos: [company keys], scope: "co" | "china" | "korea", title (≤ 45 chars), text (1–2 sentences, own words), source, url, more: [{source, url}] (optional)}`.
+    - `scope` "china" or "korea" puts a numbered dot on the sector chart. "co" shows only on the company page.
+    - Add an event when a story explains a big move (roughly ±5% in a day for one maker, or most makers moving together).
+    - Update an existing event instead of adding a second one for the same day and subject.
+  - `companies.<key>`: `what` (one line), `aliases`, `strategy: [{text, source, url}]` (3–6 lines). Change strategy lines only when a public source changes them.
+  - `themes[]`: `{title, tone: up | down | mixed, what, effect, sources[]}`. Keep about 6–8 and refresh them when the story changes.
+  - **Rules:** no yuan, CNY or RMB amounts anywhere (use % or US$); no Bloomberg login (use free republications as for News); never invent a reason. If no public article explains a move, add no event.
+- **Market information only, not investment advice.** The footnote says so.
+- **Checked facts:**
+  - SK On is not listed, so the tab shows its parent, SK Innovation.
   - The BYD Hong Kong discount to Shenzhen (about a third in late 2026) is real. It was checked against Investing.com quotes.
-  - The tab is market information only, not investment advice. The footnote says so.

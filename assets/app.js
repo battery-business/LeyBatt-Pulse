@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const FILES = ['cellmakers', 'cellmodels', 'plants', 'vehicles', 'standards', 'safety', 'live', 'markets', 'profile', 'meta', 'latest', 'lithium', 'cell314', 'systems', 'rawmats', 'news', 'weekly', 'forecasts', 'costmodel', 'evcells', 'events', 'risk', 'regulations', 'tenders', 'landed', 'indiastorage', 'packmodel', 'stocks'];
+  const FILES = ['cellmakers', 'cellmodels', 'plants', 'vehicles', 'standards', 'safety', 'live', 'markets', 'profile', 'meta', 'latest', 'lithium', 'cell314', 'systems', 'rawmats', 'news', 'weekly', 'forecasts', 'costmodel', 'evcells', 'events', 'risk', 'regulations', 'tenders', 'landed', 'indiastorage', 'packmodel', 'stocks', 'stocknotes'];
   const VAT = 1.13;
   const RANGES = [['1M', 31], ['3M', 92], ['6M', 183], ['1Y', 366], ['3Y', 1096], ['5Y', 1827], ['All', 0]];
   const TABS = ['overview', 'materials', 'news', 'rules', 'bid', 'calculator', 'storage', 'stocks', 'risk', 'chain'];
@@ -2735,41 +2735,167 @@
       ibx.appendChild(el('p', 'sub', 'Before GST, which is usually credited. Insurance at 1.125% of the China price, as Indian customs assumes. Rupees at the ECB rate.'));
     }
   }
-  // ---------- Stocks: battery makers' share prices (data/stocks.json, refreshed on weekdays by GitHub Actions) ----------
-  const STK = { period: 365, on: null };
-  const STK_COLOR = { 'catl-a': '--teal', 'byd-a': '--indigo', calb: '--orange', eve: '--plum', lges: '--rose', sdi: '--amber', skinno: '--green', gotion: '--blue', rept: '--magenta', sunwoda: '--slate', farasis: '--chart-muted', greatpower: '--l5' };
+  // ---------- Stocks: battery makers' share prices (data/stocks.json, weekdays) and why they moved (data/stocknotes.json, by hand) ----------
+  const STK = { per: 'chg_ytd', period: 365, area: '', allEv: false, cmp: null, cmpFor: null, avg: true };
+  const STK_COLOR = { 'catl-a': '--teal', 'catl-h': '--teal', 'byd-a': '--indigo', 'byd-h': '--indigo', calb: '--orange', eve: '--plum', lges: '--rose', sdi: '--amber', skinno: '--green', gotion: '--blue', rept: '--magenta', sunwoda: '--slate', farasis: '--chart-muted', greatpower: '--l5' };
   const stkColor = (r) => STK_COLOR[r.id] || '--slate';
+  const STK_PER_WORD = { chg_1d: 'today', chg_1w: 'this week', chg_1m: 'over the past month', chg_ytd: 'this year', chg_1y: 'over the past year' };
+  const STK_AREA = { China: 'Chinese makers', Korea: 'Korean makers' };
+  const stkKey = (r) => r.pair || r.id;
+  const stkNotes = () => D.stocknotes || { companies: {}, events: [], themes: [] };
+  const stkCountry = (r) => (r.market === 'Korea' ? 'Korea' : 'China');
+  const stkMain = (rows) => rows.filter((r) => !(r.pair && r.market === 'Hong Kong')); // one row per company (the Shenzhen line for CATL and BYD)
+  const stkPlace = (r) => (r.market === 'Korea' ? 'Seoul' : r.market === 'Hong Kong' ? 'Hong Kong' : /Shanghai/.test(r.listing || '') ? 'Shanghai' : 'Shenzhen');
   const stkUsd = (r) => (r.close_usd == null ? '–' : r.close_usd >= 100 ? '$' + d3.format(',.0f')(r.close_usd) : '$' + r.close_usd.toFixed(2));
-  function stkChg(v) {
-    const td = el('td', 'num stk-chg');
-    if (v == null) { td.textContent = '–'; return td; }
-    td.classList.add(v > 0.05 ? 'pos' : v < -0.05 ? 'neg' : 'flat');
-    td.textContent = (v > 0.05 ? '▲ ' : v < -0.05 ? '▼ ' : '') + (v > 0 ? '+' : '') + v.toFixed(1) + '%';
-    return td;
+  const stkPct = (v, dp) => (v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(dp == null ? (Math.abs(v) < 10 ? 1 : 0) : dp) + '%');
+  const stkTone = (v) => (v == null ? 'flat' : v > 0.05 ? 'pos' : v < -0.05 ? 'neg' : 'flat');
+  const stkDay = d3.utcFormat('%-d %b %Y');
+  const stkCoParam = () => new URLSearchParams(location.hash.split('?')[1] || '').get('co');
+  function stkOpen(k) { // a real history step, so Back returns to the list
+    const h = '#stocks' + (k ? '?co=' + k : '');
+    try { if (location.hash !== h) { history.replaceState({ ...(history.state || {}), y: window.scrollY }, ''); history.pushState({ y: 0 }, '', h); } } catch (e) { /* ignore */ }
+    NAV.cur = location.hash.slice(1); renderStocks();
+    const t = k ? $('#stk-detail') : $('#page-stocks');
+    if (t) requestAnimationFrame(() => t.scrollIntoView({ block: 'start', behavior: 'auto' }));
   }
+  function stkSeries(r, start) { return (r.series || []).map(([d, v]) => [parse(d), v]).filter((p) => !start || p[0] >= start); }
+  function stkRebase(pts) { const b = pts.length ? pts[0][1] : null; return b ? pts.map((p) => [p[0], (p[1] / b) * 100]) : []; }
+  function stkAvg(rows, start) { // equal-weight average of the rebased lines, carried over market holidays
+    const ls = rows.map((r) => stkRebase(stkSeries(r, start))).filter((l) => l.length > 1); if (!ls.length) return [];
+    const t0 = d3.max(ls, (l) => +l[0][0]);
+    const ts = [...new Set(ls.flatMap((l) => l.map((p) => +p[0])))].filter((t) => t >= t0).sort((a, b) => a - b);
+    const at = ls.map(() => 0), last = ls.map(() => null);
+    return ts.map((t) => { ls.forEach((l, i) => { while (at[i] < l.length && +l[at[i]][0] <= t) { last[i] = l[at[i]][1]; at[i] += 1; } }); return [new Date(t), d3.mean(last.filter((v) => v != null))]; });
+  }
+  function stkMoveOn(r, date) { // the share's move on (or the first trading day after) a date
+    const s = r.series || []; const i = s.findIndex(([d]) => d >= date); if (i < 1) return null;
+    return { d: s[i][0], v: (s[i][1] / s[i - 1][1] - 1) * 100 };
+  }
+  // ----- the overview -----
+  function stkRank(rows) {
+    const k = STK.per; const rs = stkMain(rows).filter((r) => r[k] != null).sort((a, b) => b[k] - a[k]);
+    const box = $('#stk-rank'); box.replaceChildren();
+    const mn = Math.min(0, d3.min(rs, (r) => r[k])), mx = Math.max(0, d3.max(rs, (r) => r[k])), span = mx - mn || 1, zero = (-mn / span) * 100;
+    rs.forEach((r) => {
+      const b = el('button', 'stk-row'); b.type = 'button';
+      const nm = el('span', 'stk-rn'); nm.append(el('b', null, r.name), el('span', 'stk-rm', stkPlace(r) + (r.pair ? ' and Hong Kong' : '')), el('span', 'stk-rp2', stkUsd(r)));
+      const tr = el('span', 'stk-rt'); const z = el('span', 'stk-zero'); z.style.left = zero + '%';
+      const bar = el('i', r[k] >= 0 ? 'up' : 'dn'); const w = (Math.abs(r[k]) / span) * 100; bar.style.left = (r[k] >= 0 ? zero : zero - w) + '%'; bar.style.width = Math.max(w, 0.8) + '%'; tr.append(z, bar);
+      const v = el('span', 'stk-rv ' + stkTone(r[k]), stkPct(r[k]));
+      const go_ = el('span', 'stk-go', '›'); go_.setAttribute('aria-hidden', 'true');
+      b.append(nm, tr, v, el('span', 'stk-rp', stkUsd(r)), go_);
+      b.setAttribute('aria-label', `${r.name}: ${stkPct(r[k])} ${STK_PER_WORD[k]}, share price ${stkUsd(r)}. Open the company view`);
+      b.addEventListener('click', () => stkOpen(stkKey(r)));
+      box.appendChild(b);
+    });
+    // one sentence and the two country averages
+    const word = STK_PER_WORD[k], dn = rs.filter((r) => r[k] < -0.05), up = rs.filter((r) => r[k] > 0.05), med = d3.median(rs, (r) => r[k]);
+    let s;
+    if (!up.length) s = `All ${rs.length} makers are down ${word}; the middle one by ${stkPct(-med).replace('+', '')}.`;
+    else if (!dn.length) s = `All ${rs.length} makers are up ${word}; the middle one by ${stkPct(med).replace('+', '')}.`;
+    else {
+      s = `${dn.length} of ${rs.length} makers are down ${word}; the middle one is ${med >= 0 ? 'up' : 'down'} ${stkPct(Math.abs(med)).replace('+', '')}.`;
+      if (up.length <= 2) s += ` Only ${up.map((r) => `${r.name} (${stkPct(r[k])})`).join(' and ')} ${up.length > 1 ? 'are' : 'is'} up.`;
+    }
+    $('#stk-summary').textContent = s;
+    const ar = $('#stk-areas'); ar.replaceChildren();
+    ['China', 'Korea'].forEach((c) => { const g = rs.filter((r) => stkCountry(r) === c); if (!g.length) return; const m = d3.mean(g, (r) => r[k]); const p = el('span', 'stk-area'); p.append(el('span', null, `${STK_AREA[c]}, average ${word}`), el('b', stkTone(m), stkPct(m))); ar.appendChild(p); });
+  }
+  function stkLines(box, lines, o = {}) { // lines rebased to 100: [{label, color, pts, w, dash, faint}]; o.markers: [{t, line, n, title, onClick}]
+    box.replaceChildren(); lines = lines.filter((l) => l.pts.length > 1);
+    if (!lines.length) { box.appendChild(el('p', 'sub', o.empty || 'Pick at least one line above.')); return; }
+    const W = box.clientWidth || 800, H = o.h || 300, narrow = W < 600;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', o.aria || 'Share prices, rebased to 100');
+    const all = lines.flatMap((l) => l.pts.map((p) => p[1]));
+    const y = d3.scaleLinear([Math.min(92, d3.min(all)), Math.max(108, d3.max(all))], [H - 28, 16]).nice();
+    const ticks = y.ticks(5); const left = measure(svg, ticks.map(String)) + 12;
+    const right = narrow ? 46 : Math.min(200, measure(svg, lines.map((l) => l.label + ' +100%')) + 16);
+    const start = d3.min(lines, (l) => l.pts[0][0]), end = d3.max(lines, (l) => l.pts[l.pts.length - 1][0]);
+    const x = d3.scaleUtc([start, end], [left, W - right]);
+    svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(-(W - left - right))).call(axisStyle);
+    const nt = narrow ? 3 : 6, days = (end - start) / 864e5;
+    svg.append('g').attr('transform', `translate(0,${H - 28})`).call(d3.axisBottom(x).tickValues(d3.range(nt).map((i) => new Date(+start + ((end - start) * (i + 0.5)) / nt))).tickFormat(d3.utcFormat(days > 100 ? '%b %Y' : '%-d %b')).tickSize(0).tickPadding(10)).call(axisStyle);
+    svg.append('line').attr('x1', left).attr('x2', W - right).attr('y1', y(100)).attr('y2', y(100)).attr('stroke', css('--axis')).attr('stroke-dasharray', '4 4');
+    const ln = d3.line().x((p) => x(p[0])).y((p) => y(p[1]));
+    lines.forEach((l) => svg.append('path').attr('d', ln(l.pts)).attr('fill', 'none').attr('stroke', css(l.color)).attr('stroke-width', l.w || 2).attr('stroke-dasharray', l.dash || null).attr('opacity', l.faint ? 0.6 : 1).attr('stroke-linejoin', 'round'));
+    const labs = lines.map((l) => ({ l, v: l.pts[l.pts.length - 1][1] })).map((a) => ({ ...a, y: y(a.v) })).sort((a, b) => a.y - b.y);
+    labs.forEach((a, i) => { if (i && a.y - labs[i - 1].y < 14) a.y = labs[i - 1].y + 14; });
+    labs.forEach((a) => svg.append('text').attr('x', W - right + 6).attr('y', a.y + 4).attr('font-size', 12).attr('font-weight', 600).attr('fill', css(a.l.color)).text(`${narrow ? '' : a.l.label + ' '}${stkPct(a.v - 100, 0)}`));
+    const rule = svg.append('line').attr('y1', 16).attr('y2', H - 28).attr('stroke', css('--axis')).attr('opacity', 0);
+    svg.append('rect').attr('x', left).attr('y', 0).attr('width', W - left - right).attr('height', H - 28).attr('fill', 'transparent')
+      .on('pointermove pointerdown', (ev) => { const [mx] = d3.pointer(ev); const d = x.invert(mx); rule.attr('x1', mx).attr('x2', mx).attr('opacity', 1);
+        showTip(ev, (t) => { tipNote(t, stkDay(d)); lines.map((l) => { const i = Math.max(0, d3.bisector((p) => p[0]).right(l.pts, d) - 1); return [l, l.pts[i][1]]; }).sort((a, b) => b[1] - a[1]).forEach(([l, v]) => tipRow(t, css(l.color), l.label, stkPct(v - 100))); }); })
+      .on('pointerleave', onLeave(() => { rule.attr('opacity', 0); hideTip(); }));
+    (o.markers || []).forEach((m) => {
+      const l = lines[m.line || 0]; if (!l || m.t < start || m.t > end) return;
+      const i = d3.bisector((p) => p[0]).left(l.pts, m.t); const p = l.pts[Math.min(i, l.pts.length - 1)]; if (!p) return;
+      const g = svg.append('g').attr('class', 'stk-mk').attr('transform', `translate(${x(p[0])},${y(p[1])})`).attr('tabindex', 0).attr('role', 'button').attr('aria-label', `${m.n}. ${m.title}, ${stkDay(m.t)}`);
+      g.append('circle').attr('r', 9).attr('fill', css('--panel')).attr('stroke', css(l.color)).attr('stroke-width', 2);
+      g.append('text').attr('text-anchor', 'middle').attr('dy', 3.6).attr('font-size', 10).attr('font-weight', 700).attr('fill', css('--fg')).text(m.n);
+      const tip = (ev) => showTip(ev, (t) => { tipNote(t, stkDay(m.t)); t.appendChild(el('div', 'row', `${m.n}. ${m.title}`)); if (m.move) tipRow(t, null, 'Shares that day', m.move); });
+      g.on('pointerenter', tip).on('pointerleave', onLeave(hideTip)).on('focus', (ev) => { const b = ev.target.getBoundingClientRect(); showTip({ clientX: b.x + 9, clientY: b.y, pageX: b.x + 9 + window.scrollX, pageY: b.y + window.scrollY }, (t) => { tipNote(t, stkDay(m.t)); t.appendChild(el('div', 'row', `${m.n}. ${m.title}`)); }); }).on('blur', hideTip)
+        .on('click', () => { hideTip(); if (m.onClick) m.onClick(); }).on('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (m.onClick) m.onClick(); } });
+    });
+  }
+  function stkFlash(id) { const t = document.getElementById(id); if (!t) return; t.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1800); }
+  function stkEvItem(e, n, idp, opts = {}) {
+    const li = el('li', 'stk-ev'); li.id = `${idp}-${n || e.date}`;
+    li.appendChild(el('span', 'stk-evn' + (n ? '' : ' none'), n ? String(n) : ''));
+    const c = el('div'); const meta = el('div', 'stk-evd', stkDay(parse(e.date)));
+    if (opts.move) { meta.append(document.createTextNode(' · shares '), el('b', stkTone(opts.move.v), stkPct(opts.move.v)), document.createTextNode(opts.moveWhere ? ` (${opts.moveWhere})` : '')); }
+    c.append(meta, el('b', 'stk-evt', e.title), el('p', null, e.text));
+    const ft = el('div', 'stk-evf');
+    if (!opts.hideCos) { const names = stkNotes().companies; (e.cos || []).forEach((k) => { if (!names[k]) return; const b = el('button', 'stk-chip', names[k].name); b.type = 'button'; b.addEventListener('click', () => stkOpen(k)); ft.appendChild(b); }); }
+    const src = el('span', 'stk-src'); src.append(document.createTextNode('Source: '), link(e.source, e.url)); (e.more || []).forEach((m) => src.append(document.createTextNode(', '), link(m.source, m.url))); ft.appendChild(src);
+    c.appendChild(ft); li.appendChild(c); return li;
+  }
+  function stkStory(rows) {
+    const N = stkNotes(); const end = d3.max(rows, (r) => parse(r.date)); const start = d3.utcDay.offset(end, -365);
+    const main = stkMain(rows);
+    const lines = ['China', 'Korea'].map((c) => ({ c, label: STK_AREA[c], color: c === 'China' ? '--bad' : '--blue', w: 2.4, pts: stkAvg(main.filter((r) => stkCountry(r) === c), start) }));
+    const sector = N.events.filter((e) => e.scope === 'china' || e.scope === 'korea').sort((a, b) => a.date.localeCompare(b.date));
+    const num = new Map(sector.map((e, i) => [e, i + 1]));
+    stkLines($('#stk-story'), lines, { h: 320, aria: 'Average share price of Chinese and Korean battery makers over the past year, rebased to 100',
+      markers: sector.map((e) => ({ t: parse(e.date), line: e.scope === 'korea' ? 1 : 0, n: num.get(e), title: e.title, onClick: () => { if (STK.area && STK.area !== (e.scope === 'korea' ? 'Korea' : 'China')) STK.area = ''; STK.allEv = true; stkEvents(rows); stkFlash(`stk-sev-${num.get(e)}`); } })) });
+    STK.num = num; stkEvents(rows);
+  }
+  function stkEvents(rows) {
+    const N = stkNotes(); const names = N.companies; const ol = $('#stk-events'); ol.replaceChildren();
+    const inArea = (e) => !STK.area || (e.scope === 'korea' ? 'Korea' : e.scope === 'china' ? 'China' : (names[(e.cos || [])[0]] || {}).country) === STK.area;
+    const evs = N.events.filter(inArea).sort((a, b) => b.date.localeCompare(a.date));
+    const shown = STK.allEv ? evs : evs.slice(0, 6);
+    shown.forEach((e) => ol.appendChild(stkEvItem(e, (STK.num || new Map()).get(e), 'stk-sev')));
+    const more = $('#stk-more-ev'); more.hidden = evs.length <= 6; more.textContent = STK.allEv ? 'Show fewer' : `Show all ${evs.length} events`;
+    $$('#stk-area button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.a || '') === STK.area)));
+  }
+  function stkThemes() {
+    const box = $('#stk-themes'); box.replaceChildren();
+    stkNotes().themes.forEach((t) => {
+      const c = el('article', 'stk-theme ' + (t.tone || 'mixed'));
+      const h = el('h3'); h.append(el('span', 'stk-tone', t.tone === 'up' ? '▲' : t.tone === 'down' ? '▼' : '◆'), document.createTextNode(t.title));
+      const ft = el('div', 'stk-src'); ft.append(document.createTextNode('Sources: ')); (t.sources || []).forEach((s, i) => { if (i) ft.append(document.createTextNode(', ')); ft.append(link(s.source, s.url)); });
+      c.append(h, el('p', null, t.what), el('p', 'stk-eff', t.effect), ft); box.appendChild(c);
+    });
+  }
+  function stkChgTd(v) { const td = el('td', 'num stk-chg ' + stkTone(v)); td.textContent = v == null ? '–' : (v > 0.05 ? '▲ ' : v < -0.05 ? '▼ ' : '') + stkPct(v, 1); return td; }
   function stkSpark(r) {
-    const W = 120, H = 30; const pts = (r.series || []).map(([d, v]) => [parse(d), v]);
+    const W = 120, H = 30; const pts = stkSeries(r);
     const svg = d3.create('svg').attr('class', 'stk-spark').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H).attr('aria-hidden', 'true');
     if (pts.length < 2) return svg.node();
     const x = d3.scaleTime(d3.extent(pts, (p) => p[0]), [1, W - 1]); const y = d3.scaleLinear(d3.extent(pts, (p) => p[1]), [H - 3, 3]);
-    const up = pts[pts.length - 1][1] >= pts[0][1];
-    svg.append('path').attr('d', d3.line().x((p) => x(p[0])).y((p) => y(p[1]))(pts)).attr('fill', 'none').attr('stroke', css(up ? '--ok' : '--bad')).attr('stroke-width', 1.5);
+    svg.append('path').attr('d', d3.line().x((p) => x(p[0])).y((p) => y(p[1]))(pts)).attr('fill', 'none').attr('stroke', css(pts[pts.length - 1][1] >= pts[0][1] ? '--ok' : '--bad')).attr('stroke-width', 1.5);
     return svg.node();
   }
-  function stkRange(r) {
-    const td = el('td', 'stk-range');
+  function stkRangeEl(r, tag = 'td') {
+    const td = el(tag, 'stk-range');
     if (r.hi52 == null || r.lo52 == null || r.hi52 <= r.lo52) { td.textContent = '–'; return td; }
     const pos = Math.max(0, Math.min(1, (r.close - r.lo52) / (r.hi52 - r.lo52)));
-    const bar = el('span', 'stk-rbar'); const dot = el('i'); dot.style.left = (pos * 100) + '%'; bar.appendChild(dot);
-    const lab = el('span', 'stk-rlab', pos >= 0.95 ? 'near the 1-year high' : pos <= 0.05 ? 'near the 1-year low' : `${Math.round(pos * 100)}% of the way up`);
-    td.append(bar, lab); td.title = `1-year low to high, in ${r.currency === 'CNY' ? 'local currency' : r.currency}`; return td;
+    const bar = el('span', 'stk-rbar'); const dot = el('i'); dot.style.left = pos * 100 + '%'; bar.appendChild(dot);
+    td.append(bar, el('span', 'stk-rlab', pos >= 0.95 ? 'near the 1-year high' : pos <= 0.05 ? 'near the 1-year low' : `${Math.round(pos * 100)}% of the way from the 1-year low to the high`));
+    return td;
   }
-  function renderStocks() {
-    const S0 = D.stocks || {}; const rows = S0.rows || []; const box = $('#stk-table');
-    if (!rows.length) { fail(box, 'Share prices have not loaded yet'); return; }
-    const latest = d3.max(rows, (r) => r.date);
-    $('#stk-sub').textContent = `End-of-day closes for ${shortDay(parse(latest))}, in US$. Changes are in each share's own currency, as local investors see them.`;
-    box.replaceChildren();
+  function stkTable(rows, latest) {
+    const box = $('#stk-table'); box.replaceChildren();
     const t = el('table', 'rtable stk-t'); const th = el('thead'); const hr = el('tr');
     [['Company', ''], ['Price, US$', 'num'], ['Day', 'num'], ['Week', 'num'], ['Month', 'num'], ['This year', 'num'], ['1 year', 'num'], ['1-year range', ''], ['Last 12 months', '']].forEach(([h, c]) => hr.appendChild(el('th', c, h)));
     th.appendChild(hr); t.appendChild(th); const tb = el('tbody'); t.appendChild(tb);
@@ -2777,58 +2903,101 @@
       const rs = rows.filter((r) => r.market === m); if (!rs.length) return;
       const g = el('tr', 'stk-grp'); const gc = el('td', null, lab); gc.colSpan = 9; g.appendChild(gc); tb.appendChild(g);
       rs.forEach((r) => {
-        const tr = el('tr'); const nm = el('td', 'stk-name');
-        nm.append(el('b', null, r.name), el('span', 'stk-tk', `${r.listing} · ${r.ticker.replace(/\.(SZ|SS|HK|KS)$/, '')}`));
-        if (r.note) nm.appendChild(el('span', 'stk-note', r.note));
+        const tr = el('tr', 'stk-tr'); const nm = el('td', 'stk-name');
+        const b = el('button', 'stk-link', r.name); b.type = 'button'; b.addEventListener('click', () => stkOpen(stkKey(r)));
+        nm.append(b, el('span', 'stk-tk', `${r.listing} · ${r.ticker.replace(/\.(SZ|SS|HK|KS)$/, '')}`));
         if (r.stale || r.date < latest) nm.appendChild(el('span', 'stk-note', `Last price ${shortDay(parse(r.date))}`));
-        const pr = el('td', 'num strong', stkUsd(r)); pr.title = `${r.currency} ${d3.format(',')(r.close)} at the ECB rate`;
         const sp = el('td', 'stk-sp'); sp.appendChild(stkSpark(r));
-        tr.append(nm, pr, stkChg(r.chg_1d), stkChg(r.chg_1w), stkChg(r.chg_1m), stkChg(r.chg_ytd), stkChg(r.chg_1y), stkRange(r), sp);
+        tr.append(nm, el('td', 'num strong', stkUsd(r)), stkChgTd(r.chg_1d), stkChgTd(r.chg_1w), stkChgTd(r.chg_1m), stkChgTd(r.chg_ytd), stkChgTd(r.chg_1y), stkRangeEl(r), sp);
         tb.appendChild(tr);
       });
     });
     const wrap = el('div', 'table-wrap'); wrap.appendChild(t); box.appendChild(wrap);
-    // the same company in Shenzhen and Hong Kong
-    const pb = $('#stk-pairs'); pb.replaceChildren(); const fx = S0.fx || {};
-    const pairs = d3.groups(rows.filter((r) => r.pair), (r) => r.pair);
-    pairs.forEach(([, ps]) => {
-      const a = ps.find((r) => r.market === 'China'), h = ps.find((r) => r.market === 'Hong Kong'); if (!a || !h || !fx.CNY || !fx.HKD) return;
-      const hInA = h.close * fx.CNY.per_usd / fx.HKD.per_usd; const prem = (hInA / a.close - 1) * 100;
-      const c = el('div', 'kpi'); c.append(el('span', 'k', `${a.name}: Hong Kong against Shenzhen`), el('span', 'v', (prem > 0 ? '+' : '') + prem.toFixed(0) + '%'), el('span', 'd', prem >= 0 ? `Hong Kong shares cost ${prem.toFixed(0)}% more than the same company's Shenzhen shares (${stkUsd(h)} against ${stkUsd(a)})` : `Hong Kong shares cost ${(-prem).toFixed(0)}% less than the Shenzhen shares (${stkUsd(h)} against ${stkUsd(a)})`));
-      pb.appendChild(c);
-    });
-    // performance chart, rebased to 100
-    const opts = rows.filter((r) => !(r.pair && r.market === 'Hong Kong'));
-    if (!STK.on) STK.on = new Set(opts.filter((r) => ['catl-a', 'byd-a', 'calb', 'lges', 'sdi', 'skinno', 'eve'].includes(r.id)).map((r) => r.id));
-    const chips = $('#stk-chips'); chips.replaceChildren();
-    opts.forEach((r) => { const b = el('button', null, r.name); b.type = 'button'; b.style.setProperty('--cc', css(stkColor(r))); b.setAttribute('aria-pressed', String(STK.on.has(r.id))); b.addEventListener('click', () => { if (STK.on.has(r.id)) STK.on.delete(r.id); else STK.on.add(r.id); renderStocks(); }); chips.appendChild(b); });
-    $$('#stk-period button').forEach((b) => { b.setAttribute('aria-pressed', String(+b.dataset.d === STK.period)); if (!b.dataset.ready) { b.dataset.ready = '1'; b.addEventListener('click', () => { STK.period = +b.dataset.d; renderStocks(); }); } });
-    stkChart($('#stk-chart'), opts.filter((r) => STK.on.has(r.id)).map((r) => ({ r, color: stkColor(r) })), STK.period);
-    const n = $('#stk-notes'); n.replaceChildren();
-    const f = fx.CNY || fx.KRW || {};
-    n.append(document.createTextNode('Closing prices from '), link('Eastmoney', 'https://quote.eastmoney.com/'), document.createTextNode(' (Shenzhen, Shanghai, Hong Kong; Tencent as a back-up) and '), link('Naver Finance', 'https://finance.naver.com/'), document.createTextNode(` (Seoul), adjusted for dividends and splits. US$ at the `), link('ECB reference rates', S0.fx_url || 'https://www.ecb.europa.eu/'), document.createTextNode(`${f.date ? ' of ' + shortDay(parse(f.date)) : ''}. Updated on weekdays at about 2:15 pm IST, after the Asian markets close (last update ${S0.updated || ''}). Market information only, not investment advice.`));
   }
-  function stkChart(box, series, days) {
-    box.replaceChildren(); if (!series.length) { box.appendChild(el('p', 'sub', 'Pick at least one company above.')); return; }
-    const end = d3.max(series, (s) => parse(s.r.date)); const start = d3.utcDay.offset(end, -days);
-    const lines = series.map((s) => { const pts = (s.r.series || []).map(([d, v]) => [parse(d), v]).filter((p) => p[0] >= start); const b = pts.length ? pts[0][1] : null; return { ...s, pts: b ? pts.map((p) => [p[0], p[1] / b * 100]) : [] }; }).filter((l) => l.pts.length > 1);
-    const W = box.clientWidth || 800, H = 320; const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
-    const all = lines.flatMap((l) => l.pts.map((p) => p[1])); const y = d3.scaleLinear([Math.min(90, d3.min(all)), Math.max(110, d3.max(all))], [H - 28, 12]).nice();
-    const ticks = y.ticks(5); const left = measure(svg, ticks.map(String)) + 12; const narrow = W < 600; const right = narrow ? 44 : 150;
-    const x = d3.scaleUtc([start, end], [left, W - right]);
-    svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(-(W - left - right))).call(axisStyle);
-    svg.append('g').attr('transform', `translate(0,${H - 28})`).call(d3.axisBottom(x).tickValues(d3.range(narrow ? 3 : 6).map((i, _, arr) => new Date(+start + (end - start) * (i + 0.5) / (narrow ? 3 : 6)))).tickFormat(d3.utcFormat(days > 100 ? '%b %y' : '%-d %b')).tickSize(0).tickPadding(10)).call(axisStyle);
-    svg.append('line').attr('x1', left).attr('x2', W - right).attr('y1', y(100)).attr('y2', y(100)).attr('stroke', css('--axis')).attr('stroke-dasharray', '4 4');
-    lines.forEach((l) => svg.append('path').attr('d', d3.line().x((p) => x(p[0])).y((p) => y(p[1]))(l.pts)).attr('fill', 'none').attr('stroke', css(l.color)).attr('stroke-width', 2));
-    // end labels, nudged apart
-    const labs = lines.map((l) => ({ l, y: y(l.pts[l.pts.length - 1][1]), v: l.pts[l.pts.length - 1][1] })).sort((a, b) => a.y - b.y);
-    labs.forEach((a, i) => { if (i && a.y - labs[i - 1].y < 14) a.y = labs[i - 1].y + 14; });
-    labs.forEach((a) => svg.append('text').attr('x', W - right + 6).attr('y', a.y + 4).attr('font-size', 12).attr('font-weight', 600).attr('fill', css(a.l.color)).text(`${narrow ? '' : a.l.r.name + ' '}${a.v >= 100 ? '+' : ''}${(a.v - 100).toFixed(0)}%`));
-    const rule = svg.append('line').attr('y1', 12).attr('y2', H - 28).attr('stroke', css('--axis')).attr('opacity', 0);
-    svg.append('rect').attr('x', left).attr('y', 0).attr('width', W - left - right).attr('height', H - 28).attr('fill', 'transparent')
-      .on('pointermove pointerdown', (ev) => { const [mx] = d3.pointer(ev); const d = x.invert(mx); rule.attr('x1', mx).attr('x2', mx).attr('opacity', 1);
-        showTip(ev, (t) => { tipNote(t, d3.utcFormat('%-d %b %Y')(d)); lines.map((l) => { const i = Math.max(0, d3.bisector((p) => p[0]).right(l.pts, d) - 1); return [l, l.pts[i][1]]; }).sort((a, b) => b[1] - a[1]).forEach(([l, v]) => tipRow(t, css(l.color), l.r.name, `${v >= 100 ? '+' : ''}${(v - 100).toFixed(1)}%`)); }); })
-      .on('pointerleave', onLeave(() => { rule.attr('opacity', 0); hideTip(); }));
+  // ----- one company -----
+  function stkDetail(k, rows) {
+    const N = stkNotes(); const co = N.companies[k] || {}; const rs = rows.filter((r) => stkKey(r) === k);
+    const box = $('#stk-detail'); box.replaceChildren();
+    const back = el('button', 'stk-back', '← All battery makers'); back.type = 'button'; back.addEventListener('click', () => stkOpen(null));
+    if (!rs.length) { box.append(back, el('p', 'sub', 'That company is not in the share price list.')); return; }
+    const main = rs.find((r) => r.market !== 'Hong Kong') || rs[0], h = rs.find((r) => r !== main) || null;
+    const country = stkCountry(main);
+    // header
+    const head = el('div', 'panel stk-head'); head.style.setProperty('--sec', `var(${stkColor(main)})`);
+    const l = el('div', 'stk-hl'); l.append(back, el('h2', null, co.name || main.name), el('p', 'stk-what', co.what || ''));
+    const tags = el('div', 'stk-tags'); rs.forEach((r) => tags.appendChild(el('span', 'stk-tag', `${stkPlace(r)} · ${r.ticker.replace(/\.(SZ|SS|HK|KS)$/, '')}`))); l.appendChild(tags);
+    const rgt = el('div', 'stk-hr');
+    rs.forEach((r) => { const p = el('div', 'stk-px'); p.append(el('span', 'stk-pxl', h ? `${stkPlace(r)} share` : 'Share price'), el('b', null, stkUsd(r)), el('span', 'stk-pxd ' + stkTone(r.chg_1d), `${stkPct(r.chg_1d, 1)} on ${shortDay(parse(r.date))}`)); rgt.appendChild(p); });
+    head.append(l, rgt);
+    const stats = el('div', 'stk-stats');
+    [['Week', 'chg_1w'], ['Month', 'chg_1m'], ['This year', 'chg_ytd'], ['1 year', 'chg_1y']].forEach(([lab, f]) => { const s = el('span', 'stk-stat'); s.append(el('span', null, lab), el('b', stkTone(main[f]), stkPct(main[f]))); stats.appendChild(s); });
+    const rg = el('span', 'stk-stat wide'); rg.append(el('span', null, '1-year range'), stkRangeEl(main, 'span')); stats.appendChild(rg);
+    head.appendChild(stats);
+    if (h && D.stocks.fx && D.stocks.fx.CNY && D.stocks.fx.HKD) {
+      const prem = ((h.close * D.stocks.fx.CNY.per_usd) / D.stocks.fx.HKD.per_usd / main.close - 1) * 100;
+      head.appendChild(el('p', 'stk-gap', `The same company trades in two markets: its Hong Kong shares cost ${Math.abs(prem).toFixed(0)}% ${prem >= 0 ? 'more' : 'less'} than its Shenzhen shares at today's exchange rates (${stkUsd(h)} against ${stkUsd(main)}).`));
+    }
+    box.appendChild(head);
+    // chart with comparison
+    if (STK.cmpFor !== k) { STK.cmpFor = k; STK.cmp = new Set(); STK.avg = true; }
+    const cp = el('div', 'panel'); cp.style.setProperty('--sec', 'var(--l2)');
+    const ph = el('div', 'panel-head'); ph.appendChild(el('h2', null, 'How the shares moved'));
+    const seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Period');
+    [[30, '1M'], [91, '3M'], [182, '6M'], [365, '1Y']].forEach(([d, lab]) => { const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', String(STK.period === d)); b.addEventListener('click', () => { STK.period = d; stkDetail(k, rows); }); seg.appendChild(b); });
+    ph.appendChild(seg); cp.appendChild(ph);
+    cp.appendChild(el('p', 'sub', 'Every line starts at 100, so the moves compare directly. Numbered dots are the events listed below. Add other makers to compare.'));
+    const chips = el('div', 'chips stk-chips'); chips.setAttribute('aria-label', 'Compare with');
+    const avgB = el('button', null, `${STK_AREA[country]}' average`); avgB.type = 'button'; avgB.style.setProperty('--cc', css('--chart-muted')); avgB.setAttribute('aria-pressed', String(STK.avg)); avgB.addEventListener('click', () => { STK.avg = !STK.avg; stkDetail(k, rows); }); chips.appendChild(avgB);
+    stkMain(rows).filter((r) => stkKey(r) !== k).forEach((r) => { const b = el('button', null, r.name); b.type = 'button'; b.style.setProperty('--cc', css(stkColor(r))); b.setAttribute('aria-pressed', String(STK.cmp.has(stkKey(r)))); b.addEventListener('click', () => { const q = stkKey(r); if (STK.cmp.has(q)) STK.cmp.delete(q); else STK.cmp.add(q); stkDetail(k, rows); }); chips.appendChild(b); });
+    cp.appendChild(chips);
+    const ch = el('div', 'chart stk-dchart'); cp.appendChild(ch);
+    const end = d3.max(rows, (r) => parse(r.date)), start = d3.utcDay.offset(end, -STK.period);
+    const lines = [{ label: h ? `${co.name || main.name} (${stkPlace(main)})` : co.name || main.name, color: stkColor(main), w: 2.8, pts: stkRebase(stkSeries(main, start)) }];
+    if (h) lines.push({ label: `${co.name || main.name} (Hong Kong)`, color: stkColor(main), w: 1.8, dash: '5 4', pts: stkRebase(stkSeries(h, start)) });
+    if (STK.avg) lines.push({ label: `${STK_AREA[country]}' average`, color: '--chart-muted', w: 2, dash: '2 3', pts: stkAvg(stkMain(rows).filter((r) => stkCountry(r) === country), start) });
+    stkMain(rows).filter((r) => STK.cmp.has(stkKey(r))).forEach((r) => lines.push({ label: r.name, color: stkColor(r), w: 1.6, faint: true, pts: stkRebase(stkSeries(r, start)) }));
+    const evs = N.events.filter((e) => (e.cos || []).includes(k)).sort((a, b) => a.date.localeCompare(b.date));
+    box.appendChild(cp);
+    stkLines(ch, lines, { h: 300, aria: `${co.name || main.name} share price compared with peers`, markers: evs.map((e, i) => { const mv = stkMoveOn(main, e.date); return { t: parse(e.date), line: 0, n: i + 1, title: e.title, move: mv ? stkPct(mv.v) : null, onClick: () => stkFlash(`stk-dev-${k}-${i + 1}`) }; }) });
+    // what moved it
+    const wp = el('div', 'panel'); wp.style.setProperty('--sec', 'var(--l2)');
+    wp.appendChild(el('h2', null, 'What moved the shares'));
+    if (evs.length) {
+      const ol = el('ol', 'stk-evlist'); evs.slice().reverse().forEach((e) => { const n = evs.indexOf(e) + 1; ol.appendChild(stkEvItem(e, n, `stk-dev-${k}`, { move: stkMoveOn(main, e.date), moveWhere: h ? stkPlace(main) : '', hideCos: true })); }); wp.appendChild(ol);
+    } else wp.appendChild(el('p', 'sub', 'No company-specific events tracked yet. The sector events below still apply.'));
+    const wider = N.events.filter((e) => !(e.cos || []).includes(k) && (e.scope === (country === 'Korea' ? 'korea' : 'china'))).sort((a, b) => b.date.localeCompare(a.date));
+    if (wider.length) {
+      const det = el('details', 'stk-wider'); det.appendChild(el('summary', null, `Events that moved all ${STK_AREA[country]} (${wider.length})`));
+      const ol = el('ol', 'stk-evlist'); wider.forEach((e) => ol.appendChild(stkEvItem(e, null, `stk-wev-${k}`, { move: stkMoveOn(main, e.date), moveWhere: h ? stkPlace(main) : '' }))); det.appendChild(ol); wp.appendChild(det);
+    }
+    box.appendChild(wp);
+    // strategy and news
+    const two = el('div', 'stk-two');
+    const sp = el('div', 'panel'); sp.style.setProperty('--sec', 'var(--l2)'); sp.appendChild(el('h2', null, 'Strategy and position'));
+    const ul = el('ul', 'stk-strat'); (co.strategy || []).forEach((s) => { const li = el('li'); li.append(el('span', null, s.text + ' '), link(s.source, s.url)); ul.appendChild(li); }); sp.appendChild(ul);
+    if (!(co.strategy || []).length) sp.appendChild(el('p', 'sub', 'Nothing tracked yet.'));
+    two.appendChild(sp);
+    const np = el('div', 'panel'); np.style.setProperty('--sec', 'var(--l2)'); np.appendChild(el('h2', null, 'In the News tab'));
+    const al = co.aliases || [co.name || main.name];
+    const hits = (D.news || []).filter((n) => al.some((a) => (n.headline || '').includes(a))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+    if (hits.length) {
+      const nl = el('ul', 'stk-news'); hits.forEach((n) => { const li = el('li'); const a = el('a', null, n.headline.length > 150 ? n.headline.slice(0, 147).replace(/\s+\S*$/, '') + '…' : n.headline); a.href = newsHref(n); if (!n.brief) { a.target = '_blank'; a.rel = 'noopener'; } li.append(el('span', 'stk-nd', n.day || shortDay(parse(n.date))), a); nl.appendChild(li); }); np.appendChild(nl);
+    } else np.appendChild(el('p', 'sub', 'No stories naming this company in the News tab yet.'));
+    two.appendChild(np); box.appendChild(two);
+  }
+  function renderStocks() {
+    const S0 = D.stocks || {}; const rows = S0.rows || [];
+    if (!rows.length) { fail($('#stk-rank'), 'Share prices have not loaded yet'); return; }
+    const latest = d3.max(rows, (r) => r.date);
+    const k = stkCoParam(); const detail = !!(k && rows.some((r) => stkKey(r) === k));
+    $('#stk-over').hidden = detail; $('#stk-detail').hidden = !detail;
+    $$('#stk-per button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.k === STK.per)); if (!b.dataset.ready) { b.dataset.ready = '1'; b.addEventListener('click', () => { STK.per = b.dataset.k; stkRank(rows); }); } });
+    $$('#stk-area button').forEach((b) => { if (!b.dataset.ready) { b.dataset.ready = '1'; b.addEventListener('click', () => { STK.area = b.dataset.a || ''; stkEvents(rows); }); } });
+    const mb = $('#stk-more-ev'); if (mb && !mb.dataset.ready) { mb.dataset.ready = '1'; mb.addEventListener('click', () => { STK.allEv = !STK.allEv; stkEvents(rows); }); }
+    if (detail) stkDetail(k, rows);
+    else { stkRank(rows); stkStory(rows); stkThemes(); stkTable(rows, latest); $('#stk-sub').textContent = `End-of-day closes for ${shortDay(parse(latest))}, in US$. Changes are in each share's own currency, as local investors see them.`; }
+    const n = $('#stk-notes'); n.replaceChildren(); const f = (S0.fx || {}).CNY || (S0.fx || {}).KRW || {};
+    n.append(document.createTextNode('Closing prices from '), link('Eastmoney', 'https://quote.eastmoney.com/'), document.createTextNode(' (Shenzhen, Shanghai, Hong Kong; Tencent as a back-up) and '), link('Naver Finance', 'https://finance.naver.com/'), document.createTextNode(' (Seoul), adjusted for dividends and splits; changes are in each share\'s own currency. US$ at the '), link('ECB reference rates', S0.fx_url || 'https://www.ecb.europa.eu/'), document.createTextNode(`${f.date ? ' of ' + shortDay(parse(f.date)) : ''}. Prices update on weekdays at about 2:15 pm IST (last ${S0.updated || ''}). The reasons, themes and strategies are our summaries of public reports, each linked to its source. Market information only, not investment advice.`));
   }
   function renderBidTenders() {
     const wi = $('#bid-wacc'), oi = $('#bid-om');
@@ -3869,6 +4038,7 @@
       renderNews(); const i = sortedNews().findIndex((n) => n.id === sid); if (i >= S.news.shown) { S.news.shown = i + 1; renderNews(); }
       flash('story-' + sid); setTimeout(() => openBrief(document.getElementById('story-' + sid)), 80);
     }
+    if (S.tab === 'stocks') renderStocks(); // #stocks?co=catl opens one company
     const rid = q.get('rule');
     if (rid && S.tab === 'rules') {
       Object.assign(RULES, { region: '', area: '', status: '', q: '', all: true }); const sr = $('#rules-search'); if (sr) sr.value = ''; ['#rules-area', '#rules-status'].forEach((x) => { const e = $(x); if (e) e.value = ''; });

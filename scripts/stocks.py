@@ -41,10 +41,18 @@ def tencent(symbol):
     """Shenzhen, Shanghai and Hong Kong daily closes (forward-adjusted) from Tencent's quote service."""
     code, ex = symbol.split(".")
     key = {"SZ": f"sz{code}", "SS": f"sh{code}", "HK": f"hk{code.zfill(5)}"}[ex]
-    data = json.loads(get(f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={key},day,,,1300,qfq", {"Referer": "https://gu.qq.com/"}))
-    node = (data.get("data") or {}).get(key) or {}
-    days = node.get("qfqday") or node.get("day") or []
-    return [(r[0], float(r[2])) for r in days if len(r) > 2], f"Tencent {key}"
+    out = {}
+    a = datetime.now(timezone.utc) - timedelta(days=1900)
+    while a < datetime.now(timezone.utc):  # Tencent returns at most ~640 days per request, so ask in chunks of 700 calendar days
+        b = a + timedelta(days=700)
+        data = json.loads(get(f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={key},day,{a:%Y-%m-%d},{b:%Y-%m-%d},640,qfq", {"Referer": "https://gu.qq.com/"}))
+        node = (data.get("data") or {}).get(key) or {}
+        for r in node.get("qfqday") or node.get("day") or []:
+            if len(r) > 2:
+                out[r[0]] = float(r[2])
+        a = b + timedelta(days=1)
+        time.sleep(0.6)
+    return sorted(out.items()), f"Tencent {key}"
 
 
 def sina(symbol):

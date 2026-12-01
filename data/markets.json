@@ -110,10 +110,6 @@
  "lithium": {
   "recent": [
    [
-    "2026-11-13",
-    13576
-   ],
-   [
     "2026-11-16",
     13236
    ],
@@ -156,6 +152,10 @@
    [
     "2026-11-30",
     12561
+   ],
+   [
+    "2026-12-01",
+    12699
    ]
   ],
   "source": "Guangzhou futures close (via Sina Finance), at the ECB rate",

@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=202611251845">
+<link rel="stylesheet" href="assets/style.css?v=202612011220">
 </head>
 <body>
 <button class="skip" id="skip" type="button">Skip to content</button>
@@ -24,6 +24,7 @@
         <button type="button" data-tab="news" class="tab">News <span class="count" id="news-count"></span></button>
         <button type="button" data-tab="rules" class="tab">Regulations <span class="count is-new" id="rules-new" hidden></span></button>
         <button type="button" data-tab="bid" class="tab">Bidding desk</button>
+        <button type="button" data-tab="stocks" class="tab">Stocks</button>
         <button type="button" data-tab="risk" class="tab">Risk</button>
       </nav>
       <div class="top-actions">
@@ -203,6 +204,28 @@
   </section>
 
   <!-- RISK NAVIGATOR: price and supply risk scores, drivers, typical responses -->
+  <section class="page" id="page-stocks" data-page="stocks" hidden>
+    <div class="panel" style="--sec:var(--l2)">
+      <div class="panel-head"><h2>Battery makers' share prices</h2></div>
+      <p class="sub" id="stk-sub"></p>
+      <div id="stk-table"></div>
+    </div>
+    <div class="panel" style="--sec:var(--l2)">
+      <div class="panel-head"><h2>How the shares have moved</h2>
+        <div class="seg" id="stk-period" role="group" aria-label="Period"><button type="button" data-d="30">1M</button><button type="button" data-d="91">3M</button><button type="button" data-d="182">6M</button><button type="button" data-d="365">1Y</button></div>
+      </div>
+      <p class="sub">Each line starts at 100 at the start of the period, so moves compare directly. Tap a company to add or remove it; hover the chart for the values on a day.</p>
+      <div class="chips stk-chips" id="stk-chips"></div>
+      <div class="chart" id="stk-chart"></div>
+    </div>
+    <div class="panel" style="--sec:var(--l2)">
+      <div class="panel-head"><h2>Same company, two markets</h2></div>
+      <p class="sub">CATL and BYD are listed in Shenzhen and in Hong Kong. The gap between the two prices, at today's exchange rates, shows where investors pay more.</p>
+      <div class="kpis" id="stk-pairs"></div>
+    </div>
+    <p class="sub stk-notes" id="stk-notes"></p>
+  </section>
+
   <section class="page" id="page-risk" data-page="risk" hidden>
     <div class="panel risk-head">
       <div class="rh-top">
@@ -469,8 +492,8 @@
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="tip" id="tip" hidden></div>
-<script src="assets/d3.min.js?v=202611251845"></script>
-<script src="assets/app.js?v=202611251845"></script>
-<script src="assets/search.js?v=202611251845"></script>
+<script src="assets/d3.min.js?v=202612011220"></script>
+<script src="assets/app.js?v=202612011220"></script>
+<script src="assets/search.js?v=202612011220"></script>
 </body>
 </html>

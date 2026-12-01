@@ -1,9 +1,9 @@
 (() => {
   'use strict';
-  const FILES = ['cellmakers', 'cellmodels', 'plants', 'vehicles', 'standards', 'safety', 'live', 'markets', 'profile', 'meta', 'latest', 'lithium', 'cell314', 'systems', 'rawmats', 'news', 'weekly', 'forecasts', 'costmodel', 'evcells', 'events', 'risk', 'regulations', 'tenders', 'landed', 'indiastorage', 'packmodel'];
+  const FILES = ['cellmakers', 'cellmodels', 'plants', 'vehicles', 'standards', 'safety', 'live', 'markets', 'profile', 'meta', 'latest', 'lithium', 'cell314', 'systems', 'rawmats', 'news', 'weekly', 'forecasts', 'costmodel', 'evcells', 'events', 'risk', 'regulations', 'tenders', 'landed', 'indiastorage', 'packmodel', 'stocks'];
   const VAT = 1.13;
   const RANGES = [['1M', 31], ['3M', 92], ['6M', 183], ['1Y', 366], ['3Y', 1096], ['5Y', 1827], ['All', 0]];
-  const TABS = ['overview', 'materials', 'news', 'rules', 'bid', 'calculator', 'storage', 'risk', 'chain'];
+  const TABS = ['overview', 'materials', 'news', 'rules', 'bid', 'calculator', 'storage', 'stocks', 'risk', 'chain'];
   const SUBS = ['all', 'lithium', 'cells', 'systems'];
   const LEGACY = { power: 'overview', brief: 'overview', lithium: 'chain/mining', cells: 'chain/cells', systems: 'chain/systems', 'materials/lithium': 'chain/mining', 'materials/cells': 'chain/cells', 'materials/systems': 'chain/systems', calculator: 'calculator', storage: 'storage' };
   const LAYER_COLOR = { lithium: '--amber', cathode: '--plum', cell314: '--blue', cell587: '--teal', evcell: '--magenta', pack: '--green', system: '--indigo', system_award: '--indigo' };
@@ -2735,6 +2735,101 @@
       ibx.appendChild(el('p', 'sub', 'Before GST, which is usually credited. Insurance at 1.125% of the China price, as Indian customs assumes. Rupees at the ECB rate.'));
     }
   }
+  // ---------- Stocks: battery makers' share prices (data/stocks.json, refreshed on weekdays by GitHub Actions) ----------
+  const STK = { period: 365, on: null };
+  const STK_COLOR = { 'catl-a': '--teal', 'byd-a': '--indigo', calb: '--orange', eve: '--plum', lges: '--rose', sdi: '--amber', skinno: '--green', gotion: '--blue', rept: '--magenta', sunwoda: '--slate', farasis: '--chart-muted', greatpower: '--l5' };
+  const stkColor = (r) => STK_COLOR[r.id] || '--slate';
+  const stkUsd = (r) => (r.close_usd == null ? '–' : r.close_usd >= 100 ? '$' + d3.format(',.0f')(r.close_usd) : '$' + r.close_usd.toFixed(2));
+  function stkChg(v) {
+    const td = el('td', 'num stk-chg');
+    if (v == null) { td.textContent = '–'; return td; }
+    td.classList.add(v > 0.05 ? 'pos' : v < -0.05 ? 'neg' : 'flat');
+    td.textContent = (v > 0.05 ? '▲ ' : v < -0.05 ? '▼ ' : '') + (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+    return td;
+  }
+  function stkSpark(r) {
+    const W = 120, H = 30; const pts = (r.series || []).map(([d, v]) => [parse(d), v]);
+    const svg = d3.create('svg').attr('class', 'stk-spark').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H).attr('aria-hidden', 'true');
+    if (pts.length < 2) return svg.node();
+    const x = d3.scaleTime(d3.extent(pts, (p) => p[0]), [1, W - 1]); const y = d3.scaleLinear(d3.extent(pts, (p) => p[1]), [H - 3, 3]);
+    const up = pts[pts.length - 1][1] >= pts[0][1];
+    svg.append('path').attr('d', d3.line().x((p) => x(p[0])).y((p) => y(p[1]))(pts)).attr('fill', 'none').attr('stroke', css(up ? '--ok' : '--bad')).attr('stroke-width', 1.5);
+    return svg.node();
+  }
+  function stkRange(r) {
+    const td = el('td', 'stk-range');
+    if (r.hi52 == null || r.lo52 == null || r.hi52 <= r.lo52) { td.textContent = '–'; return td; }
+    const pos = Math.max(0, Math.min(1, (r.close - r.lo52) / (r.hi52 - r.lo52)));
+    const bar = el('span', 'stk-rbar'); const dot = el('i'); dot.style.left = (pos * 100) + '%'; bar.appendChild(dot);
+    const lab = el('span', 'stk-rlab', pos >= 0.95 ? 'near the 1-year high' : pos <= 0.05 ? 'near the 1-year low' : `${Math.round(pos * 100)}% of the way up`);
+    td.append(bar, lab); td.title = `1-year low to high, in ${r.currency === 'CNY' ? 'local currency' : r.currency}`; return td;
+  }
+  function renderStocks() {
+    const S0 = D.stocks || {}; const rows = S0.rows || []; const box = $('#stk-table');
+    if (!rows.length) { fail(box, 'Share prices have not loaded yet'); return; }
+    const latest = d3.max(rows, (r) => r.date);
+    $('#stk-sub').textContent = `End-of-day closes for ${shortDay(parse(latest))}, in US$. Changes are in each share's own currency, as local investors see them.`;
+    box.replaceChildren();
+    const t = el('table', 'rtable stk-t'); const th = el('thead'); const hr = el('tr');
+    [['Company', ''], ['Price, US$', 'num'], ['Day', 'num'], ['Week', 'num'], ['Month', 'num'], ['This year', 'num'], ['1 year', 'num'], ['1-year range', ''], ['Last 12 months', '']].forEach(([h, c]) => hr.appendChild(el('th', c, h)));
+    th.appendChild(hr); t.appendChild(th); const tb = el('tbody'); t.appendChild(tb);
+    [['China', 'Shenzhen and Shanghai (A-shares)'], ['Hong Kong', 'Hong Kong'], ['Korea', 'Seoul']].forEach(([m, lab]) => {
+      const rs = rows.filter((r) => r.market === m); if (!rs.length) return;
+      const g = el('tr', 'stk-grp'); const gc = el('td', null, lab); gc.colSpan = 9; g.appendChild(gc); tb.appendChild(g);
+      rs.forEach((r) => {
+        const tr = el('tr'); const nm = el('td', 'stk-name');
+        nm.append(el('b', null, r.name), el('span', 'stk-tk', `${r.listing} · ${r.ticker.replace(/\.(SZ|SS|HK|KS)$/, '')}`));
+        if (r.note) nm.appendChild(el('span', 'stk-note', r.note));
+        if (r.stale || r.date < latest) nm.appendChild(el('span', 'stk-note', `Last price ${shortDay(parse(r.date))}`));
+        const pr = el('td', 'num strong', stkUsd(r)); pr.title = `${r.currency} ${d3.format(',')(r.close)} at the ECB rate`;
+        const sp = el('td', 'stk-sp'); sp.appendChild(stkSpark(r));
+        tr.append(nm, pr, stkChg(r.chg_1d), stkChg(r.chg_1w), stkChg(r.chg_1m), stkChg(r.chg_ytd), stkChg(r.chg_1y), stkRange(r), sp);
+        tb.appendChild(tr);
+      });
+    });
+    const wrap = el('div', 'table-wrap'); wrap.appendChild(t); box.appendChild(wrap);
+    // the same company in Shenzhen and Hong Kong
+    const pb = $('#stk-pairs'); pb.replaceChildren(); const fx = S0.fx || {};
+    const pairs = d3.groups(rows.filter((r) => r.pair), (r) => r.pair);
+    pairs.forEach(([, ps]) => {
+      const a = ps.find((r) => r.market === 'China'), h = ps.find((r) => r.market === 'Hong Kong'); if (!a || !h || !fx.CNY || !fx.HKD) return;
+      const hInA = h.close * fx.CNY.per_usd / fx.HKD.per_usd; const prem = (hInA / a.close - 1) * 100;
+      const c = el('div', 'kpi'); c.append(el('span', 'k', `${a.name}: Hong Kong against Shenzhen`), el('span', 'v', (prem > 0 ? '+' : '') + prem.toFixed(0) + '%'), el('span', 'd', prem >= 0 ? `Hong Kong shares cost ${prem.toFixed(0)}% more than the same company's Shenzhen shares (${stkUsd(h)} against ${stkUsd(a)})` : `Hong Kong shares cost ${(-prem).toFixed(0)}% less than the Shenzhen shares (${stkUsd(h)} against ${stkUsd(a)})`));
+      pb.appendChild(c);
+    });
+    // performance chart, rebased to 100
+    const opts = rows.filter((r) => !(r.pair && r.market === 'Hong Kong'));
+    if (!STK.on) STK.on = new Set(opts.filter((r) => ['catl-a', 'byd-a', 'calb', 'lges', 'sdi', 'skinno', 'eve'].includes(r.id)).map((r) => r.id));
+    const chips = $('#stk-chips'); chips.replaceChildren();
+    opts.forEach((r) => { const b = el('button', null, r.name); b.type = 'button'; b.style.setProperty('--cc', css(stkColor(r))); b.setAttribute('aria-pressed', String(STK.on.has(r.id))); b.addEventListener('click', () => { if (STK.on.has(r.id)) STK.on.delete(r.id); else STK.on.add(r.id); renderStocks(); }); chips.appendChild(b); });
+    $$('#stk-period button').forEach((b) => { b.setAttribute('aria-pressed', String(+b.dataset.d === STK.period)); if (!b.dataset.ready) { b.dataset.ready = '1'; b.addEventListener('click', () => { STK.period = +b.dataset.d; renderStocks(); }); } });
+    stkChart($('#stk-chart'), opts.filter((r) => STK.on.has(r.id)).map((r) => ({ r, color: stkColor(r) })), STK.period);
+    const n = $('#stk-notes'); n.replaceChildren();
+    const f = fx.CNY || fx.KRW || {};
+    n.append(document.createTextNode('Closing prices from '), link('Eastmoney', 'https://quote.eastmoney.com/'), document.createTextNode(' (Shenzhen, Shanghai, Hong Kong; Tencent as a back-up) and '), link('Naver Finance', 'https://finance.naver.com/'), document.createTextNode(` (Seoul), adjusted for dividends and splits. US$ at the `), link('ECB reference rates', S0.fx_url || 'https://www.ecb.europa.eu/'), document.createTextNode(`${f.date ? ' of ' + shortDay(parse(f.date)) : ''}. Updated on weekdays at about 2:15 pm IST, after the Asian markets close (last update ${S0.updated || ''}). Market information only, not investment advice.`));
+  }
+  function stkChart(box, series, days) {
+    box.replaceChildren(); if (!series.length) { box.appendChild(el('p', 'sub', 'Pick at least one company above.')); return; }
+    const end = d3.max(series, (s) => parse(s.r.date)); const start = d3.utcDay.offset(end, -days);
+    const lines = series.map((s) => { const pts = (s.r.series || []).map(([d, v]) => [parse(d), v]).filter((p) => p[0] >= start); const b = pts.length ? pts[0][1] : null; return { ...s, pts: b ? pts.map((p) => [p[0], p[1] / b * 100]) : [] }; }).filter((l) => l.pts.length > 1);
+    const W = box.clientWidth || 800, H = 320; const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const all = lines.flatMap((l) => l.pts.map((p) => p[1])); const y = d3.scaleLinear([Math.min(90, d3.min(all)), Math.max(110, d3.max(all))], [H - 28, 12]).nice();
+    const ticks = y.ticks(5); const left = measure(svg, ticks.map(String)) + 12; const narrow = W < 600; const right = narrow ? 44 : 150;
+    const x = d3.scaleUtc([start, end], [left, W - right]);
+    svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(-(W - left - right))).call(axisStyle);
+    svg.append('g').attr('transform', `translate(0,${H - 28})`).call(d3.axisBottom(x).tickValues(d3.range(narrow ? 3 : 6).map((i, _, arr) => new Date(+start + (end - start) * (i + 0.5) / (narrow ? 3 : 6)))).tickFormat(d3.utcFormat(days > 100 ? '%b %y' : '%-d %b')).tickSize(0).tickPadding(10)).call(axisStyle);
+    svg.append('line').attr('x1', left).attr('x2', W - right).attr('y1', y(100)).attr('y2', y(100)).attr('stroke', css('--axis')).attr('stroke-dasharray', '4 4');
+    lines.forEach((l) => svg.append('path').attr('d', d3.line().x((p) => x(p[0])).y((p) => y(p[1]))(l.pts)).attr('fill', 'none').attr('stroke', css(l.color)).attr('stroke-width', 2));
+    // end labels, nudged apart
+    const labs = lines.map((l) => ({ l, y: y(l.pts[l.pts.length - 1][1]), v: l.pts[l.pts.length - 1][1] })).sort((a, b) => a.y - b.y);
+    labs.forEach((a, i) => { if (i && a.y - labs[i - 1].y < 14) a.y = labs[i - 1].y + 14; });
+    labs.forEach((a) => svg.append('text').attr('x', W - right + 6).attr('y', a.y + 4).attr('font-size', 12).attr('font-weight', 600).attr('fill', css(a.l.color)).text(`${narrow ? '' : a.l.r.name + ' '}${a.v >= 100 ? '+' : ''}${(a.v - 100).toFixed(0)}%`));
+    const rule = svg.append('line').attr('y1', 12).attr('y2', H - 28).attr('stroke', css('--axis')).attr('opacity', 0);
+    svg.append('rect').attr('x', left).attr('y', 0).attr('width', W - left - right).attr('height', H - 28).attr('fill', 'transparent')
+      .on('pointermove pointerdown', (ev) => { const [mx] = d3.pointer(ev); const d = x.invert(mx); rule.attr('x1', mx).attr('x2', mx).attr('opacity', 1);
+        showTip(ev, (t) => { tipNote(t, d3.utcFormat('%-d %b %Y')(d)); lines.map((l) => { const i = Math.max(0, d3.bisector((p) => p[0]).right(l.pts, d) - 1); return [l, l.pts[i][1]]; }).sort((a, b) => b[1] - a[1]).forEach(([l, v]) => tipRow(t, css(l.color), l.r.name, `${v >= 100 ? '+' : ''}${(v - 100).toFixed(1)}%`)); }); })
+      .on('pointerleave', onLeave(() => { rule.attr('opacity', 0); hideTip(); }));
+  }
   function renderBidTenders() {
     const wi = $('#bid-wacc'), oi = $('#bid-om');
     [[wi, 'wacc'], [oi, 'om']].forEach(([i, k]) => { if (!i.dataset.ready) { i.dataset.ready = '1'; i.addEventListener('input', () => { BID[k] = Math.max(0, +i.value || 0); renderBidTenders(); }); } });
@@ -2821,6 +2916,7 @@
     rules: 'M12 3v18M7.5 21h9M5 7h14M5 7l-2.5 6a2.6 2.6 0 0 0 5 0L5 7M19 7l-2.5 6a2.6 2.6 0 0 0 5 0L19 7',
     calc: 'M6.5 2.5h11A1.5 1.5 0 0 1 19 4v16a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1.5-1.5zM8 6h8v3.5H8zM8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01',
     shield: 'M12 2.5 4.5 5.5v6c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10v-6L12 2.5zM9 12l2.2 2.2L15.5 10',
+    trend: 'M3.5 17.5l5.5-5.5 4 4 7.5-7.5M15 8.5h5.5V14M3.5 21h17',
     map: 'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5zM9 4v13.5M15 6.5V20',
     link: 'M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2',
     chain: 'M4 6h4v4H4zM10 14h4v4h-4zM16 6h4v4h-4zM8 8h8M12 10v4',
@@ -2843,6 +2939,9 @@
     calculator: { icon: 'calc', color: '--l4', eyebrow: 'Bidding desk · Automotive cell cost', title: 'What would an EV cell and a CV pack cost?',
       say: () => 'Move raw-material prices and see what an automotive LFP cell, of the kind used in e-buses and e-trucks, and a CV battery pack would cost. Starts at today\u2019s prices; estimates from public data, not quotes.',
       key: () => { try { const c = cellCost(calcBaseEV()); return { label: 'Automotive LFP cell, cost to make today', value: fmtUsd1(c.total), unit: '/kWh', move: 'From today\u2019s material prices' }; } catch (e) { return null; } } },
+    stocks: { icon: 'trend', color: '--l2', eyebrow: 'Stocks', title: 'Battery makers on the stock market',
+      say: () => 'End-of-day share prices of the big Chinese, Hong Kong and Korean cell makers, in US$, with how far each has moved over a day, a week, a month and a year.',
+      key: () => { const rs = ((D.stocks || {}).rows || []).filter((r) => r.chg_1d != null); if (!rs.length) return null; const t = d3.greatest(rs, (r) => Math.abs(r.chg_1d)); return { label: `Biggest move today: ${t.name} (${t.market === 'Hong Kong' && t.pair ? 'Hong Kong' : t.market})`, value: (t.chg_1d > 0 ? '+' : '') + t.chg_1d.toFixed(1) + '%', unit: '', move: `Closed ${shortDay(parse(t.date))}` }; } },
     risk: { icon: 'shield', color: '--l1', eyebrow: 'Risk', title: 'Where the risk sits',
       say: () => 'Price and supply risk for battery materials and cells, scored 0\u201310 from a buyer\u2019s point of view every morning, plus a three-year outlook.',
       extra: () => { const a = el('a', 'ol-jump', 'See the next three years \u2193'); a.href = '#risk'; a.id = 'ol-jump'; return a; },
@@ -3670,7 +3769,7 @@
   function refocus() { if (S.focusSel && Date.now() < S.focusUntil) requestAnimationFrame(() => { const e = $(S.focusSel); if (!e) return; const sec = e.closest('.rv'); if (sec) sec.classList.remove('pre'); e.scrollIntoView({ block: blockFor(e) }); e.classList.add('flash'); setTimeout(() => e.classList.remove('flash'), 1800); }); }
 
   // ---------- tabs ----------
-  const RENDER = { bid: renderBid, overview: renderOverview, materials: renderMaterialsPage, news: renderNews, calculator: () => { renderCalc(); renderLanded(); }, storage: renderStorage, chain: renderChain, risk: renderRisk, rules: renderRules };
+  const RENDER = { bid: renderBid, overview: renderOverview, materials: renderMaterialsPage, news: renderNews, calculator: () => { renderCalc(); renderLanded(); }, storage: renderStorage, stocks: renderStocks, chain: renderChain, risk: renderRisk, rules: renderRules };
   const NAV = { cur: null };
   // jargon explained where it first appears on a page (dotted underline, hover or tap for the meaning)
   const GLOSS = [
@@ -3740,7 +3839,7 @@
     if (nav) applyParams(route);
     requestAnimationFrame(() => { try { glossify($(`#page-${tab}`)); } catch (e) { console.error(e); } });
   }
-  const TAB_ICON = { overview: 'chain', news: 'news', rules: 'rules', bid: 'calc', calculator: 'calc', risk: 'shield' };
+  const TAB_ICON = { overview: 'chain', news: 'news', rules: 'rules', bid: 'calc', calculator: 'calc', stocks: 'trend', risk: 'shield' };
   { const br = $('.brand'); if (br) br.addEventListener('click', (e) => { e.preventDefault(); if (S.tab === 'overview') window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); else go('overview'); }); }
   $$('.tab').forEach((b) => { const ic = el('span', 'tab-ic'); ic.appendChild(svgIcon(TAB_ICON[b.dataset.tab] || 'map', 22)); b.prepend(ic); b.addEventListener('click', () => go(b.dataset.tab)); });
   { const sk = $('#skip'); if (sk) sk.addEventListener('click', () => { const m = $('main'); m.setAttribute('tabindex', '-1'); m.focus(); window.scrollTo({ top: $('main').offsetTop - 10 }); }); }

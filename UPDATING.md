@@ -195,3 +195,21 @@ The search box in the header (also Ctrl K / ⌘K, or `/`) runs entirely in the v
 - Direct answers are worked out in the browser from the same data (never guessed): a price now, its change over a day / week / month / 3 or 6 months / year ("How much did lithium fall this month?"), a 2027–2029 outlook ("EV cell price 2028"), the landed cost in India from the Bidding desk ("landed cost of 314 Ah cell"), and a date ("When does the China export pause end?"). Matched words are highlighted, with a snippet when they matched only in the story's "What it means" text.
 - A "Didn't find what you needed?" link under the results opens an email to `profile.json` → `feedback_email` with the search filled in; it is hidden while that field is empty.
 
+
+## Stocks tab (share prices)
+
+- **What it shows:** end-of-day share prices of the big Chinese, Hong Kong and Korean battery makers. The list is in `data/stocks_config.json`; add or remove a company there.
+  - Prices are shown in US$ only. Never show yuan.
+  - Day, week, month, this-year and 1-year changes are in each share's own currency.
+  - Also shown: the 1-year range, a 12-month sparkline, a chart rebased to 100 (1M/3M/6M/1Y), and the Hong Kong vs Shenzhen gap for CATL and BYD.
+- **How it updates:** `.github/workflows/stocks.yml` runs `scripts/stocks.py` on weekdays at 14:15 IST, after the Asian markets close, and commits `data/stocks.json`. It never triggers the email or the risk run.
+- **Sources:**
+  - Shenzhen, Shanghai and Hong Kong: Eastmoney, with Tencent and Sina as back-ups.
+  - Seoul: Naver Finance.
+  - Yahoo is the last resort; it blocks GitHub's servers with error 429.
+  - FX: ECB reference rates.
+- **If a fetch fails:** the company keeps its last good row with `stale: true`, and the tab shows "Last price D Mon". Rows marked `optional` (Farasis, Great Power) are simply dropped.
+- **Notes:**
+  - SK On (SK's battery arm) isn't listed, so the tab shows its parent, SK Innovation, with a note saying so.
+  - The BYD Hong Kong discount to Shenzhen (about a third in late 2026) is real. It was checked against Investing.com quotes.
+  - The tab is market information only, not investment advice. The footnote says so.

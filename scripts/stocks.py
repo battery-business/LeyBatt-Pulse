@@ -109,6 +109,37 @@ def ecb_fx():
     return {c: {"per_usd": round(float(rec[c]) / usd, 6), "date": d} for c in ("CNY", "HKD", "KRW")}
 
 
+def ecb_hist(days=420):
+    """Daily US$ cross rates for yuan, Hong Kong dollar and won from the ECB's full history file: [(date, {ccy: per_usd})]."""
+    import csv, io, zipfile
+    blob = urllib.request.urlopen(urllib.request.Request("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip", headers=UA), timeout=90).read()
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        text = z.read(z.namelist()[0]).decode("utf-8")
+    cut = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d")
+    out = []
+    for rec in csv.DictReader(io.StringIO(text)):
+        rec = {k.strip(): (v or "").strip() for k, v in rec.items() if k}
+        d = rec.get("Date", "")
+        if d < cut:
+            continue
+        try:
+            usd = float(rec["USD"])
+            out.append((d, {c: float(rec[c]) / usd for c in ("CNY", "HKD", "KRW")}))
+        except (KeyError, ValueError):
+            continue
+    return sorted(out)
+
+
+def rate_on(hist, ccy, day):
+    v = None
+    for d, r in hist:
+        if d <= day:
+            v = r.get(ccy)
+        else:
+            break
+    return v
+
+
 def at_or_before(rows, day):
     v = None
     for d, c in rows:
@@ -148,6 +179,12 @@ def main():
         prev = json.loads(OUT.read_text()).get("fx", {}) if OUT.exists() else {}
         fx.update(prev)
     fx["USD"] = {"per_usd": 1.0, "date": None}
+    try:
+        hist = ecb_hist()
+        print(f"ECB history: {len(hist)} days")
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::ECB history: {type(e).__name__} {str(e)[:120]} (US$ price history skipped)")
+        hist = []
     out_rows = []
     for c in cfg["rows"]:
         meta, rows = chart(c["ticker"])
@@ -172,6 +209,14 @@ def main():
             "hi52": sig(max(yr)) if yr else None, "lo52": sig(min(yr)) if yr else None,
             "series": [[dd, sig(cc)] for dd, cc in rows if dd > f(366)],
         }
+        if hist and ccy in ("CNY", "HKD", "KRW"):  # US$ at each day's ECB rate, so the price chart is right in US$
+            su = []
+            for dd, cc in rows:
+                if dd > f(366):
+                    fxd = rate_on(hist, ccy, dd)
+                    if fxd:
+                        su.append([dd, sig(cc / fxd)])
+            r["series_usd"] = su
         out_rows.append({k: v for k, v in r.items() if v is not None or k in ("chg_1d",)})
         print(f"{c['ticker']}: {ccy} {close:.2f} on {d} ({len(rows)} days, {meta['source']})")
         time.sleep(1.5)

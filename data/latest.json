@@ -63,13 +63,13 @@
   "id": "pack",
   "layer": "Pack",
   "label": "Storage pack, global average",
-  "price": "$70",
+  "price": "$89",
   "unit": "per kWh",
-  "asof": "2025",
-  "move": "Annual survey only",
-  "direction": "flat",
+  "asof": "2026",
+  "move": "+23% vs 2025 (annual survey)",
+  "direction": "up",
   "source": "BloombergNEF",
-  "url": "https://about.bnef.com/insights/clean-transport/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour-despite-rising-metal-prices-bloombergnef/"
+  "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
  },
  {
   "id": "system",

@@ -141,17 +141,6 @@
   "so": "Last day to comment on local-content rules for Indian storage tenders."
  },
  {
-  "date": "2026-12-04",
-  "what": "CESL tender for e-truck battery swapping with high-capacity charging (plus charging for two-, three- and four-wheelers) at JNPA port, Navi Mumbai, on a build-own-operate model: bids due 2:30 pm (date per the CESL tender page)",
-  "kind": "India tender",
-  "source": "CESL",
-  "url": "https://convergence.co.in/tender",
-  "short": "CESL JNPA e-truck swapping bids due",
-  "weight": 2,
-  "seg": "CVs",
-  "so": "A port-run swap and fast-charge network for heavy e-trucks: a test of swapping as an alternative to carrying bigger packs."
- },
- {
   "date": "2026-11-26",
   "what": "Solaris unveils a new intercity bus in battery-electric and hydrogen versions (pack size not yet disclosed)",
   "kind": "Event",
@@ -219,6 +208,17 @@
   "weight": 2,
   "seg": "BESS",
   "so": "3.2 GWh of four-hour storage goes to auction: a large block of cell and container demand in India."
+ },
+ {
+  "date": "2026-12-04",
+  "what": "CESL tender for e-truck battery swapping with high-capacity charging (plus charging for two-, three- and four-wheelers) at JNPA port, Navi Mumbai, on a build-own-operate model: bids due 2:30 pm (date per the CESL tender page)",
+  "kind": "India tender",
+  "source": "CESL",
+  "url": "https://convergence.co.in/tender",
+  "short": "CESL JNPA e-truck swapping bids due",
+  "weight": 2,
+  "seg": "CVs",
+  "so": "A port-run swap and fast-charge network for heavy e-trucks: a test of swapping as an alternative to carrying bigger packs."
  },
  {
   "date": "2026-12-08",
@@ -503,6 +503,18 @@
   "weight": 2,
   "seg": "CVs",
   "so": "India's biggest e-bus maker enters electric trucks: one more domestic e-truck competitor."
+ },
+ {
+  "date": "2027-04-01",
+  "precision": "month",
+  "what": "Replus Engitech's up-to-3 GWh pack supply to EKA Mobility (about 5,000 e-buses and 4,000 trucks) covers FY2027-28, starting April 2027",
+  "kind": "India competitor",
+  "source": "Autocar Professional",
+  "url": "https://www.autocarpro.in/news/replus-engitech-eka-mobility-sign-3-gwh-battery-mou-136259",
+  "short": "EKA's 3 GWh Replus pack supply window opens",
+  "weight": 2,
+  "seg": "CVs",
+  "so": "A large Indian e-bus maker's domestic pack supply begins: more locally assembled packs for heavy CVs."
  },
  {
   "date": "2027-04-30",

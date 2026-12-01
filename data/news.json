@@ -1459,48 +1459,6 @@
   "id": "n250"
  },
  {
-  "id": "n236",
-  "date": "2026-11-17",
-  "day": "17 Nov",
-  "headline": "Guangzhou lithium carbonate futures rebound: the most-traded LC2701 contract closed about 5.2% higher at some $13,910 a tonne on 17 Nov after touching new lows, while SMM's battery-grade spot average slipped to about $13,290 as buyers held back",
-  "seg": "Batteries",
-  "so": "Futures bounced off their lows but spot kept easing: lithium costs for cells stay near the bottom of this year's range for now.",
-  "impact": [
-   {
-    "k": "cost",
-    "s": 0
-   }
-  ],
-  "weight": 1,
-  "category": "Lithium & materials",
-  "effect": "Futures rebound",
-  "direction": "up",
-  "source": "SMM",
-  "url": "https://news.metal.com/newscontent/2TCIJG5CHDXFTNB5RMI3KU3SYAZVRNYMULB5IUQ-smm-lithium-carbonate-daily-review-on-november-17-spot-lithium-carbonate-continued-to-pull-back-while-futures-bottomed-out-and-closed-higher-on-reduced-positions",
-  "sources": "SMM"
- },
- {
-  "id": "n237",
-  "date": "2026-11-17",
-  "day": "17 Nov",
-  "headline": "Albemarle completes another spodumene concentrate auction: 16,785 dry tonnes sold at about $1,241.5 per tonne CIF on an SC6 basis",
-  "seg": "Batteries",
-  "so": "A fresh ore auction near $1,240 a tonne gives a market check on lithium raw-material costs while chemical prices sit near their lows.",
-  "impact": [
-   {
-    "k": "cost",
-    "s": 0
-   }
-  ],
-  "weight": 1,
-  "category": "Lithium & materials",
-  "effect": "Spodumene auction",
-  "direction": "flat",
-  "source": "SMM",
-  "url": "https://news.metal.com/newscontent/4SEXBJTWRRP35FAB2H3FDXU7WO3MWP7JSIS6NXQ-smm-flash-albemarle-completed-a-new-round-of-spodumene-concentrate-bidding",
-  "sources": "SMM"
- },
- {
   "id": "n238",
   "date": "2026-11-16",
   "day": "16 Nov",
@@ -1605,27 +1563,6 @@
   "source": "Mercom India",
   "url": "https://www.mercomindia.com/daily-news-wrap-up-guvnl-names-winner-of-1-gw-4-gwh-battery-storage-auction",
   "sources": "Mercom India"
- },
- {
-  "id": "n242",
-  "date": "2026-11-17",
-  "day": "17 Nov",
-  "headline": "Toyota recalls about 19,000 C-HR+ electric SUVs worldwide (and about 10,000 C-HR EVs in North America) over battery-control software that can overcharge the pack during regenerative braking at high charge; the EV control unit gets reprogrammed",
-  "seg": "Batteries",
-  "so": "A battery-management software fault, not a cell defect, forced a global recall: BMS charge limits in regenerative mode need careful validation.",
-  "impact": [
-   {
-    "k": "policy",
-    "s": 0
-   }
-  ],
-  "weight": 1,
-  "category": "Packs & BMS",
-  "effect": "BMS recall",
-  "direction": "flat",
-  "source": "electrive",
-  "url": "https://www.electrive.com/2026/11/17/toyota-recalls-c-hr-worldwide-due-to-battery-control-unit-issue/",
-  "sources": "electrive"
  },
  {
   "id": "n231",
@@ -3755,5 +3692,214 @@
   "source": "Battery-News.de",
   "url": "https://battery-news.de/2026/11/25/lg-energy-solution-bereitet-offenbar-produktionslinien-fuer-lmr-batterien-vor",
   "sources": "Battery-News.de"
+ },
+ {
+  "id": "n316",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "BloombergNEF's 2026 survey: average lithium-ion pack prices rise 5% to $117/kWh, the first rise in years; storage racks up 23% to $89, BEV packs $104 (cells $78), LFP packs $88, India $121 (+3%), China $88; sodium-ion cells about $80. BNEF expects prices to fall again in 2027",
+  "seg": "Batteries",
+  "so": "Pack prices rose in 2026 on storage demand and policy costs, with India at $121/kWh: a fresh benchmark for pack quotes, and BNEF expects 2027 to fall again.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "Packs & BMS",
+  "effect": "Pack prices up 5%",
+  "direction": "up",
+  "source": "BloombergNEF",
+  "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/",
+  "sources": "BloombergNEF"
+ },
+ {
+  "id": "n317",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "EKA Mobility and Replus Engitech (an HEG Advanced Materials unit) sign a non-binding MoU for up to 3 GWh of lithium-ion packs with BMS and thermal systems in FY2027-28, enough for about 5,000 e-buses and 4,000 medium and heavy trucks",
+  "seg": "CVs",
+  "so": "An Indian e-bus maker lines up 3 GWh of locally assembled packs for about 9,000 buses and trucks: a large domestic pack supply deal for heavy CVs.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "3 GWh pack MoU",
+  "direction": "up",
+  "source": "Autocar Professional",
+  "url": "https://www.autocarpro.in/news/replus-engitech-eka-mobility-sign-3-gwh-battery-mou-136259",
+  "sources": "Autocar Professional · SMEStreet",
+  "source2": "SMEStreet",
+  "url2": "https://smestreet.in/sectors/replus-engitech-eka-mobility-mou-3-gwh-battery-supply-12856615",
+  "alert": true,
+  "alert_reason": "3 GWh e-bus pack deal",
+  "short": "EKA lines up 3 GWh of packs from Replus for 9,000 e-buses and trucks"
+ },
+ {
+  "id": "n318",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "India registers 3,730 electric trucks and buses in November (Vahan), up 110% from 1,772 a year earlier but below October's 4,908; electric now 3.9% of truck and bus registrations",
+  "seg": "CVs",
+  "so": "Electric truck and bus registrations doubled on the year in November: heavy-CV pack demand keeps growing even after October's peak.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "E-CV sales double",
+  "direction": "up",
+  "source": "EV Talks",
+  "url": "https://electricvehicletalks.com/india-ev-sales-november-2026/",
+  "sources": "EV Talks · VehicleStats",
+  "source2": "VehicleStats",
+  "url2": "https://vehiclestats.in/electric/trucks-and-buses/"
+ },
+ {
+  "id": "n319",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "A privately run inter-state electric bus catches fire in a parking area near the Sonia Vihar toll plaza in Delhi about 30 minutes after a full charge; the lithium-ion pack kept reigniting and took about 4.5 hours to bring under control. No injuries; cause not yet known",
+  "seg": "CVs",
+  "so": "A second e-bus fire in Delhi this month, after charging: likely to sharpen scrutiny of pack safety and depot charging practice for bus operators.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "E-bus fire",
+  "direction": "flat",
+  "source": "Amar Ujala",
+  "url": "https://www.amarujala.com/delhi/fire-breaks-out-in-an-electric-bus-parked-in-a-parking-area-brought-under-control-in-four-and-a-half-hours-ashram-news-c-503-1-del1005-3999-2026-12-01",
+  "sources": "Amar Ujala"
+ },
+ {
+  "id": "n320",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "China brings in a group standard on cost accounting for power and storage batteries (cells, modules and systems) from 1 Dec, drafted with over 30 firms including CATL, BYD and State Grid, to curb selling below cost",
+  "seg": "Batteries",
+  "so": "A Chinese cost-accounting rule aimed at below-cost cell and system bids: deepest discounts on Chinese cells may become harder to get.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": -1
+   },
+   {
+    "k": "policy",
+    "s": 0
+   }
+  ],
+  "weight": 2,
+  "category": "Regulation & trade",
+  "effect": "Curb on below-cost bids",
+  "direction": "up",
+  "source": "Longbridge",
+  "url": "https://longbridge.com/en/news/307317198",
+  "sources": "Longbridge",
+  "risk": [
+   {
+    "m": "cell_ess",
+    "k": "price",
+    "s": 1
+   },
+   {
+    "m": "cell_ev",
+    "k": "price",
+    "s": 1
+   }
+  ]
+ },
+ {
+  "id": "n321",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "ACME Solar commissions about 1,343 MWh of battery storage in November, taking its operating storage to 6.98 GWh alongside 3.34 GW of renewables, and signs a 220 MW solar-plus-storage PPA at Morena, Madhya Pradesh",
+  "seg": "BESS",
+  "so": "One Indian developer now runs about 7 GWh of batteries: India's storage build-out is moving from tenders to operating plants.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "7 GWh operating",
+  "direction": "up",
+  "source": "ESS News",
+  "url": "https://www.ess-news.com/2026/12/01/indias-acme-solar-reaches-3-34-gw-of-renewables-6-98-gwh-of-bess/",
+  "sources": "ESS News · Saur Energy",
+  "source2": "Saur Energy",
+  "url2": "https://www.saurenergy.com/solar-energy-news/acmes-operational-bess-capacity-reaches-698-gwh-12855213"
+ },
+ {
+  "id": "n322",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Germany's four grid operators offer connections to 36 large battery projects totalling 12.4 GW, out of 346 applications asking for 156 GW; with earlier approvals close to 79 GW of batteries could connect",
+  "seg": "BESS",
+  "so": "Europe's largest market clears 12.4 GW of big batteries for grid connection: more demand pulling on global storage cell supply.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Energy storage",
+  "effect": "12.4 GW grid offers",
+  "direction": "up",
+  "source": "ESS News",
+  "url": "https://www.ess-news.com/2026/12/01/germany-awards-12-4-gw-of-grid-connections-to-large-scale-batteries/",
+  "sources": "ESS News"
+ },
+ {
+  "id": "n323",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Chinese sodium-ion capacity moves toward volume: Ronbay starts a 50,000 t/yr sodium cathode plant in Hubei, Green Storage files a 10 GWh sodium cell and pack base in Zhuhai, and Chaowei's first 2 GWh phase in Anqing is running",
+  "seg": "Batteries",
+  "so": "Several GWh of Chinese sodium-ion lines start up: a cheaper alternative chemistry for two-wheelers and small storage gets closer to scale.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "R&D & new products",
+  "effect": "Sodium-ion scale-up",
+  "direction": "down",
+  "source": "EnergyTrend",
+  "url": "https://www.energytrend.com/news/20261201-52654.html",
+  "sources": "EnergyTrend"
  }
 ]

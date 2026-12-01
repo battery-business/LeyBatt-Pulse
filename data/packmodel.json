@@ -136,16 +136,22 @@
  },
  "benchmarks": [
   {
-   "what": "Average LFP pack, all uses, 2025",
-   "usd": 81,
-   "source": "BloombergNEF via TaiyangNews",
-   "url": "https://taiyangnews.info/business/bloombergnef-battery-pack-prices-hit-new-low-in-2025"
+   "what": "Average LFP pack, all uses, 2026",
+   "usd": 88,
+   "source": "BloombergNEF",
+   "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
   },
   {
-   "what": "Average pack in China, all uses, 2025",
-   "usd": 84,
-   "source": "BloombergNEF via battery.mba",
-   "url": "https://www.battery.mba/resources/battery-cost-per-kwh"
+   "what": "Average pack in China, all uses, 2026 (+2% on 2025)",
+   "usd": 88,
+   "source": "BloombergNEF",
+   "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
+  },
+  {
+   "what": "Average pack in India, all uses, 2026 (+3% on 2025)",
+   "usd": 121,
+   "source": "BloombergNEF",
+   "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
   },
   {
    "what": "Bus and commercial vehicle packs in China, 2025 (outside China: $182)",
@@ -154,16 +160,16 @@
    "url": "https://www.evinfrastructurenews.com/ev-technology/bloomberg-nef-lithium-ion-battery-pack-prices-drop-worldwide-ev-applications-hit-by-higher-materials-cost"
   },
   {
-   "what": "Stationary storage packs, 2025",
-   "usd": 70,
-   "source": "BloombergNEF via DieselNet",
-   "url": "https://dieselnet.com/news/2025/12batteries.php"
+   "what": "Stationary storage racks, 2026 (+23% on 2025)",
+   "usd": 89,
+   "source": "BloombergNEF",
+   "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
   },
   {
-   "what": "Battery-electric car packs, 2025: cells were $79, 80% of the pack price",
-   "usd": 99,
-   "source": "BloombergNEF via EV Infrastructure News",
-   "url": "https://www.evinfrastructurenews.com/ev-technology/bloomberg-nef-lithium-ion-battery-pack-prices-drop-worldwide-ev-applications-hit-by-higher-materials-cost"
+   "what": "Battery-electric car packs, 2026: cells were $78",
+   "usd": 104,
+   "source": "BloombergNEF",
+   "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
   }
  ],
  "notes": [

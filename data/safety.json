@@ -78,6 +78,19 @@
    "lesson": null,
    "source": "The Logical Indian",
    "url": "https://thelogicalindian.com/delhi-dtc-electric-bus-catches-fire-133598/"
+  },
+  {
+   "id": "f-delhi-soniavihar-2026-11",
+   "date": "2026-11-30",
+   "kind": "E-bus fire",
+   "place": "Parking area near Sonia Vihar toll plaza, Delhi",
+   "country": "India",
+   "operator": "Private inter-state bus operator (not named)",
+   "what": "Electric bus caught fire about 30 minutes after a full charge and being taken off the charger; the lithium-ion pack kept reigniting and about 9 fire tenders took around 4.5 hours to control it; no injuries",
+   "cause": "Not determined (police investigating)",
+   "lesson": null,
+   "source": "Amar Ujala",
+   "url": "https://www.amarujala.com/delhi/fire-breaks-out-in-an-electric-bus-parked-in-a-parking-area-brought-under-control-in-four-and-a-half-hours-ashram-news-c-503-1-del1005-3999-2026-12-01"
   }
  ]
 }

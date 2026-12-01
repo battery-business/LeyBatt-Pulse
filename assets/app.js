@@ -2736,7 +2736,7 @@
     }
   }
   // ---------- Stocks: battery makers' share prices (data/stocks.json, weekdays) and why they moved (data/stocknotes.json, by hand) ----------
-  const STK = { per: 'chg_ytd', period: 365, area: '', allEv: false, cmp: null, cmpFor: null, avg: true };
+  const STK = { per: 'chg_ytd', period: 365, area: '', allEv: false, cmp: null, cmpFor: null, avg: true, mode: 'usd' };
   const STK_COLOR = { 'catl-a': '--teal', 'catl-h': '--teal', 'byd-a': '--indigo', 'byd-h': '--indigo', calb: '--orange', eve: '--plum', lges: '--rose', sdi: '--amber', skinno: '--green', gotion: '--blue', rept: '--magenta', sunwoda: '--slate', farasis: '--chart-muted', greatpower: '--l5' };
   const stkColor = (r) => STK_COLOR[r.id] || '--slate';
   const STK_PER_WORD = { chg_1d: 'today', chg_1w: 'this week', chg_1m: 'over the past month', chg_ytd: 'this year', chg_1y: 'over the past year' };
@@ -2759,7 +2759,12 @@
     if (t) requestAnimationFrame(() => t.scrollIntoView({ block: 'start', behavior: 'auto' }));
   }
   function stkSeries(r, start) { return (r.series || []).map(([d, v]) => [parse(d), v]).filter((p) => !start || p[0] >= start); }
-  function stkRebase(pts) { const b = pts.length ? pts[0][1] : null; return b ? pts.map((p) => [p[0], (p[1] / b) * 100]) : []; }
+  function stkRebase(pts) { const b = pts.length ? pts[0][1] : null; return b ? pts.map((p) => [p[0], (p[1] / b - 1) * 100]) : []; } // % change since the first day
+  function stkSeriesUsd(r, start) { // US$ at each day's ECB rate (series_usd); falls back to today's rate
+    if (r.series_usd && r.series_usd.length) return r.series_usd.map(([d, v]) => [parse(d), v]).filter((p) => !start || p[0] >= start);
+    const k = r.close_usd && r.close ? r.close_usd / r.close : null; return k ? stkSeries(r, start).map((p) => [p[0], p[1] * k]) : [];
+  }
+  const stkUsdV = (v) => (v >= 100 ? '$' + d3.format(',.0f')(v) : '$' + v.toFixed(2));
   function stkAvg(rows, start) { // equal-weight average of the rebased lines, carried over market holidays
     const ls = rows.map((r) => stkRebase(stkSeries(r, start))).filter((l) => l.length > 1); if (!ls.length) return [];
     const t0 = d3.max(ls, (l) => +l[0][0]);
@@ -2801,30 +2806,33 @@
     const ar = $('#stk-areas'); ar.replaceChildren();
     ['China', 'Korea'].forEach((c) => { const g = rs.filter((r) => stkCountry(r) === c); if (!g.length) return; const m = d3.mean(g, (r) => r[k]); const p = el('span', 'stk-area'); p.append(el('span', null, `${STK_AREA[c]}, average ${word}`), el('b', stkTone(m), stkPct(m))); ar.appendChild(p); });
   }
-  function stkLines(box, lines, o = {}) { // lines rebased to 100: [{label, color, pts, w, dash, faint}]; o.markers: [{t, line, n, title, onClick}]
+  function stkLines(box, lines, o = {}) { // lines as % change (o.usd: US$ prices): [{label, color, pts, w, dash, faint}]; o.markers: [{t, line, n, title, onClick}]
     box.replaceChildren(); lines = lines.filter((l) => l.pts.length > 1);
     if (!lines.length) { box.appendChild(el('p', 'sub', o.empty || 'Pick at least one line above.')); return; }
     const W = box.clientWidth || 800, H = o.h || 300, narrow = W < 600;
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', o.aria || 'Share prices, rebased to 100');
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', o.aria || 'Change in share prices');
+    const vf = o.usd ? stkUsdV : (v) => stkPct(v);
     const all = lines.flatMap((l) => l.pts.map((p) => p[1]));
-    const y = d3.scaleLinear([Math.min(92, d3.min(all)), Math.max(108, d3.max(all))], [H - 28, 16]).nice();
-    const ticks = y.ticks(5); const left = measure(svg, ticks.map(String)) + 12;
-    const right = narrow ? 46 : Math.min(200, measure(svg, lines.map((l) => l.label + ' +100%')) + 16);
+    const [lo, hi] = d3.extent(all); const pad = (hi - lo) * 0.08 || 1;
+    const y = d3.scaleLinear(o.usd ? [Math.max(0, lo - pad), hi + pad] : [Math.min(-8, lo), Math.max(8, hi)], [H - 28, 16]).nice();
+    const tf = o.usd ? (v) => (hi < 10 ? '$' + v.toFixed(v % 1 ? 1 : 0) : '$' + d3.format(',')(v)) : (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%';
+    const ticks = y.ticks(5); const left = measure(svg, ticks.map(tf)) + 12;
+    const right = narrow ? (o.usd ? 58 : 46) : Math.min(220, measure(svg, lines.map((l) => l.label + (o.usd ? ' $1,000' : ' +100%'))) + 16);
     const start = d3.min(lines, (l) => l.pts[0][0]), end = d3.max(lines, (l) => l.pts[l.pts.length - 1][0]);
     const x = d3.scaleUtc([start, end], [left, W - right]);
-    svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(-(W - left - right))).call(axisStyle);
+    svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).tickValues(ticks).tickFormat(tf).tickSize(-(W - left - right))).call(axisStyle);
     const nt = narrow ? 3 : 6, days = (end - start) / 864e5;
     svg.append('g').attr('transform', `translate(0,${H - 28})`).call(d3.axisBottom(x).tickValues(d3.range(nt).map((i) => new Date(+start + ((end - start) * (i + 0.5)) / nt))).tickFormat(d3.utcFormat(days > 100 ? '%b %Y' : '%-d %b')).tickSize(0).tickPadding(10)).call(axisStyle);
-    svg.append('line').attr('x1', left).attr('x2', W - right).attr('y1', y(100)).attr('y2', y(100)).attr('stroke', css('--axis')).attr('stroke-dasharray', '4 4');
+    if (!o.usd) svg.append('line').attr('x1', left).attr('x2', W - right).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', css('--axis')).attr('stroke-dasharray', '4 4');
     const ln = d3.line().x((p) => x(p[0])).y((p) => y(p[1]));
     lines.forEach((l) => svg.append('path').attr('d', ln(l.pts)).attr('fill', 'none').attr('stroke', css(l.color)).attr('stroke-width', l.w || 2).attr('stroke-dasharray', l.dash || null).attr('opacity', l.faint ? 0.6 : 1).attr('stroke-linejoin', 'round'));
     const labs = lines.map((l) => ({ l, v: l.pts[l.pts.length - 1][1] })).map((a) => ({ ...a, y: y(a.v) })).sort((a, b) => a.y - b.y);
     labs.forEach((a, i) => { if (i && a.y - labs[i - 1].y < 14) a.y = labs[i - 1].y + 14; });
-    labs.forEach((a) => svg.append('text').attr('x', W - right + 6).attr('y', a.y + 4).attr('font-size', 12).attr('font-weight', 600).attr('fill', css(a.l.color)).text(`${narrow ? '' : a.l.label + ' '}${stkPct(a.v - 100, 0)}`));
+    labs.forEach((a) => svg.append('text').attr('x', W - right + 6).attr('y', a.y + 4).attr('font-size', 12).attr('font-weight', 600).attr('fill', css(a.l.color)).text(`${narrow ? '' : a.l.label + ' '}${o.usd ? stkUsdV(a.v) : stkPct(a.v, 0)}`));
     const rule = svg.append('line').attr('y1', 16).attr('y2', H - 28).attr('stroke', css('--axis')).attr('opacity', 0);
     svg.append('rect').attr('x', left).attr('y', 0).attr('width', W - left - right).attr('height', H - 28).attr('fill', 'transparent')
       .on('pointermove pointerdown', (ev) => { const [mx] = d3.pointer(ev); const d = x.invert(mx); rule.attr('x1', mx).attr('x2', mx).attr('opacity', 1);
-        showTip(ev, (t) => { tipNote(t, stkDay(d)); lines.map((l) => { const i = Math.max(0, d3.bisector((p) => p[0]).right(l.pts, d) - 1); return [l, l.pts[i][1]]; }).sort((a, b) => b[1] - a[1]).forEach(([l, v]) => tipRow(t, css(l.color), l.label, stkPct(v - 100))); }); })
+        showTip(ev, (t) => { tipNote(t, stkDay(d)); lines.map((l) => { const i = Math.max(0, d3.bisector((p) => p[0]).right(l.pts, d) - 1); return [l, l.pts[i][1]]; }).sort((a, b) => b[1] - a[1]).forEach(([l, v]) => tipRow(t, css(l.color), l.label, vf(v))); if (o.tipExtra) o.tipExtra(t, d); }); })
       .on('pointerleave', onLeave(() => { rule.attr('opacity', 0); hideTip(); }));
     (o.markers || []).forEach((m) => {
       const l = lines[m.line || 0]; if (!l || m.t < start || m.t > end) return;
@@ -2856,7 +2864,7 @@
     const lines = ['China', 'Korea'].map((c) => ({ c, label: STK_AREA[c], color: c === 'China' ? '--bad' : '--blue', w: 2.4, pts: stkAvg(main.filter((r) => stkCountry(r) === c), start) }));
     const sector = N.events.filter((e) => e.scope === 'china' || e.scope === 'korea').sort((a, b) => a.date.localeCompare(b.date));
     const num = new Map(sector.map((e, i) => [e, i + 1]));
-    stkLines($('#stk-story'), lines, { h: 320, aria: 'Average share price of Chinese and Korean battery makers over the past year, rebased to 100',
+    stkLines($('#stk-story'), lines, { h: 320, aria: 'Average change in the share prices of Chinese and Korean battery makers over the past year',
       markers: sector.map((e) => ({ t: parse(e.date), line: e.scope === 'korea' ? 1 : 0, n: num.get(e), title: e.title, onClick: () => { if (STK.area && STK.area !== (e.scope === 'korea' ? 'Korea' : 'China')) STK.area = ''; STK.allEv = true; stkEvents(rows); stkFlash(`stk-sev-${num.get(e)}`); } })) });
     STK.num = num; stkEvents(rows);
   }
@@ -2943,23 +2951,37 @@
     if (STK.cmpFor !== k) { STK.cmpFor = k; STK.cmp = new Set(); STK.avg = true; }
     const cp = el('div', 'panel'); cp.style.setProperty('--sec', 'var(--l2)');
     const ph = el('div', 'panel-head'); ph.appendChild(el('h2', null, 'How the shares moved'));
+    const usd = STK.mode !== 'pct', nm = co.name || main.name, avgLab = `${STK_AREA[country]}' average`;
+    const ctr = el('div', 'stk-ctrls');
+    const ms = el('div', 'seg'); ms.setAttribute('role', 'group'); ms.setAttribute('aria-label', 'Show');
+    [['usd', 'Share price, US$'], ['pct', '% change vs peers']].forEach(([m, lab]) => { const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', String((STK.mode || 'usd') === m)); b.addEventListener('click', () => { STK.mode = m; stkDetail(k, rows); }); ms.appendChild(b); });
     const seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Period');
     [[30, '1M'], [91, '3M'], [182, '6M'], [365, '1Y']].forEach(([d, lab]) => { const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', String(STK.period === d)); b.addEventListener('click', () => { STK.period = d; stkDetail(k, rows); }); seg.appendChild(b); });
-    ph.appendChild(seg); cp.appendChild(ph);
-    cp.appendChild(el('p', 'sub', 'Every line starts at 100, so the moves compare directly. Numbered dots are the events listed below. Add other makers to compare.'));
-    const chips = el('div', 'chips stk-chips'); chips.setAttribute('aria-label', 'Compare with');
-    const avgB = el('button', null, `${STK_AREA[country]}' average`); avgB.type = 'button'; avgB.style.setProperty('--cc', css('--chart-muted')); avgB.setAttribute('aria-pressed', String(STK.avg)); avgB.addEventListener('click', () => { STK.avg = !STK.avg; stkDetail(k, rows); }); chips.appendChild(avgB);
-    stkMain(rows).filter((r) => stkKey(r) !== k).forEach((r) => { const b = el('button', null, r.name); b.type = 'button'; b.style.setProperty('--cc', css(stkColor(r))); b.setAttribute('aria-pressed', String(STK.cmp.has(stkKey(r)))); b.addEventListener('click', () => { const q = stkKey(r); if (STK.cmp.has(q)) STK.cmp.delete(q); else STK.cmp.add(q); stkDetail(k, rows); }); chips.appendChild(b); });
-    cp.appendChild(chips);
+    ctr.append(ms, seg); ph.appendChild(ctr); cp.appendChild(ph);
+    cp.appendChild(el('p', 'sub', usd
+      ? `Closing share price in US$, converted at each day's ECB rate${h ? ', for both listings' : ''}. Numbered dots are the events listed below. Choose "% change vs peers" to compare with the ${avgLab} or with other makers.`
+      : `Change in share price since the start of the period (0% = no change), so the moves compare directly. Numbered dots are the events listed below. Add other makers to compare.`));
+    if (!usd) {
+      const chips = el('div', 'chips stk-chips'); chips.setAttribute('aria-label', 'Compare with');
+      const avgB = el('button', null, avgLab); avgB.type = 'button'; avgB.style.setProperty('--cc', css('--chart-muted')); avgB.setAttribute('aria-pressed', String(STK.avg)); avgB.addEventListener('click', () => { STK.avg = !STK.avg; stkDetail(k, rows); }); chips.appendChild(avgB);
+      stkMain(rows).filter((r) => stkKey(r) !== k).forEach((r) => { const b = el('button', null, r.name); b.type = 'button'; b.style.setProperty('--cc', css(stkColor(r))); b.setAttribute('aria-pressed', String(STK.cmp.has(stkKey(r)))); b.addEventListener('click', () => { const q = stkKey(r); if (STK.cmp.has(q)) STK.cmp.delete(q); else STK.cmp.add(q); stkDetail(k, rows); }); chips.appendChild(b); });
+      cp.appendChild(chips);
+    }
     const ch = el('div', 'chart stk-dchart'); cp.appendChild(ch);
     const end = d3.max(rows, (r) => parse(r.date)), start = d3.utcDay.offset(end, -STK.period);
-    const lines = [{ label: h ? `${co.name || main.name} (${stkPlace(main)})` : co.name || main.name, color: stkColor(main), w: 2.8, pts: stkRebase(stkSeries(main, start)) }];
-    if (h) lines.push({ label: `${co.name || main.name} (Hong Kong)`, color: stkColor(main), w: 1.8, dash: '5 4', pts: stkRebase(stkSeries(h, start)) });
-    if (STK.avg) lines.push({ label: `${STK_AREA[country]}' average`, color: '--chart-muted', w: 2, dash: '2 3', pts: stkAvg(stkMain(rows).filter((r) => stkCountry(r) === country), start) });
-    stkMain(rows).filter((r) => STK.cmp.has(stkKey(r))).forEach((r) => lines.push({ label: r.name, color: stkColor(r), w: 1.6, faint: true, pts: stkRebase(stkSeries(r, start)) }));
+    const avgPts = stkAvg(stkMain(rows).filter((r) => stkCountry(r) === country), start);
+    const conv = usd ? (r) => stkSeriesUsd(r, start) : (r) => stkRebase(stkSeries(r, start));
+    const lines = [{ label: h ? `${nm} (${stkPlace(main)})` : nm, color: stkColor(main), w: 2.8, pts: conv(main) }];
+    if (h) lines.push({ label: `${nm} (Hong Kong)`, color: stkColor(main), w: 1.8, dash: '5 4', pts: conv(h) });
+    if (!usd && STK.avg) lines.push({ label: avgLab, color: '--chart-muted', w: 2, dash: '2 3', pts: avgPts });
+    if (!usd) stkMain(rows).filter((r) => STK.cmp.has(stkKey(r))).forEach((r) => lines.push({ label: r.name, color: stkColor(r), w: 1.6, faint: true, pts: conv(r) }));
     const evs = N.events.filter((e) => (e.cos || []).includes(k)).sort((a, b) => a.date.localeCompare(b.date));
     box.appendChild(cp);
-    stkLines(ch, lines, { h: 300, aria: `${co.name || main.name} share price compared with peers`, markers: evs.map((e, i) => { const mv = stkMoveOn(main, e.date); return { t: parse(e.date), line: 0, n: i + 1, title: e.title, move: mv ? stkPct(mv.v) : null, onClick: () => stkFlash(`stk-dev-${k}-${i + 1}`) }; }) });
+    const chgOf = (r) => { const q = stkRebase(stkSeries(r, start)); return q.length ? q[q.length - 1][1] : null; };
+    const avgNow = avgPts.length ? avgPts[avgPts.length - 1][1] : null;
+    const tipExtra = usd && avgPts.length ? (t, d) => { const i = Math.max(0, d3.bisector((p) => p[0]).right(avgPts, d) - 1); tipRow(t, css('--chart-muted'), `${avgLab} since start`, stkPct(avgPts[i][1])); } : null;
+    stkLines(ch, lines, { h: 300, usd, tipExtra, aria: usd ? `${nm} share price in US$` : `${nm} share price change compared with peers`, markers: evs.map((e, i) => { const mv = stkMoveOn(main, e.date); return { t: parse(e.date), line: 0, n: i + 1, title: e.title, move: mv ? stkPct(mv.v) : null, onClick: () => stkFlash(`stk-dev-${k}-${i + 1}`) }; }) });
+    { const per = { 30: 'the past month', 91: 'the past 3 months', 182: 'the past 6 months', 365: 'the past year' }[STK.period]; const sm = el('p', 'stk-cmp'); sm.append(document.createTextNode(`Over ${per}, ${nm} `)); rs.forEach((r, i) => { if (i) sm.append(document.createTextNode(', ')); sm.append(el('b', stkTone(chgOf(r)), stkPct(chgOf(r))), document.createTextNode(h ? ` in ${stkPlace(r)}` : '')); }); if (avgNow != null) sm.append(document.createTextNode(`; the ${avgLab} `), el('b', stkTone(avgNow), stkPct(avgNow))); sm.append(document.createTextNode('. Changes are in local currency.')); cp.appendChild(sm); }
     // what moved it
     const wp = el('div', 'panel'); wp.style.setProperty('--sec', 'var(--l2)');
     wp.appendChild(el('h2', null, 'What moved the shares'));

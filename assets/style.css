@@ -1883,3 +1883,5 @@ button.hl-brief[aria-expanded="true"]::after { content: ' ▴'; }
   .stk-t th:first-child { position: sticky; left: 0; background: var(--panel); z-index: 1; }
   #stk-per, #stk-area { flex-wrap: wrap; }
 }
+.stk-ctrls { display: flex; flex-wrap: wrap; gap: 8px; }
+.stk-cmp { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }

@@ -1,20 +1,123 @@
 {
  "about": "Battery makers' shares tracked on the Stocks tab. scripts/stocks.py reads this list each weekday after Asian markets close and writes data/stocks.json. Add a company by adding a row with its Yahoo Finance ticker; rows marked optional are skipped quietly if Yahoo has no data.",
  "rows": [
-  {"id": "catl-a", "name": "CATL", "ticker": "300750.SZ", "market": "China", "listing": "A-share, Shenzhen", "pair": "catl"},
-  {"id": "catl-h", "name": "CATL", "ticker": "3750.HK", "market": "Hong Kong", "listing": "H-share, Hong Kong", "pair": "catl"},
-  {"id": "byd-a", "name": "BYD", "ticker": "002594.SZ", "market": "China", "listing": "A-share, Shenzhen", "pair": "byd"},
-  {"id": "byd-h", "name": "BYD", "ticker": "1211.HK", "market": "Hong Kong", "listing": "H-share, Hong Kong", "pair": "byd"},
-  {"id": "calb", "name": "CALB", "ticker": "3931.HK", "market": "Hong Kong", "listing": "Hong Kong"},
-  {"id": "gotion", "name": "Gotion High-tech", "ticker": "002074.SZ", "market": "China", "listing": "A-share, Shenzhen"},
-  {"id": "eve", "name": "EVE Energy", "ticker": "300014.SZ", "market": "China", "listing": "A-share, Shenzhen"},
-  {"id": "rept", "name": "REPT Battero", "ticker": "0666.HK", "market": "Hong Kong", "listing": "Hong Kong"},
-  {"id": "sunwoda", "name": "Sunwoda", "ticker": "300207.SZ", "market": "China", "listing": "A-share, Shenzhen"},
-  {"id": "farasis", "name": "Farasis Energy", "ticker": "688567.SS", "market": "China", "listing": "A-share, Shanghai (STAR)", "optional": true},
-  {"id": "greatpower", "name": "Great Power", "ticker": "300438.SZ", "market": "China", "listing": "A-share, Shenzhen", "optional": true},
-  {"id": "lges", "name": "LG Energy Solution", "ticker": "373220.KS", "market": "Korea", "listing": "KOSPI, Seoul"},
-  {"id": "sdi", "name": "Samsung SDI", "ticker": "006400.KS", "market": "Korea", "listing": "KOSPI, Seoul"},
-  {"id": "skinno", "name": "SK Innovation", "ticker": "096770.KS", "market": "Korea", "listing": "KOSPI, Seoul", "note": "Parent of SK On, its battery arm, which is not listed."}
+  {
+   "id": "catl-a",
+   "name": "CATL",
+   "ticker": "300750.SZ",
+   "market": "China",
+   "listing": "A-share, Shenzhen",
+   "pair": "catl"
+  },
+  {
+   "id": "catl-h",
+   "name": "CATL",
+   "ticker": "3750.HK",
+   "market": "Hong Kong",
+   "listing": "H-share, Hong Kong",
+   "pair": "catl"
+  },
+  {
+   "id": "byd-a",
+   "name": "BYD",
+   "ticker": "002594.SZ",
+   "market": "China",
+   "listing": "A-share, Shenzhen",
+   "pair": "byd"
+  },
+  {
+   "id": "byd-h",
+   "name": "BYD",
+   "ticker": "1211.HK",
+   "market": "Hong Kong",
+   "listing": "H-share, Hong Kong",
+   "pair": "byd",
+   "adjust": [
+    {
+     "from": "2025-06-01",
+     "to": "2025-06-30",
+     "ratio": 3,
+     "note": "2025 bonus share issue (one share became three). The Hong Kong history from the source is not adjusted, so earlier closes are divided by 3. Applied only if the one-day drop of more than 55% is found in that window."
+    }
+   ]
+  },
+  {
+   "id": "calb",
+   "name": "CALB",
+   "ticker": "3931.HK",
+   "market": "Hong Kong",
+   "listing": "Hong Kong"
+  },
+  {
+   "id": "gotion",
+   "name": "Gotion High-tech",
+   "ticker": "002074.SZ",
+   "market": "China",
+   "listing": "A-share, Shenzhen"
+  },
+  {
+   "id": "eve",
+   "name": "EVE Energy",
+   "ticker": "300014.SZ",
+   "market": "China",
+   "listing": "A-share, Shenzhen"
+  },
+  {
+   "id": "rept",
+   "name": "REPT Battero",
+   "ticker": "0666.HK",
+   "market": "Hong Kong",
+   "listing": "Hong Kong"
+  },
+  {
+   "id": "sunwoda",
+   "name": "Sunwoda",
+   "ticker": "300207.SZ",
+   "market": "China",
+   "listing": "A-share, Shenzhen"
+  },
+  {
+   "id": "farasis",
+   "name": "Farasis Energy",
+   "ticker": "688567.SS",
+   "market": "China",
+   "listing": "A-share, Shanghai (STAR)",
+   "optional": true
+  },
+  {
+   "id": "greatpower",
+   "name": "Great Power",
+   "ticker": "300438.SZ",
+   "market": "China",
+   "listing": "A-share, Shenzhen",
+   "optional": true
+  },
+  {
+   "id": "lges",
+   "name": "LG Energy Solution",
+   "ticker": "373220.KS",
+   "market": "Korea",
+   "listing": "KOSPI, Seoul"
+  },
+  {
+   "id": "sdi",
+   "name": "Samsung SDI",
+   "ticker": "006400.KS",
+   "market": "Korea",
+   "listing": "KOSPI, Seoul"
+  },
+  {
+   "id": "skinno",
+   "name": "SK Innovation",
+   "ticker": "096770.KS",
+   "market": "Korea",
+   "listing": "KOSPI, Seoul",
+   "note": "Parent of SK On, its battery arm, which is not listed."
+  }
  ],
- "fx": {"CNY": "CNY=X", "HKD": "HKD=X", "KRW": "KRW=X"}
+ "fx": {
+  "CNY": "CNY=X",
+  "HKD": "HKD=X",
+  "KRW": "KRW=X"
+ }
 }

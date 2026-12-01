@@ -212,6 +212,13 @@ def main():
                 if c["id"] in old5:
                     long_rows.append(old5[c["id"]])
             continue
+        for adj in c.get("adjust", []):  # a share split or bonus issue the source has not adjusted for
+            for i in range(1, len(rows)):
+                dd, cc = rows[i]
+                if adj["from"] <= dd <= adj["to"] and rows[i - 1][1] and cc / rows[i - 1][1] - 1 < -0.55:
+                    rows = [(x, y / adj["ratio"]) for x, y in rows[:i]] + rows[i:]
+                    print(f"{c['ticker']}: adjusted closes before {dd} for a 1:{adj['ratio']} split")
+                    break
         ccy = meta["currency"]
         d, close = rows[-1]
         prev = rows[-2][1] if len(rows) > 1 else None

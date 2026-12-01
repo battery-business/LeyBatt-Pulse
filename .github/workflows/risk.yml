@@ -19,6 +19,7 @@ on:
       - "!data/stocks.json"
       - "!data/stocks_config.json"
       - "!data/stocknotes.json"
+      - "!data/stocks5y.json"
   schedule:
     - cron: "20 23 * * *"   # 23:20 UTC = 04:50 IST
   workflow_dispatch:

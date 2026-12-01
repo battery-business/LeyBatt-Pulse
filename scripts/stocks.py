@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "data" / "stocks_config.json"
 OUT = ROOT / "data" / "stocks.json"
+OUT5 = ROOT / "data" / "stocks5y.json"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 
 
@@ -25,7 +26,7 @@ def eastmoney(symbol):
     """Shenzhen (.SZ), Shanghai (.SS) and Hong Kong (.HK) daily closes, forward-adjusted, from Eastmoney's kline API."""
     code, ex = symbol.split(".")
     secid = {"SZ": f"0.{code}", "SS": f"1.{code}", "HK": f"116.{code.zfill(5)}"}[ex]
-    beg = (datetime.now(timezone.utc) - timedelta(days=760)).strftime("%Y%m%d")
+    beg = (datetime.now(timezone.utc) - timedelta(days=1900)).strftime("%Y%m%d")
     url = ("https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=" + secid +
            "&ut=fa5fd1943c7b386f172d6893dbfba10b&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=1&beg=" + beg + "&end=20500101")
     data = json.loads(get(url, {"Referer": "https://quote.eastmoney.com/"})).get("data") or {}
@@ -40,7 +41,7 @@ def tencent(symbol):
     """Shenzhen, Shanghai and Hong Kong daily closes (forward-adjusted) from Tencent's quote service."""
     code, ex = symbol.split(".")
     key = {"SZ": f"sz{code}", "SS": f"sh{code}", "HK": f"hk{code.zfill(5)}"}[ex]
-    data = json.loads(get(f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={key},day,,,520,qfq", {"Referer": "https://gu.qq.com/"}))
+    data = json.loads(get(f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={key},day,,,1300,qfq", {"Referer": "https://gu.qq.com/"}))
     node = (data.get("data") or {}).get(key) or {}
     days = node.get("qfqday") or node.get("day") or []
     return [(r[0], float(r[2])) for r in days if len(r) > 2], f"Tencent {key}"
@@ -58,7 +59,7 @@ def naver(symbol):
     """Seoul (.KS) daily closes from Naver Finance."""
     import re
     code = symbol.split(".")[0]
-    start = (datetime.now(timezone.utc) - timedelta(days=760)).strftime("%Y%m%d")
+    start = (datetime.now(timezone.utc) - timedelta(days=1900)).strftime("%Y%m%d")
     text = get(f"https://api.finance.naver.com/siseJson.naver?symbol={code}&requestType=1&startTime={start}&endTime=20501231&timeframe=day",
                {"Referer": "https://finance.naver.com/"})
     rows = [(f"{m[0][:4]}-{m[0][4:6]}-{m[0][6:]}", float(m[4])) for m in re.findall(r'\["(\d{8})",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)', text)]
@@ -66,7 +67,7 @@ def naver(symbol):
 
 
 def yahoo(symbol):
-    url = f"https://query2.finance.yahoo.com/v8/finance/chart/{symbol}?range=2y&interval=1d"
+    url = f"https://query2.finance.yahoo.com/v8/finance/chart/{symbol}?range=5y&interval=1d"
     res = json.loads(get(url))["chart"]["result"][0]
     off = int(res["meta"].get("gmtoffset") or 0)
     rows = []
@@ -109,7 +110,7 @@ def ecb_fx():
     return {c: {"per_usd": round(float(rec[c]) / usd, 6), "date": d} for c in ("CNY", "HKD", "KRW")}
 
 
-def ecb_hist(days=420):
+def ecb_hist(days=1950):
     """Daily US$ cross rates for yuan, Hong Kong dollar and won from the ECB's full history file: [(date, {ccy: per_usd})]."""
     import csv, io, zipfile
     blob = urllib.request.urlopen(urllib.request.Request("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip", headers=UA), timeout=90).read()
@@ -185,12 +186,18 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"::warning::ECB history: {type(e).__name__} {str(e)[:120]} (US$ price history skipped)")
         hist = []
-    out_rows = []
+    out_rows, long_rows = [], []
+    try:
+        old5 = {r["id"]: r for r in json.loads(OUT5.read_text()).get("rows", [])} if OUT5.exists() else {}
+    except Exception:  # noqa: BLE001
+        old5 = {}
     for c in cfg["rows"]:
         meta, rows = chart(c["ticker"])
         if not rows:
             if c["id"] in old and not c.get("optional"):
                 r = dict(old[c["id"]]); r["stale"] = True; out_rows.append(r)
+                if c["id"] in old5:
+                    long_rows.append(old5[c["id"]])
             continue
         ccy = meta["currency"]
         d, close = rows[-1]
@@ -218,6 +225,18 @@ def main():
                         su.append([dd, sig(cc / fxd)])
             r["series_usd"] = su
         out_rows.append({k: v for k, v in r.items() if v is not None or k in ("chg_1d",)})
+        wk = {}
+        for dd, cc in rows:
+            if dd > f(1830):
+                y_, w_, _ = datetime.strptime(dd, "%Y-%m-%d").isocalendar()
+                wk[(y_, w_)] = (dd, cc)
+        pts = []
+        for dd, cc in sorted(wk.values()):
+            fxd = rate_on(hist, ccy, dd) if hist and ccy in ("CNY", "HKD", "KRW") else None
+            pts.append([dd, sig(cc), sig(cc / fxd) if fxd else None])
+        if pts and pts[-1][0] != d:
+            pts.append([d, sig(close), sig(close / rate) if rate else None])
+        long_rows.append({"id": c["id"], "first": rows[0][0], "w": pts})
         print(f"{c['ticker']}: {ccy} {close:.2f} on {d} ({len(rows)} days, {meta['source']})")
         time.sleep(1.5)
     if not out_rows:
@@ -232,6 +251,9 @@ def main():
         "rows": out_rows,
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")
+    if long_rows:  # five years of weekly closes (last trading day of each week), loaded only when the 5Y view is opened
+        OUT5.write_text(json.dumps({"updated": doc["updated"], "note": "Weekly closes (last trading day of each week), local currency and US$ at that day's ECB rate.", "rows": long_rows}, ensure_ascii=False, separators=(",", ":")) + "\n")
+        print(f"Wrote {len(long_rows)} five-year rows to {OUT5}")
     print(f"Wrote {len(out_rows)} rows to {OUT}")
 
 

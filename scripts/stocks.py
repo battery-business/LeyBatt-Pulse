@@ -52,6 +52,11 @@ def tencent(symbol):
                 out[r[0]] = float(r[2])
         a = b + timedelta(days=1)
         time.sleep(0.6)
+    data = json.loads(get(f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={key},day,,,60,qfq", {"Referer": "https://gu.qq.com/"}))  # the dated requests leave out the latest close
+    node = (data.get("data") or {}).get(key) or {}
+    for r in node.get("qfqday") or node.get("day") or []:
+        if len(r) > 2:
+            out[r[0]] = float(r[2])
     return sorted(out.items()), f"Tencent {key}"
 
 

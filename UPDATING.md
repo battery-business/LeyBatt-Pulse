@@ -210,6 +210,7 @@ The search box in the header (also Ctrl K / ⌘K, or `/`) runs entirely in the v
   - numbered events, with that day's share move from the data;
   - strategy lines;
   - matching stories from the News tab (matched on `aliases` in the headline).
+- **Charts:** the company chart shows the share price in US$ (converted at each day's ECB rate, `series_usd`) or % change vs peers (0% = no change), for 1M to 5Y. 5Y loads `data/stocks5y.json` (weekly closes for five years) only when picked. The makers' average is a chained equal-weight index, so makers listed later join fairly. Lines for listings that started after the period began are left out of the % view, with a note.
 - **Share prices** (`data/stocks.json`) fill themselves: `.github/workflows/stocks.yml` runs `scripts/stocks.py` on weekdays at 14:15 IST. **Never edit stocks.json by hand.**
   - The list of companies is in `data/stocks_config.json`.
   - Sources: Eastmoney, then Tencent or Sina for China and Hong Kong; Naver for Seoul; Yahoo only as a last resort, since it blocks GitHub with error 429. Exchange rates are ECB reference rates.

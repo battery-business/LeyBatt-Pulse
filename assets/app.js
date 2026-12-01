@@ -2765,12 +2765,21 @@
     const k = r.close_usd && r.close ? r.close_usd / r.close : null; return k ? stkSeries(r, start).map((p) => [p[0], p[1] * k]) : [];
   }
   const stkUsdV = (v) => (v >= 100 ? '$' + d3.format(',.0f')(v) : '$' + v.toFixed(2));
-  function stkAvg(rows, start) { // equal-weight average of the rebased lines, carried over market holidays
-    const ls = rows.map((r) => stkRebase(stkSeries(r, start))).filter((l) => l.length > 1); if (!ls.length) return [];
-    const t0 = d3.max(ls, (l) => +l[0][0]);
-    const ts = [...new Set(ls.flatMap((l) => l.map((p) => +p[0])))].filter((t) => t >= t0).sort((a, b) => a - b);
-    const at = ls.map(() => 0), last = ls.map(() => null);
-    return ts.map((t) => { ls.forEach((l, i) => { while (at[i] < l.length && +l[at[i]][0] <= t) { last[i] = l[at[i]][1]; at[i] += 1; } }); return [new Date(t), d3.mean(last.filter((v) => v != null))]; });
+  function stkAvg(rows, start) { // equal-weight average as a chained index (% change): each day the mean of the makers' moves; makers listed later join when they start trading
+    const ls = rows.map((r) => stkSeries(r, start)).filter((l) => l.length > 1); if (!ls.length) return [];
+    const ts = [...new Set(ls.flatMap((l) => l.map((p) => +p[0])))].sort((a, b) => a - b);
+    const at = ls.map(() => 0), last = ls.map(() => null); let idx = 0; const out = [];
+    ts.forEach((t) => {
+      const rets = [];
+      ls.forEach((l, i) => { let v = last[i]; while (at[i] < l.length && +l[at[i]][0] <= t) { v = l[at[i]][1]; at[i] += 1; } if (last[i] != null && v != null) rets.push(v / last[i] - 1); last[i] = v; });
+      if (out.length && rets.length) idx = ((1 + idx / 100) * (1 + d3.mean(rets)) - 1) * 100;
+      out.push([new Date(t), idx]);
+    });
+    return out;
+  }
+  function stkLongRows(rows) { // weekly five-year history (data/stocks5y.json) in place of the daily year
+    const L = new Map(((D.stocks5y || {}).rows || []).map((x) => [x.id, x]));
+    return rows.map((r) => { const x = L.get(r.id); if (!x || !(x.w || []).length) return r; return { ...r, first: x.first, series: x.w.map((p) => [p[0], p[1]]), series_usd: x.w.filter((p) => p[2] != null).map((p) => [p[0], p[2]]) }; });
   }
   function stkMoveOn(r, date) { // the share's move on (or the first trading day after) a date
     const s = r.series || []; const i = s.findIndex(([d]) => d >= date); if (i < 1) return null;
@@ -2956,7 +2965,11 @@
     const ms = el('div', 'seg'); ms.setAttribute('role', 'group'); ms.setAttribute('aria-label', 'Show');
     [['usd', 'Share price, US$'], ['pct', '% change vs peers']].forEach(([m, lab]) => { const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', String((STK.mode || 'usd') === m)); b.addEventListener('click', () => { STK.mode = m; stkDetail(k, rows); }); ms.appendChild(b); });
     const seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Period');
-    [[30, '1M'], [91, '3M'], [182, '6M'], [365, '1Y']].forEach(([d, lab]) => { const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', String(STK.period === d)); b.addEventListener('click', () => { STK.period = d; stkDetail(k, rows); }); seg.appendChild(b); });
+    [[30, '1M'], [91, '3M'], [182, '6M'], [365, '1Y'], [1826, '5Y']].forEach(([d, lab]) => { const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', String(STK.period === d));
+      b.addEventListener('click', () => {
+        if (d > 400 && !D.stocks5y) { b.textContent = '5Y …'; fetch('data/stocks5y.json', { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).catch(() => null).then((j) => { if (j && (j.rows || []).length) { D.stocks5y = j; STK.period = d; } else b.title = 'Five-year history is not available yet'; stkDetail(k, rows); }); return; }
+        STK.period = d; stkDetail(k, rows);
+      }); seg.appendChild(b); });
     ctr.append(ms, seg); ph.appendChild(ctr); cp.appendChild(ph);
     cp.appendChild(el('p', 'sub', usd
       ? `Closing share price in US$, converted at each day's ECB rate${h ? ', for both listings' : ''}. Numbered dots are the events listed below. Choose "% change vs peers" to compare with the ${avgLab} or with other makers.`
@@ -2969,19 +2982,23 @@
     }
     const ch = el('div', 'chart stk-dchart'); cp.appendChild(ch);
     const end = d3.max(rows, (r) => parse(r.date)), start = d3.utcDay.offset(end, -STK.period);
-    const avgPts = stkAvg(stkMain(rows).filter((r) => stkCountry(r) === country), start);
+    const R = STK.period > 400 && D.stocks5y ? stkLongRows(rows) : rows; const RL = (r) => R.find((x) => x.id === r.id) || r;
+    const avgPts = stkAvg(stkMain(R).filter((r) => stkCountry(r) === country), start);
     const conv = usd ? (r) => stkSeriesUsd(r, start) : (r) => stkRebase(stkSeries(r, start));
-    const lines = [{ label: h ? `${nm} (${stkPlace(main)})` : nm, color: stkColor(main), w: 2.8, pts: conv(main) }];
-    if (h) lines.push({ label: `${nm} (Hong Kong)`, color: stkColor(main), w: 1.8, dash: '5 4', pts: conv(h) });
+    const isLate = (r) => !!(r.first && parse(r.first) > d3.utcDay.offset(start, 45)); const dropped = [];
+    const lines = [{ label: h ? `${nm} (${stkPlace(main)})` : nm, color: stkColor(main), w: 2.8, pts: conv(RL(main)) }];
+    if (h && (usd || !isLate(RL(h)))) lines.push({ label: `${nm} (Hong Kong)`, color: stkColor(main), w: 1.8, dash: '5 4', pts: conv(RL(h)) }); else if (h) dropped.push(`${nm} (Hong Kong)`);
     if (!usd && STK.avg) lines.push({ label: avgLab, color: '--chart-muted', w: 2, dash: '2 3', pts: avgPts });
-    if (!usd) stkMain(rows).filter((r) => STK.cmp.has(stkKey(r))).forEach((r) => lines.push({ label: r.name, color: stkColor(r), w: 1.6, faint: true, pts: conv(r) }));
+    if (!usd) stkMain(R).filter((r) => STK.cmp.has(stkKey(r))).forEach((r) => { if (isLate(r)) dropped.push(r.name); else lines.push({ label: r.name, color: stkColor(r), w: 1.6, faint: true, pts: conv(r) }); });
     const evs = N.events.filter((e) => (e.cos || []).includes(k)).sort((a, b) => a.date.localeCompare(b.date));
     box.appendChild(cp);
-    const chgOf = (r) => { const q = stkRebase(stkSeries(r, start)); return q.length ? q[q.length - 1][1] : null; };
+    const chgOf = (r) => { const q = stkRebase(stkSeries(RL(r), start)); return q.length ? q[q.length - 1][1] : null; };
     const avgNow = avgPts.length ? avgPts[avgPts.length - 1][1] : null;
     const tipExtra = usd && avgPts.length ? (t, d) => { const i = Math.max(0, d3.bisector((p) => p[0]).right(avgPts, d) - 1); tipRow(t, css('--chart-muted'), `${avgLab} since start`, stkPct(avgPts[i][1])); } : null;
     stkLines(ch, lines, { h: 300, usd, tipExtra, aria: usd ? `${nm} share price in US$` : `${nm} share price change compared with peers`, markers: evs.map((e, i) => { const mv = stkMoveOn(main, e.date); return { t: parse(e.date), line: 0, n: i + 1, title: e.title, move: mv ? stkPct(mv.v) : null, onClick: () => stkFlash(`stk-dev-${k}-${i + 1}`) }; }) });
-    { const per = { 30: 'the past month', 91: 'the past 3 months', 182: 'the past 6 months', 365: 'the past year' }[STK.period]; const sm = el('p', 'stk-cmp'); sm.append(document.createTextNode(`Over ${per}, ${nm} `)); rs.forEach((r, i) => { if (i) sm.append(document.createTextNode(', ')); sm.append(el('b', stkTone(chgOf(r)), stkPct(chgOf(r))), document.createTextNode(h ? ` in ${stkPlace(r)}` : '')); }); if (avgNow != null) sm.append(document.createTextNode(`; the ${avgLab} `), el('b', stkTone(avgNow), stkPct(avgNow))); sm.append(document.createTextNode('. Changes are in local currency.')); cp.appendChild(sm); }
+    { const per = { 30: 'the past month', 91: 'the past 3 months', 182: 'the past 6 months', 365: 'the past year', 1826: 'the past five years' }[STK.period]; const sm = el('p', 'stk-cmp'); sm.append(document.createTextNode(`Over ${per}, ${nm} `)); rs.forEach((r, i) => { if (i) sm.append(document.createTextNode(', ')); sm.append(el('b', stkTone(chgOf(r)), stkPct(chgOf(r))), document.createTextNode((h ? ` in ${stkPlace(r)}` : '') + (isLate(RL(r)) ? ` (since it listed in ${d3.utcFormat('%B %Y')(parse(RL(r).first))})` : ''))); }); if (avgNow != null) sm.append(document.createTextNode(`; the ${avgLab} `), el('b', stkTone(avgNow), stkPct(avgNow))); sm.append(document.createTextNode('. Changes are in local currency.')); cp.appendChild(sm);
+      if (R !== rows) { const late = rs.map(RL).filter((r) => r.first && parse(r.first) > d3.utcDay.offset(start, 45)); const nt = el('p', 'stk-cmp', 'Five-year view uses weekly closes.' + late.map((r) => ` ${nm} has traded in ${stkPlace(r)} only since ${d3.utcFormat('%B %Y')(parse(r.first))}.`).join('')); cp.appendChild(nt); }
+      if (dropped.length) cp.appendChild(el('p', 'stk-cmp', `Not drawn in % change: ${dropped.join(', ')}, which listed after the start of this period. The share price view shows it.`)); }
     // what moved it
     const wp = el('div', 'panel'); wp.style.setProperty('--sec', 'var(--l2)');
     wp.appendChild(el('h2', null, 'What moved the shares'));

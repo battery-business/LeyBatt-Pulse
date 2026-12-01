@@ -1,4 +1,5 @@
 """Battery makers' share prices for the Stocks tab (run by GitHub Actions, which has open internet).
+Sources: Eastmoney for Shenzhen, Shanghai and Hong Kong, Naver Finance for Seoul, Yahoo Finance as a last resort; ECB rates for US$.
 
 Reads data/stocks_config.json, fetches about two years of daily closes per ticker from Yahoo Finance's chart API,
 and writes data/stocks.json: last close (local currency and US$), changes over a day, week, month, year to date and
@@ -15,33 +16,79 @@ OUT = ROOT / "data" / "stocks.json"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 
 
+def get(url, headers=None):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **(headers or {})}), timeout=40) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def eastmoney(symbol):
+    """Shenzhen (.SZ), Shanghai (.SS) and Hong Kong (.HK) daily closes, forward-adjusted, from Eastmoney's kline API."""
+    code, ex = symbol.split(".")
+    secid = {"SZ": f"0.{code}", "SS": f"1.{code}", "HK": f"116.{code.zfill(5)}"}[ex]
+    beg = (datetime.now(timezone.utc) - timedelta(days=760)).strftime("%Y%m%d")
+    url = ("https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=" + secid +
+           "&ut=fa5fd1943c7b386f172d6893dbfba10b&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=1&beg=" + beg + "&end=20500101")
+    data = json.loads(get(url, {"Referer": "https://quote.eastmoney.com/"})).get("data") or {}
+    rows = []
+    for k in data.get("klines") or []:
+        d, c = k.split(",")[:2]
+        rows.append((d, float(c)))
+    return rows, f"Eastmoney {secid}"
+
+
+def naver(symbol):
+    """Seoul (.KS) daily closes from Naver Finance."""
+    import re
+    code = symbol.split(".")[0]
+    start = (datetime.now(timezone.utc) - timedelta(days=760)).strftime("%Y%m%d")
+    text = get(f"https://api.finance.naver.com/siseJson.naver?symbol={code}&requestType=1&startTime={start}&endTime=20501231&timeframe=day",
+               {"Referer": "https://finance.naver.com/"})
+    rows = [(f"{m[0][:4]}-{m[0][4:6]}-{m[0][6:]}", float(m[4])) for m in re.findall(r'\["(\d{8})",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)', text)]
+    return rows, f"Naver Finance {code}"
+
+
+def yahoo(symbol):
+    url = f"https://query2.finance.yahoo.com/v8/finance/chart/{symbol}?range=2y&interval=1d"
+    res = json.loads(get(url))["chart"]["result"][0]
+    off = int(res["meta"].get("gmtoffset") or 0)
+    rows = []
+    for t, c in zip(res.get("timestamp") or [], res["indicators"]["quote"][0].get("close") or []):
+        if c is not None:
+            rows.append((datetime.fromtimestamp(t + off, timezone.utc).strftime("%Y-%m-%d"), float(c)))
+    return rows, f"Yahoo Finance {symbol}"
+
+
+CCY = {"SZ": "CNY", "SS": "CNY", "HK": "HKD", "KS": "KRW"}
+
+
 def chart(symbol):
+    ex = symbol.split(".")[-1]
+    tries = ([eastmoney] if ex in ("SZ", "SS", "HK") else [naver] if ex == "KS" else []) + [yahoo]
     last = None
-    for host in ("query1", "query2"):
+    for fn in tries:
         for attempt in range(2):
             try:
-                url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{symbol}?range=2y&interval=1d&includePrePost=false"
-                with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
-                    res = json.loads(r.read().decode("utf-8", "replace"))["chart"]["result"][0]
-                meta = res["meta"]; off = int(meta.get("gmtoffset") or 0)
-                ts = res.get("timestamp") or []; cl = res["indicators"]["quote"][0].get("close") or []
-                rows = []
-                for t, c in zip(ts, cl):
-                    if c is None:
-                        continue
-                    d = datetime.fromtimestamp(t + off, timezone.utc).strftime("%Y-%m-%d")
-                    if rows and rows[-1][0] == d:
-                        rows[-1] = (d, float(c))
-                    else:
-                        rows.append((d, float(c)))
+                rows, src = fn(symbol)
+                rows = sorted(dict(rows).items())
                 if len(rows) > 20:
-                    return meta, rows
-                last = f"only {len(rows)} rows"
+                    return {"currency": CCY.get(ex, ""), "source": src}, rows
+                last = f"{fn.__name__}: only {len(rows)} rows"
             except Exception as e:  # noqa: BLE001
-                last = f"{type(e).__name__} {str(e)[:120]}"
-            time.sleep(1.5)
-    print(f"::warning::Yahoo {symbol}: {last}")
+                last = f"{fn.__name__}: {type(e).__name__} {str(e)[:120]}"
+            time.sleep(1.2)
+    print(f"::warning::{symbol}: {last}")
     return None, []
+
+
+def ecb_fx():
+    """US$ to yuan, Hong Kong dollar and won from the ECB's daily euro reference rates (cross rates)."""
+    import csv, io, zipfile
+    blob = urllib.request.urlopen(urllib.request.Request("https://www.ecb.europa.eu/stats/eurofxref/eurofxref.zip", headers=UA), timeout=60).read()
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        text = z.read(z.namelist()[0]).decode("utf-8")
+    rec = {k.strip(): (v or "").strip() for k, v in next(csv.DictReader(io.StringIO(text))).items()}
+    usd = float(rec["USD"]); d = datetime.strptime(rec["Date"], "%d %B %Y").strftime("%Y-%m-%d")
+    return {c: {"per_usd": round(float(rec[c]) / usd, 6), "date": d} for c in ("CNY", "HKD", "KRW")}
 
 
 def at_or_before(rows, day):
@@ -75,12 +122,14 @@ def main():
             old = {r["id"]: r for r in json.loads(OUT.read_text()).get("rows", [])}
         except Exception:  # noqa: BLE001
             old = {}
-    fx = {}
-    for ccy, sym in cfg.get("fx", {}).items():
-        meta, rows = chart(sym)
-        if rows:
-            fx[ccy] = {"per_usd": sig(rows[-1][1], 6), "date": rows[-1][0], "series": rows}
-    fx["USD"] = {"per_usd": 1.0, "date": None, "series": []}
+    try:
+        fx = ecb_fx()
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::ECB rates: {type(e).__name__} {str(e)[:120]}")
+        fx = {}
+        prev = json.loads(OUT.read_text()).get("fx", {}) if OUT.exists() else {}
+        fx.update(prev)
+    fx["USD"] = {"per_usd": 1.0, "date": None}
     out_rows = []
     for c in cfg["rows"]:
         meta, rows = chart(c["ticker"])
@@ -88,7 +137,7 @@ def main():
             if c["id"] in old and not c.get("optional"):
                 r = dict(old[c["id"]]); r["stale"] = True; out_rows.append(r)
             continue
-        ccy = (meta.get("currency") or "").upper()
+        ccy = meta["currency"]
         d, close = rows[-1]
         prev = rows[-2][1] if len(rows) > 1 else None
         day = datetime.strptime(d, "%Y-%m-%d")
@@ -98,7 +147,7 @@ def main():
         rate = (fx.get(ccy) or {}).get("per_usd")
         r = {
             "id": c["id"], "name": c["name"], "ticker": c["ticker"], "market": c["market"], "listing": c["listing"],
-            "pair": c.get("pair"), "note": c.get("note"), "currency": ccy, "date": d,
+            "pair": c.get("pair"), "note": c.get("note"), "currency": ccy, "date": d, "src": meta["source"],
             "close": sig(close), "close_usd": sig(close / rate) if rate else None,
             "chg_1d": pct(close, prev), "chg_1w": pct(close, at_or_before(rows, f(7))), "chg_1m": pct(close, at_or_before(rows, f(30))),
             "chg_ytd": pct(close, ytd_base), "chg_1y": pct(close, at_or_before(rows, f(365))),
@@ -106,16 +155,16 @@ def main():
             "series": [[dd, sig(cc)] for dd, cc in rows if dd > f(366)],
         }
         out_rows.append({k: v for k, v in r.items() if v is not None or k in ("chg_1d",)})
-        print(f"{c['ticker']}: {ccy} {close:.2f} on {d} ({len(rows)} days)")
+        print(f"{c['ticker']}: {ccy} {close:.2f} on {d} ({len(rows)} days, {meta['source']})")
     if not out_rows:
         print("::error::No share prices fetched; keeping the saved file.")
-        sys.exit(0)
+        sys.exit(1)
     ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
     doc = {
         "updated": ist.strftime("%Y-%m-%d %H:%M IST"),
-        "source": "Yahoo Finance (end-of-day closes)", "url": "https://finance.yahoo.com/",
+        "source": "Eastmoney (Shenzhen, Shanghai, Hong Kong) and Naver Finance (Seoul), end-of-day closes", "url": "https://quote.eastmoney.com/",
         "fx": {k: {"per_usd": v["per_usd"], "date": v["date"]} for k, v in fx.items() if k != "USD"},
-        "fx_source": "Yahoo Finance exchange rates (US$ to yuan, Hong Kong dollar and won)",
+        "fx_source": "ECB euro reference rates (cross rates)", "fx_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
         "rows": out_rows,
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")

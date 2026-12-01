@@ -36,6 +36,24 @@ def eastmoney(symbol):
     return rows, f"Eastmoney {secid}"
 
 
+def tencent(symbol):
+    """Shenzhen, Shanghai and Hong Kong daily closes (forward-adjusted) from Tencent's quote service."""
+    code, ex = symbol.split(".")
+    key = {"SZ": f"sz{code}", "SS": f"sh{code}", "HK": f"hk{code.zfill(5)}"}[ex]
+    data = json.loads(get(f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={key},day,,,520,qfq", {"Referer": "https://gu.qq.com/"}))
+    node = (data.get("data") or {}).get(key) or {}
+    days = node.get("qfqday") or node.get("day") or []
+    return [(r[0], float(r[2])) for r in days if len(r) > 2], f"Tencent {key}"
+
+
+def sina(symbol):
+    """Shenzhen and Shanghai daily closes from Sina Finance."""
+    code, ex = symbol.split(".")
+    key = {"SZ": f"sz{code}", "SS": f"sh{code}"}[ex]
+    data = json.loads(get(f"https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol={key}&scale=240&ma=no&datalen=520", {"Referer": "https://finance.sina.com.cn/"}))
+    return [(r["day"][:10], float(r["close"])) for r in data or []], f"Sina Finance {key}"
+
+
 def naver(symbol):
     """Seoul (.KS) daily closes from Naver Finance."""
     import re
@@ -63,20 +81,20 @@ CCY = {"SZ": "CNY", "SS": "CNY", "HK": "HKD", "KS": "KRW"}
 
 def chart(symbol):
     ex = symbol.split(".")[-1]
-    tries = ([eastmoney] if ex in ("SZ", "SS", "HK") else [naver] if ex == "KS" else []) + [yahoo]
-    last = None
+    tries = {"SZ": [eastmoney, tencent, sina], "SS": [eastmoney, tencent, sina], "HK": [eastmoney, tencent], "KS": [naver]}.get(ex, []) + [yahoo]
+    errs = []
     for fn in tries:
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 rows, src = fn(symbol)
                 rows = sorted(dict(rows).items())
                 if len(rows) > 20:
                     return {"currency": CCY.get(ex, ""), "source": src}, rows
-                last = f"{fn.__name__}: only {len(rows)} rows"
+                errs.append(f"{fn.__name__}: only {len(rows)} rows")
             except Exception as e:  # noqa: BLE001
-                last = f"{fn.__name__}: {type(e).__name__} {str(e)[:120]}"
-            time.sleep(1.2)
-    print(f"::warning::{symbol}: {last}")
+                errs.append(f"{fn.__name__}: {type(e).__name__} {str(e)[:80]}")
+            time.sleep(2.0 * (attempt + 1))
+    print(f"::warning::{symbol}: " + " | ".join(errs[-4:]))
     return None, []
 
 
@@ -156,13 +174,14 @@ def main():
         }
         out_rows.append({k: v for k, v in r.items() if v is not None or k in ("chg_1d",)})
         print(f"{c['ticker']}: {ccy} {close:.2f} on {d} ({len(rows)} days, {meta['source']})")
+        time.sleep(1.5)
     if not out_rows:
         print("::error::No share prices fetched; keeping the saved file.")
         sys.exit(1)
     ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
     doc = {
         "updated": ist.strftime("%Y-%m-%d %H:%M IST"),
-        "source": "Eastmoney (Shenzhen, Shanghai, Hong Kong) and Naver Finance (Seoul), end-of-day closes", "url": "https://quote.eastmoney.com/",
+        "source": "Eastmoney or Tencent (Shenzhen, Shanghai, Hong Kong) and Naver Finance (Seoul), end-of-day closes", "url": "https://quote.eastmoney.com/",
         "fx": {k: {"per_usd": v["per_usd"], "date": v["date"]} for k, v in fx.items() if k != "USD"},
         "fx_source": "ECB euro reference rates (cross rates)", "fx_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
         "rows": out_rows,

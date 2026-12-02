@@ -221,6 +221,17 @@
   "so": "A port-run swap and fast-charge network for heavy e-trucks: a test of swapping as an alternative to carrying bigger packs."
  },
  {
+  "date": "2026-12-04",
+  "what": "UPCL (Uttarakhand) bids due for 41 MW / 102.5 MWh of standalone battery storage at six sites, 2.5-hour two-cycle, with ₹18 lakh/MWh VGF",
+  "kind": "India tender",
+  "source": "The Battery Magazine",
+  "url": "https://www.thebatterymagazine.com/upcl-floats-41-mw-102-5-mwh-standalone-battery-storage-tender-across-uttarakhand/",
+  "short": "UPCL 102.5 MWh storage bids due",
+  "weight": 2,
+  "seg": "BESS",
+  "so": "A small state-utility storage tender with VGF: Indian storage demand spreads to hill states and distribution sites."
+ },
+ {
   "date": "2026-12-08",
   "what": "NTPC Green Energy tender for about 40.58 GWh of LFP battery containers and grid-forming PCS (seven blocks): bids due 3 pm, techno-commercial bids opened the same day; pre-bid meeting 24 Nov",
   "kind": "India tender",
@@ -548,5 +559,16 @@
   "weight": 2,
   "seg": "CVs",
   "so": "An Indian bus and truck maker's own pack plant starts: more captive pack supply for e-buses and e-LCVs."
+ },
+ {
+  "date": "2027-11-07",
+  "what": "Last commissioning deadline for Rajasthan's 6,000 MWh of NVVN-tendered battery storage (all projects to run by November 2027)",
+  "kind": "India tender",
+  "source": "Energetica India",
+  "url": "https://www.energetica-india.net/news/rajasthan-sets-commissioning-deadlines-for-6000-mwh-bess-projects",
+  "short": "Rajasthan 6 GWh storage due online",
+  "weight": 2,
+  "seg": "BESS",
+  "so": "6 GWh of storage must be running by this date: container and cell deliveries for it fall through 2027."
  }
 ]

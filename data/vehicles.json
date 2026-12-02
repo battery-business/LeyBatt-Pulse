@@ -389,6 +389,24 @@
    "note": "Reference for long-haul e-trucks: 40 ordered by Jula Logistics and EcoLink for 2027, extra packs behind the cab",
    "source": "electrive",
    "url": "https://www.electrive.com/2026/11/27/jula-logistics-orders-20-more-battery-electric-trucks-from-scania/"
+  },
+  {
+   "id": "v-prevost-h345-540",
+   "date": "2026-12-01",
+   "group": "Reference",
+   "maker": "Prevost",
+   "model": "H3-45 Electric",
+   "type": "Intercity coach (North America)",
+   "pack_kwh": "540 gross / 459 net (six 90 kWh packs)",
+   "kwh": 540,
+   "km": 400,
+   "chemistry": null,
+   "cell_supplier": null,
+   "charging": "CCS1 (about 55 min 20–80% at 350 kW) and MCS (about 35 min)",
+   "range_km": "Up to about 400 (250 miles, maker)",
+   "note": "Reference for coaches: uses the same 90 kWh packs as the Volvo group",
+   "source": "electrive",
+   "url": "https://www.electrive.com/2026/12/01/prevost-unveils-battery-electric-coach-for-north-america/"
   }
  ]
 }

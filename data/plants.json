@@ -268,6 +268,20 @@
    "note": "Captive pack plant for Ashok Leyland and Switch; own cell making to be decided in FY28",
    "source": "Autocar Professional",
    "url": "https://www.autocarpro.in/news/ashok-leyland-to-weigh-ev-cell-investment-next-fiscal-plans-new-lcv-platforms-136056"
+  },
+  {
+   "id": "p-feston-chennai-bess",
+   "date": "2026-11-26",
+   "company": "Feston ESS (Fest Group)",
+   "kind": "Storage systems",
+   "location": "Chennai, Tamil Nadu",
+   "capacity": "3 GWh a year (target), with cell-to-pack capability",
+   "gwh": 3,
+   "stage": "Running",
+   "start": "Inaugurated 16 Nov 2026",
+   "note": "Products from 5 kWh home systems to 5 MWh containers; cell source not stated",
+   "source": "Energetica India",
+   "url": "https://www.energetica-india.net/news/feston-ess-inaugurates-3-gwh-bess-manufacturing-facility-in-chennai"
   }
  ]
 }

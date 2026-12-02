@@ -91,6 +91,19 @@
    "lesson": null,
    "source": "Amar Ujala",
    "url": "https://www.amarujala.com/delhi/fire-breaks-out-in-an-electric-bus-parked-in-a-parking-area-brought-under-control-in-four-and-a-half-hours-ashram-news-c-503-1-del1005-3999-2026-12-01"
+  },
+  {
+   "id": "f-taipei-262-2025-06",
+   "date": "2025-06-16",
+   "kind": "E-bus fire",
+   "place": "Taipei, Route 262",
+   "country": "Taiwan",
+   "operator": "RAC Electric Vehicles",
+   "what": "Electric bus caught fire; no one was hurt. Official investigation released 1 Dec 2026 with nine recommendations",
+   "cause": "A defective replacement pack (made by Mobiletron) likely caused poor contact, overheating, an internal short and thermal runaway; temperature sensors failed to catch the heat, the bus was allowed to run at 70 km/h under a battery warning instead of 40, and maintenance was poor",
+   "lesson": null,
+   "source": "Focus Taiwan",
+   "url": "https://focustaiwan.tw/society/202612010021"
   }
  ]
 }

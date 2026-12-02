@@ -2,15 +2,15 @@
  {
   "material": "Spodumene SC6",
   "role": "Lithium ore",
-  "price": "$1,090",
-  "asof": "25 Nov",
-  "move": "−4.4% vs 18 Nov",
-  "direction": "down",
+  "price": "$1,100",
+  "asof": "2 Dec",
+  "move": "+0.9% vs 25 Nov",
+  "direction": "up",
   "source": "InfoLink",
-  "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261125",
+  "url": "https://infolink-group.com/spot-price-energy-storage",
   "stage": "Ore & lithium chemicals",
   "unit": "per tonne",
-  "usd": 1090.0
+  "usd": 1100.0
  },
  {
   "material": "Lithium hydroxide",

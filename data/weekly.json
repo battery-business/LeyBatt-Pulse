@@ -286,5 +286,23 @@
   "note": "Lithium fluctuates at low levels; cheaper lithium and cathode weaken cost support and the storage-cell price war heats up again; 314 Ah cells down 0.7%, 100 Ah down 2.5%, systems flat",
   "source": "InfoLink weekly",
   "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261125"
+ },
+ {
+  "date": "2026-12-02",
+  "lithium_usd_t": 12840,
+  "cell314": 44.9,
+  "cell314_lo": 41.6,
+  "cell314_hi": 48.2,
+  "cell100": 50.2,
+  "cell280": 44.9,
+  "dc_2h": 63.4,
+  "ac_1h": 110.9,
+  "ac_2h": 76.6,
+  "ac_4h": 70.0,
+  "note": "Lithium lacks rebound momentum; downward pressure on storage cell prices intensifies: 314 Ah cells down 0.7% vs 25 Nov, 100 Ah down 2.6%, systems unchanged",
+  "source": "InfoLink weekly",
+  "url": "https://infolink-group.com/spot-price-energy-storage",
+  "source2": "InfoLink weekly article",
+  "url2": "https://infolink-group.com/energy-article/ess-spot-price-20261202"
  }
 ]

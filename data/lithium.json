@@ -606,5 +606,13 @@
   "source": "SMM (GFEX lithium carbonate futures)",
   "url": "https://news.metal.com/newscontent/DNMCUSGXJTGTH5HYFT2IXJ4V7FTBPFHPOBLLDAY-lithium-hydroxide-futures-debut-on-gfex-june-2027-contract-falls-72-lithium-carbonate-hits-yearly-low",
   "note": "GFEX lithium carbonate futures fell more than 3% to about $12,030 on 26 Nov, the lowest in over a year (SMM; contract not named in the article)"
+ },
+ {
+  "date": "2026-12-02",
+  "series": "Spot",
+  "usd_t": 12840,
+  "source": "InfoLink weekly",
+  "url": "https://infolink-group.com/spot-price-energy-storage",
+  "note": "InfoLink battery-grade spot average about $12,840 on 2 Dec, up 0.6% on the week"
  }
 ]

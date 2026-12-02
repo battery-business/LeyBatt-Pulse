@@ -1,5 +1,183 @@
 [
  {
+  "id": "n324",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "November CV sales: Tata Motors up 18% to 42,028 (passenger carriers −8%), Ashok Leyland's domestic medium and heavy buses down 47% to 876, VECV light and medium buses up 16% to 931; none split out electric models",
+  "seg": "CVs",
+  "so": "Diesel bus volumes slump at a major maker while trucks grow; electric bus and truck volumes stay hidden in makers' monthly figures.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 0
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "Mixed CV sales",
+  "direction": "flat",
+  "source": "Blacklitt (Ashok Leyland filing)",
+  "url": "https://blacklitt.com/insights/ashok-leyland-sales-up-3-domestically-in-november-buses-down-47",
+  "sources": "Blacklitt · HDFC Sky · Autocar Professional",
+  "source2": "HDFC Sky",
+  "url2": "https://hdfcsky.com/news/tata-motors-reports-18percent-yoy-growth-in-november-2026-commercial-vehicle-sales-to-42028-units"
+ },
+ {
+  "id": "n325",
+  "date": "2026-12-02",
+  "day": "2 Dec",
+  "headline": "E-bus battery health is poorly defined: a study with volytica finds one LFP bus at about 77% state of health in daily use but 96% in a maker-run capacity test, and calls for independent telematics data",
+  "seg": "CVs",
+  "so": "A 20-point gap between field and test battery health: e-bus buyers need clear state-of-health definitions and data access in warranties.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 0
+   }
+  ],
+  "weight": 2,
+  "category": "Packs & BMS",
+  "effect": "Battery health data",
+  "direction": "flat",
+  "source": "Sustainable Bus",
+  "url": "https://www.sustainable-bus.com/news/battery-cycle-data-battery-ownership/",
+  "sources": "Sustainable Bus"
+ },
+ {
+  "id": "n326",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Prevost unveils the H3-45 Electric coach for North America with six 90 kWh packs (540 kWh gross, 459 kWh net), up to about 400 km claimed, and CCS1 and MCS charging",
+  "seg": "CVs",
+  "so": "A 540 kWh coach built from six standard 90 kWh packs: modular packs shared across a group's trucks and buses keep growing in size.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Large coach pack",
+  "direction": "up",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/12/01/prevost-unveils-battery-electric-coach-for-north-america/",
+  "sources": "electrive"
+ },
+ {
+  "id": "n327",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Taiwan's investigation into the June 2025 Taipei e-bus fire blames a defective replacement pack: poor contact led to overheating, an internal short and thermal runaway; sensors missed the heat and the bus kept running at 70 km/h under a warning",
+  "seg": "CVs",
+  "so": "Replacement packs, failed temperature sensors and driving on under warnings caused a bus fire: lessons for e-bus pack servicing and BMS alarms.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "Bus fire findings",
+  "direction": "flat",
+  "source": "Focus Taiwan",
+  "url": "https://focustaiwan.tw/society/202612010021",
+  "sources": "Focus Taiwan"
+ },
+ {
+  "id": "n328",
+  "date": "2026-11-27",
+  "day": "27 Nov",
+  "headline": "Rajasthan sets commissioning deadlines for 6,000 MWh of NVVN-tendered battery storage (tariffs ₹1.77–2.85 lakh/MW/month): JSW's 250 MWh at Giral and Suratgarh by December 2026, all projects by November 2027",
+  "seg": "BESS",
+  "so": "6 GWh of Rajasthan storage due online within a year: a steady pull on storage containers and cells through 2027.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "India BESS",
+  "effect": "Storage deadlines",
+  "direction": "up",
+  "source": "Energetica India",
+  "url": "https://www.energetica-india.net/news/rajasthan-sets-commissioning-deadlines-for-6000-mwh-bess-projects",
+  "sources": "Energetica India · Mercom India",
+  "source2": "Mercom India",
+  "url2": "https://www.mercomindia.com/rajasthan-directs-developers-to-complete-6-gwh-battery-storage-projects-on-time"
+ },
+ {
+  "id": "n329",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Indian storage maker and integrator Exovolt Energy buys a majority of Austria's my-PV, the first overseas acquisition by an Indian battery storage company; terms not disclosed",
+  "seg": "BESS",
+  "so": "An Indian storage integrator buys into Europe: Indian BESS makers start to look for markets beyond Indian tenders.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "Overseas expansion",
+  "direction": "flat",
+  "source": "ESS News",
+  "url": "https://www.ess-news.com/2026/12/01/first-acquisition-by-an-indian-battery-storage-maker-in-downstream-push/",
+  "sources": "ESS News"
+ },
+ {
+  "id": "n330",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Panasonic Energy sues EVE Energy at the US International Trade Commission and in a Texas court over cathode, silicon-anode and cylindrical-cell safety patents, which could lead to US import bans on EVE cells",
+  "seg": "Batteries",
+  "so": "A second patent case against a Chinese cell maker in America after LGES in July: patent risk grows for Chinese cells sold abroad.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": -1
+   },
+   {
+    "k": "competition",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Cell makers & competitors",
+  "effect": "Patent dispute",
+  "direction": "up",
+  "source": "FinScans",
+  "url": "https://finscans.com/news/2026/12/01/panasonic-energy-sues-eve-energy-in-us-itc-and-texas-court",
+  "sources": "FinScans"
+ },
+ {
+  "id": "n331",
+  "date": "2026-12-02",
+  "day": "2 Dec",
+  "headline": "EU carmakers (ACEA) and European battery suppliers pull in different directions on the stricter EU–UK battery rules of origin due 1 Jan 2027: carmakers want a fix, as 82% of EVs shipped to the UK would face the 10% tariff; suppliers warn against any delay",
+  "seg": "EVs",
+  "so": "A fight over local battery content in EU–UK car trade: rules of origin increasingly decide where cells for vehicles are bought.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "Regulation & trade",
+  "effect": "Rules of origin",
+  "direction": "flat",
+  "source": "EuropaWire (ACEA)",
+  "url": "https://news.europawire.eu/acea-urges-eu-and-uk-to-resolve-battery-origin-rules-before-electric-vehicle-tariffs-take-effect/2026/12/01/14/22/12/190774/",
+  "sources": "EuropaWire · Bloomberg (Bloomberg summary only)",
+  "source2": "Bloomberg (Bloomberg summary only)",
+  "url2": "https://www.bloomberg.com/news/articles/2026-12-02/battery-suppliers-warn-against-delay-to-post-brexit-ev-rules"
+ },
+ {
   "id": "n308",
   "date": "2026-11-28",
   "day": "28 Nov",
@@ -2810,33 +2988,6 @@
   "so": "Another four-hour storage tender in Uttar Pradesh: small (320 MWh) but adds to Indian demand; bids due 9 Dec."
  },
  {
-  "id": "n156",
-  "date": "2026-11-02",
-  "day": "2 Nov",
-  "headline": "Amara Raja's Q2 profit falls about 45% on revenue up 18.5%; its cell unit gets ₹2,320 crore of new capex over 30 months to lift pack capacity from 4 to 9 GWh and build an LFP cell plant in Telangana",
-  "category": "Indian cell & pack makers",
-  "effect": "Indian cell capacity",
-  "direction": "flat",
-  "source": "Whalesbook",
-  "url": "https://www.whalesbook.com/corporate-news/English/auto/Amara-Raja-Q2-Profit-Falls-45percent-Announces-Rs-2320-Crore-Expansion/6ae88918c6c6dccbb90f5197",
-  "sources": "Whalesbook · BW AutoWorld",
-  "source2": "BW AutoWorld",
-  "url2": "https://bwautoworld.com/article/amara-raja-energy-mobility-q2-revenue-rises-13-profit-before-tax-declines-631819",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "seg": "Batteries",
-  "so": "Amara Raja is building an LFP cell plant and more pack capacity: another future Indian cell source."
- },
- {
   "id": "n157",
   "date": "2026-11-03",
   "day": "3 Nov",
@@ -2863,157 +3014,6 @@
   ],
   "seg": "CVs",
   "so": "500 battery-swap heavy e-trucks on Indian freight corridors: a large test of swapping against plug-in charging for heavy trucks."
- },
- {
-  "id": "n148",
-  "date": "2026-11-02",
-  "day": "2 Nov",
-  "headline": "Gujarat's regulator adopts the tariffs from GUVNL's Phase IX 450 MW / 900 MWh standalone storage auction: NLC India Renewables (275 MW) and Sun Drops Energia (175 MW) at about ₹2.32 lakh per MW per month, with VGF from the PSDF",
-  "category": "India BESS",
-  "effect": "Tariffs confirmed",
-  "direction": "flat",
-  "source": "SolarQuarter",
-  "url": "https://solarquarter.com/2026/11/02/gerc-approves-tariffs-for-450-mw-900-mwh-battery-storage-projects-in-gujarat/",
-  "sources": "SolarQuarter",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "seg": "BESS",
-  "so": "Gujarat confirms storage tariffs near ₹2.32 lakh/MW/month: a benchmark for what Indian storage projects earn."
- },
- {
-  "id": "n136",
-  "date": "2026-10-29",
-  "day": "29 Oct",
-  "headline": "NTPC's trading arm NVVN declares its first 250 MW / 500 MWh battery storage project commercial from 27 Oct, with power scheduling starting the next day; it is NTPC's first standalone BESS in operation",
-  "category": "India BESS",
-  "effect": "Storage in service",
-  "direction": "up",
-  "source": "PSU Watch",
-  "url": "https://psuwatch.com/newsupdates/ntpcs-1st-250-mw-battery-energy-storage-project-declared-commercial-power-scheduling-begins",
-  "sources": "PSU Watch",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "seg": "BESS",
-  "so": "NTPC's first standalone storage project is running: proves the model and supports more central tenders."
- },
- {
-  "id": "n141",
-  "date": "2026-10-31",
-  "day": "31 Oct",
-  "headline": "SMM: Q3 profits at Chinese lithium producers that buy ore collapsed (Ganfeng −68%, Tianqi −43% on the quarter, Sichuan New Energy into loss) while miners with their own low-cost resources held up; CATL's gross margin slipped to 20.7%",
-  "category": "Lithium & materials",
-  "effect": "Margin squeeze",
-  "direction": "down",
-  "source": "SMM",
-  "url": "https://news.metal.com/newscontent/104189818-smm-analysis-lithium-battery-q3-2026-profit-divergence",
-  "sources": "SMM",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "cost",
-    "s": 1
-   }
-  ],
-  "seg": "Batteries",
-  "so": "Lithium processors are losing money at today's prices: prices are near the floor, so the next big move is more likely up."
- },
- {
-  "id": "n124",
-  "date": "2026-10-28",
-  "day": "28 Oct",
-  "headline": "Mecpower Solutions and Navitas Solar plan a 5 GWh BESS assembly and integration plant at Karjan, Gujarat (packs, racks, BMS, PCS, EMS), due to start in Q1 FY2027–28; cells will be bought in at first",
-  "category": "India BESS",
-  "effect": "More local BESS",
-  "direction": "flat",
-  "source": "Mercom India",
-  "url": "https://www.mercomindia.com/mecpower-solutions-navitas-solar-plan-5-gwh-storage-facility-in-gujarat",
-  "sources": "Mercom India",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "seg": "BESS",
-  "so": "A new 5 GWh storage-system assembly plant in Gujarat from 2027: more Indian capacity, buying cells from abroad at first."
- },
- {
-  "id": "n122",
-  "date": "2026-10-29",
-  "day": "29 Oct",
-  "headline": "Lithium carbonate futures slump 8.4% in a day to about $13,190 a tonne on 29 Oct, and China spot drops 3.9% to about $14,340 after peaking the day before; SMM sees next week's range at roughly $11,940–$15,670 as stock drawdowns slow",
-  "category": "Lithium & materials",
-  "effect": "Lithium cheaper",
-  "direction": "down",
-  "source": "SMM",
-  "url": "https://news.metal.com/newscontent/104186365-smm-analysis-lithium-carbonate-prices-fell-sharply-this-week-with-the-pace-of-inventory-destocking-slowing",
-  "sources": "SMM",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "cost",
-    "s": 1
-   }
-  ],
-  "seg": "Batteries",
-  "so": "Lithium fell 8% in a day: if it lasts, cell prices drift lower over the next few months."
- },
- {
-  "id": "n111",
-  "date": "2026-10-27",
-  "day": "27 Oct",
-  "headline": "Pace Digitek wins Coal India's 187.5 MW / 750 MWh standalone battery project at Choutuppal, Telangana (₹1,074 crore, ₹3.14 lakh per MW a month, 11 bidders) and gets a BSES Rajdhani letter of intent for 57.5 MW / 115 MWh across four Delhi substations",
-  "category": "India BESS",
-  "effect": "Storage demand",
-  "direction": "up",
-  "source": "Powerpeak Digest",
-  "url": "https://powerpeakdigest.com/pace-digitek-coal-india-bess-project-telangana/",
-  "sources": "Powerpeak Digest",
-  "weight": 3,
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": 0
-   }
-  ],
-  "seg": "BESS",
-  "so": "₹3.14 lakh/MW/month in a Coal India storage tender: a higher-than-usual tariff and a benchmark for Indian bids."
- },
- {
-  "id": "n112",
-  "date": "2026-10-27",
-  "day": "27 Oct",
-  "headline": "Olectra's MD calls electric trucks a bigger opportunity than buses: its first trucks cover 28–55 tonne tippers and tractor-trailers, the Sitarampur plant is sized for about 1,200 trucks a year, and he says about 74% of state bus purchases in Q1 were electric",
-  "category": "E-buses & e-trucks",
-  "effect": "E-truck demand",
-  "direction": "up",
-  "source": "Autocar Professional",
-  "url": "https://www.autocarpro.in/news/electric-trucks-next-big-ev-growth-opportunity-financing-key-to-adoption-olectra-md-135495",
-  "sources": "Autocar Professional",
-  "weight": 3,
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "seg": "CVs",
-  "so": "Olectra moves into electric heavy trucks (tippers and tractor-trailers): more makers in India's e-truck market."
  },
  {
   "id": "n46",
@@ -3289,143 +3289,6 @@
   ],
   "seg": "Batteries",
   "so": "A long lithium supply deal from Chile and Texas: more non-China lithium for the market."
- },
- {
-  "id": "n115",
-  "date": "2026-10-28",
-  "day": "28 Oct",
-  "headline": "CATL launches Tener+, a 9 MWh grid storage system it says needs up to 40% fewer containers, at All Energy Australia; it also brings its Tener Sodium system (over 30 MWh, rated to 55°C) to Australia and signs MoUs with Hitachi Energy and EPEC",
-  "category": "R&D & new products",
-  "effect": "Denser storage",
-  "direction": "down",
-  "source": "CnEVPost",
-  "url": "https://cnevpost.com/2026/10/28/catl-unveils-tener-plus-deepens-australian-presence/",
-  "sources": "CnEVPost",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "cost",
-    "s": 1
-   }
-  ],
-  "seg": "BESS",
-  "so": "CATL's larger storage containers cut site costs: pushes system prices and site costs down."
- },
- {
-  "id": "n118",
-  "date": "2026-10-28",
-  "day": "28 Oct",
-  "headline": "Amazon will put 3,000 Tata Motors electric trucks on Indian roads, starting with Ultra E.7 light trucks (96 kWh LFP pack, about 130 km range) in Delhi; the first 20 were flagged off and the Delhi–Chennai NH48 corridor comes next",
-  "category": "E-buses & e-trucks",
-  "effect": "E-truck demand",
-  "direction": "up",
-  "source": "electrive",
-  "url": "https://www.electrive.com/2026/10/28/amazon-to-deploy-3000-electric-trucks-in-india/",
-  "sources": "electrive",
-  "alert": true,
-  "alert_reason": "Tata 3,000 e-truck order",
-  "short": "Amazon to run 3,000 Tata electric trucks in India",
-  "weight": 3,
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "seg": "CVs",
-  "so": "Amazon's 3,000 Tata electric trucks: large fleets in India are switching to electric light trucks."
- },
- {
-  "id": "n120",
-  "date": "2026-10-28",
-  "day": "28 Oct",
-  "headline": "SMM expects a lithium supply surge in 2026–28 (about 458,000 t of new primary resource this year and about 500,000 t in each of 2027 and 2028) after the 2022–23 spending wave; it sees storage demand up as much as 64% this year but says price rebounds will be uneven",
-  "category": "Lithium & materials",
-  "effect": "Supply growth",
-  "direction": "down",
-  "source": "SMM",
-  "url": "https://news.metal.com/newscontent/104183876-takeaways-from-2026-smm-australia-metals-investment-seminar-outlook-for-ferrous-nonferrous-and-battery-metals",
-  "sources": "SMM",
-  "risk": [
-   {
-    "m": "lithium",
-    "k": "price",
-    "s": -1
-   }
-  ],
-  "weight": 2,
-  "impact": [
-   {
-    "k": "cost",
-    "s": 1
-   }
-  ],
-  "seg": "Batteries",
-  "so": "A lithium supply surge expected through 2028: supports lower cell costs over the next three years."
- },
- {
-  "id": "n128",
-  "date": "2026-10-30",
-  "day": "30 Oct",
-  "headline": "SECI tenders 4 GW / 16 GWh of standalone four-hour battery storage on a build-own-operate basis (10 GWh in Rajasthan, 6 GWh in Gujarat) with central support of ₹15 lakh per MWh (about ₹2,400 crore), a 20-year PPA and at least 51% renewable charging",
-  "category": "India BESS",
-  "effect": "Big storage demand",
-  "direction": "up",
-  "source": "Powerpeak Digest",
-  "url": "https://powerpeakdigest.com/seci-4000mw-bess-tender-rajasthan-gujarat/",
-  "source2": "TaiyangNews",
-  "url2": "https://taiyangnews.info/tenders/seci-4-gw-16-gwh-standalone-bess-tender",
-  "sources": "Powerpeak Digest · TaiyangNews",
-  "alert": true,
-  "alert_reason": "16 GWh India tender",
-  "short": "SECI tenders 16 GWh of standalone battery storage in Rajasthan, Gujarat",
-  "weight": 3,
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "seg": "BESS",
-  "so": "16 GWh of four-hour storage with central support: one of India's largest storage tenders, for delivery from 2027–28."
- },
- {
-  "id": "n129",
-  "date": "2026-10-30",
-  "day": "30 Oct",
-  "headline": "Tamil Nadu's BESS Policy 2026 targets at least 2.5 GW / 10 GWh: new solar and hybrid plants of 1 MW and up must add four-hour storage equal to 10% of capacity, the state discom will buy 10 GWh in a first phase, and storage gets a ten-year transmission and wheeling charge waiver",
-  "category": "Regulation & trade",
-  "effect": "Storage mandate",
-  "direction": "up",
-  "source": "Powerpeak Digest",
-  "url": "https://powerpeakdigest.com/tamil-nadu-bess-policy-2026-storage-target/",
-  "source2": "SolarQuarter",
-  "url2": "https://solarquarter.com/2026/10/31/tamil-nadu-targets-2-5-gw-bess-deployment-with-100-transmission-and-wheeling-charge-waiver/",
-  "sources": "Powerpeak Digest · SolarQuarter",
-  "alert": true,
-  "alert_reason": "Tamil Nadu 10 GWh policy",
-  "short": "Tamil Nadu mandates 4-hour storage on new solar; plans 10 GWh buy",
-  "weight": 3,
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "policy",
-    "s": 1
-   }
-  ],
-  "seg": "BESS",
-  "so": "Tamil Nadu makes new solar plants add four-hour storage and plans to buy 10 GWh: a large new state market."
  },
  {
   "date": "2026-11-19",

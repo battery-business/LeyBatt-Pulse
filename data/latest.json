@@ -27,13 +27,13 @@
   "id": "cell314",
   "layer": "Cell",
   "label": "314 Ah LFP storage cell",
-  "price": "$45.3",
+  "price": "$44.9",
   "unit": "per kWh",
-  "asof": "25 Nov",
-  "move": "−0.7% vs 18 Nov",
+  "asof": "2 Dec",
+  "move": "−0.7% vs 25 Nov",
   "direction": "down",
   "source": "InfoLink",
-  "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261125"
+  "url": "https://infolink-group.com/spot-price-energy-storage"
  },
  {
   "id": "cell587",

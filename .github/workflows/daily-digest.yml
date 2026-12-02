@@ -1,11 +1,13 @@
-# Sends the LeyBatt Pulse morning email once a day.
-# Main trigger: straight after the morning data update has been scored by the risk navigator (about 4:15 am IST),
-# but only once that day's update (data/meta.json "updated" = today in IST) has landed.
-# Backups: GitHub's schedule at 05:15 and 07:30 IST, which often start hours late or not at all,
-# send whatever data is there if nothing has gone out yet that day.
+# Sends the LeyBatt Pulse morning email once a day, at 6:00 am IST.
+# Main trigger: the morning data update is scored by the risk navigator at about 4:15 am IST. The job then waits
+# until 6:00 am IST and sends, but only if that day's update (data/meta.json "updated" = today in IST) has landed.
+# Backups: GitHub's schedule at 05:15 and 07:30 IST (it often starts hours late or not at all). From 7:30 am a backup
+# sends whatever data is there if nothing has gone out yet that day.
+# No automatic email ever goes out outside 6:00-11:00 am IST, so a late GitHub timer cannot send at midnight.
 # A marker on the email-log branch records the IST date of the last full send, so the mail never goes out twice.
 # Needs three repository secrets: GMAIL_USER, GMAIL_APP_PASSWORD, MAIL_TO (comma-separated).
 # To send now: Actions tab → "LeyBatt Pulse daily email" → Run workflow (tick "Send again" if today's already went).
+# Manual runs send straight away, at any hour.
 # To send a test to one person only, type their address in "Send only to" before clicking Run workflow.
 name: LeyBatt Pulse daily email
 on:
@@ -40,7 +42,7 @@ concurrency:
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 200   # the morning run can wait up to about 2 hours for 6:00 am IST
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,15 +62,34 @@ jobs:
           updated=$(python3 -c "import json;print(json.load(open('data/meta.json')).get('updated',''))")
           echo "today=$today" >> "$GITHUB_OUTPUT"
           echo "IST today $today, last full send '$last', data updated $updated, event $EVENT"
-          send=yes
+          now=$(TZ=Asia/Kolkata date +%H%M); now=$((10#$now))   # e.g. 415 for 4:15 am IST
+          send=yes; wait=0
           if [ -n "$ONLY_TO" ] || [ "$CHECK_ONLY" = "true" ]; then send=yes      # tests never count as the day's send
           elif [ "$FORCE" = "true" ]; then send=yes
           elif [ "$last" = "$today" ]; then send=no; echo "::notice::Today's email already went out; skipping."
-          elif [ "$EVENT" = "workflow_run" ] && [ "$updated" != "$today" ]; then send=no; echo "::notice::Today's data update has not landed yet; skipping."
+          elif [ "$EVENT" = "workflow_dispatch" ]; then send=yes                 # a manual run goes at once, at any hour
+          elif [ "$now" -gt 1100 ]; then send=no; echo "::notice::It is after 11 am IST; no automatic email now. The next one goes at 6 am."
+          elif [ "$updated" != "$today" ] && { [ "$EVENT" = "workflow_run" ] || [ "$now" -lt 730 ]; }; then send=no; echo "::notice::Today's data update has not landed yet; skipping."
+          elif [ "$now" -lt 600 ]; then wait=1
           fi
           echo "send=$send" >> "$GITHUB_OUTPUT"
+          echo "wait=$wait" >> "$GITHUB_OUTPUT"
+      - name: Wait for 6:00 am IST
+        if: steps.gate.outputs.send == 'yes' && steps.gate.outputs.wait == '1'
+        run: |
+          target=$(TZ=Asia/Kolkata date -d "$(TZ=Asia/Kolkata date +%F) 06:00" +%s)
+          secs=$(( target - $(date +%s) ))
+          echo "Waiting $secs seconds until 6:00 am IST"
+          if [ "$secs" -gt 0 ]; then sleep "$secs"; fi
+      - name: Check again that today's email has not gone
+        id: recheck
+        if: steps.gate.outputs.send == 'yes' && github.event_name != 'workflow_dispatch'
+        run: |
+          last=""
+          if git fetch -q origin email-log 2>/dev/null; then last=$(git show FETCH_HEAD:last_sent.txt 2>/dev/null | tr -d '[:space:]'); fi
+          if [ "$last" = "$(TZ=Asia/Kolkata date +%F)" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "::notice::Today's email already went out; skipping."; fi
       - name: Send digest
-        if: steps.gate.outputs.send == 'yes'
+        if: steps.gate.outputs.send == 'yes' && steps.recheck.outputs.skip != '1'
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -79,7 +100,7 @@ jobs:
           if [ -n "$ONLY_TO" ]; then echo "::add-mask::$ONLY_TO"; fi
           python3 scripts/send_digest.py
       - name: Record today's send
-        if: steps.gate.outputs.send == 'yes' && inputs.only_to == '' && inputs.check_only != true
+        if: steps.gate.outputs.send == 'yes' && steps.recheck.outputs.skip != '1' && inputs.only_to == '' && inputs.check_only != true
         env:
           TODAY: ${{ steps.gate.outputs.today }}
         run: |

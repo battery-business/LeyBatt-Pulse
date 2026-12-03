@@ -2,10 +2,6 @@
  "copper": {
   "recent": [
    [
-    "2026-11-16",
-    13375.0
-   ],
-   [
     "2026-11-17",
     13225.5
    ],
@@ -48,6 +44,10 @@
    [
     "2026-12-01",
     12292.0
+   ],
+   [
+    "2026-12-02",
+    12296.5
    ]
   ],
   "source": "LME cash settlement via Westmetall",
@@ -55,10 +55,6 @@
  },
  "aluminium": {
   "recent": [
-   [
-    "2026-11-16",
-    3332.0
-   ],
    [
     "2026-11-17",
     3060.5
@@ -102,6 +98,10 @@
    [
     "2026-12-01",
     2905.0
+   ],
+   [
+    "2026-12-02",
+    2961.0
    ]
   ],
   "source": "LME cash settlement via Westmetall",
@@ -109,10 +109,6 @@
  },
  "lithium": {
   "recent": [
-   [
-    "2026-11-17",
-    13978
-   ],
    [
     "2026-11-18",
     13727
@@ -156,15 +152,19 @@
    [
     "2026-12-02",
     12894
+   ],
+   [
+    "2026-12-03",
+    13294
    ]
   ],
   "source": "Guangzhou futures close (via Sina Finance), at the ECB rate",
   "url": "https://finance.sina.com.cn/futures/quotes/LC0.shtml"
  },
  "fx": {
-  "date": "2026-12-02",
-  "usd_inr": 92.9891,
-  "usd_cny": 6.6605,
+  "date": "2026-12-03",
+  "usd_inr": 92.9736,
+  "usd_cny": 6.6587,
   "source": "ECB euro reference rates (cross rates)"
  }
 }

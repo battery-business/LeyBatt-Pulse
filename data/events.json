@@ -243,6 +243,17 @@
   "so": "One of the largest single storage-equipment buys yet closes; block sizes of 4.6–6.8 GWh favour large container suppliers."
  },
  {
+  "date": "2026-12-08",
+  "what": "SECI opens bids for its 800 MW / 3,200 MWh four-hour standalone storage tender (ESS-IV); offline bid papers due 7 Dec",
+  "kind": "India tender",
+  "source": "Saur Energy",
+  "url": "https://www.saurenergy.com/solar-energy-news/seci-extends-bidding-deadline-for-800-mw3200-mwh-standalone-bess-tender-12844723",
+  "short": "SECI 3.2 GWh storage bids open",
+  "weight": 3,
+  "seg": "BESS",
+  "so": "Opening of a 3.2 GWh four-hour storage tender: the bidder list shows who is chasing Indian BESS capacity."
+ },
+ {
   "date": "2026-12-09",
   "what": "Noida Power Company 80 MW / 320 MWh standalone battery tender: online bids due",
   "kind": "India tender",

@@ -1,5 +1,201 @@
 [
  {
+  "id": "n332",
+  "date": "2026-12-03",
+  "day": "3 Dec",
+  "headline": "Gujarat plans 750 electric buses across eight cities under PM e-Bus Sewa: 293 already run in Bhavnagar, Gandhinagar, Jamnagar and Vadodara, with Rajkot, Junagadh, Navsari and Gandhidham next; the Centre pays ₹22/km and the state ₹14/km",
+  "seg": "CVs",
+  "so": "About 457 more PM e-Bus Sewa buses due in four Gujarat cities, with per-km support from both Centre and state backing operator payments.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "policy",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "More e-bus demand",
+  "direction": "up",
+  "source": "ThePrint (PTI)",
+  "url": "https://theprint.in/india/750-electric-buses-to-run-across-8-cities-in-gujarat-under-pm-ebus-sewa-scheme/3116936/",
+  "sources": "ThePrint (PTI)"
+ },
+ {
+  "id": "n333",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Maharashtra transport workers' union says MSRTC's electric buses lost about ₹168 crore through October (about ₹16 per km), including ₹11 crore on Wardha's 32 e-buses, and asks the state for viability gap support (union figures, not verified)",
+  "seg": "CVs",
+  "so": "Union-reported per-km losses on leased e-buses show the operator strain that payment security schemes are meant to cover.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": -1
+   },
+   {
+    "k": "policy",
+    "s": 0
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "Operator losses",
+  "direction": "down",
+  "source": "Navarashtra",
+  "url": "https://navarashtra.com/maharashtra/wardha-st-department-electric-buses-11-crore-loss-pf-dues-59-employees-sz",
+  "sources": "Navarashtra"
+ },
+ {
+  "id": "n334",
+  "date": "2026-12-02",
+  "day": "2 Dec",
+  "headline": "CATL, SAIC-GM-Wuling and CAES sign a battery-swap pact aiming at a one-million-vehicle ecosystem: a swap version of the Wuling Yangguang L light commercial van follows in early 2027, with about 99-second swaps, and CATL targets 6,000 Choco-swap stations in 2027",
+  "seg": "CVs",
+  "so": "Swappable packs reach a mass-market light commercial van in China, a template for battery-as-a-service in small e-LCV fleets.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Packs & BMS",
+  "effect": "Swap for vans",
+  "direction": "flat",
+  "source": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/02/catl-saic-gm-wuling-battery-swap-deal-1-million-vehicle-ecosystem/",
+  "sources": "CnEVPost · electrive",
+  "source2": "electrive",
+  "url2": "https://www.electrive.com/2026/12/03/catl-and-saic-gm-wuling-form-battery-swap-partnership/"
+ },
+ {
+  "id": "n335",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Janus puts its first battery-swap electric semi to work in the US: a converted Volvo VNR with up to 600 kWh of swappable packs, about 370 miles loaded and four-minute swaps; 124 conversions are committed in North America",
+  "seg": "CVs",
+  "so": "A working heavy-truck swap model abroad: a reference point for swap-based e-truck corridors such as India's port pilots.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Truck swapping",
+  "direction": "flat",
+  "source": "Electrek",
+  "url": "https://electrek.co/2026/12/01/coming-to-america-first-janus-electric-semi-gets-to-work-in-the-us/",
+  "sources": "Electrek"
+ },
+ {
+  "id": "n336",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Delhi regulator approves BSES Rajdhani's purchase of 350 MW / 1,400 MWh of storage-backed 'assured peak power' from SJVN at ₹6.74/kWh, a tariff found by competitive bidding",
+  "seg": "BESS",
+  "so": "A Delhi distributor locks in four-hour storage-backed peak supply: more utility pull for battery storage paired with renewables.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "Peak storage demand",
+  "direction": "up",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/delhi-regulator-approves-bses-rajdhanis-1400-mwh-peak-power-procurement",
+  "sources": "Mercom India · PSU Watch",
+  "source2": "PSU Watch",
+  "url2": "https://psuwatch.com/newsupdates/derc-approves-bses-rajdhanis-350-mw-storage-backed-peak-power-deal-with-sjvn-at-rs-674kwh"
+ },
+ {
+  "id": "n337",
+  "date": "2026-12-03",
+  "day": "3 Dec",
+  "headline": "CATL signs to supply a 95 MW / 895 MWh nine-hour battery project in Campania, Italy, for ZE Energy (operation planned for 2028), and Hyperstrong ships 860 MWh of storage to two Romanian solar parks",
+  "seg": "BESS",
+  "so": "Chinese suppliers win long-duration European storage, including a rare nine-hour design, keeping export demand for storage cells strong.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Energy storage",
+  "effect": "Export orders",
+  "direction": "up",
+  "source": "EnergyTrend",
+  "url": "https://www.energytrend.com/news/20261203-52674.html",
+  "sources": "EnergyTrend"
+ },
+ {
+  "id": "n338",
+  "date": "2026-12-03",
+  "day": "3 Dec",
+  "headline": "Caixin: China's battery makers announced about 2,600 GWh of new capacity in the first seven months of 2026, about 1.5 times 2025 output, even as Beijing curbs overcapacity; the battery export VAT rebate ends on 1 Jan 2027 and a 2% consumption tax rises to 4% in September 2027",
+  "seg": "Batteries",
+  "so": "Cell supply keeps outrunning demand while China's export rebate ends in January: cheap capacity, but a one-off rise in export prices is possible.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   },
+   {
+    "k": "cost",
+    "s": 0
+   },
+   {
+    "k": "policy",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "Cell makers & competitors",
+  "effect": "Overcapacity, rebate end",
+  "direction": "flat",
+  "source": "Caixin Global",
+  "url": "https://www.caixinglobal.com/2026-12-03/in-depth-chinas-battery-expansion-boom-tests-beijings-push-to-curb-overcapacity-102511337.html",
+  "sources": "Caixin Global"
+ },
+ {
+  "id": "n339",
+  "date": "2026-12-03",
+  "day": "3 Dec",
+  "headline": "Lithium carbonate rebounds: SMM's battery-grade spot rises 4.7% in a week to about $13,190/t on 3 Dec and Guangzhou's most-traded contract gains 5.1% to about $13,210/t, on short covering and steady output",
+  "seg": "Batteries",
+  "so": "Lithium bounces off its yearly low; a short-covering rally, not yet a turn in storage-cell prices, which still eased this week.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Lithium & materials",
+  "effect": "Lithium rebound",
+  "direction": "up",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/5LULQHWQ2WE7VNYHPHO7QPEEPVM56GEHDTWBE4I-lithium-carbonate-prices-surge-47-weekly-driven-by-short-covering-and-stable-production",
+  "sources": "SMM"
+ },
+ {
   "id": "n324",
   "date": "2026-12-01",
   "day": "1 Dec",
@@ -1158,27 +1354,6 @@
   "source": "SMM",
   "url": "https://news.metal.com/newscontent/VRY334H7LZBQ4PPDR4CAEG2YGI3KQ5IRVSU3VGY-us-energy-storage-demand-boosts-korean-battery-makers-factory-utilization",
   "sources": "SMM"
- },
- {
-  "id": "n264",
-  "date": "2026-11-19",
-  "day": "19 Nov",
-  "headline": "POSCO Group signs a three-year lithium supply contract with CATL for 2026–2028, with first deliveries already under way; volume, product and value were not disclosed (POSCO's lithium capacity is about 48,000 t a year)",
-  "seg": "Batteries",
-  "so": "The largest cell maker locks in non-Chinese lithium chemicals for three years: a sign big buyers are securing supply while prices are low.",
-  "impact": [
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "Lithium & materials",
-  "effect": "Lithium supply deal",
-  "direction": "flat",
-  "source": "electrive",
-  "url": "https://electrive.com/2026/11/19/posco-expands-lithium-business-with-major-order-from-catl",
-  "sources": "electrive"
  },
  {
   "id": "n265",
@@ -2418,27 +2593,6 @@
   "sources": "ESS News"
  },
  {
-  "id": "n185",
-  "date": "2026-11-03",
-  "day": "3 Nov",
-  "headline": "Olectra puts 35 nine-metre air-conditioned electric buses with Blade batteries into service in Chhatrapati Sambhajinagar (Maharashtra), run by Evey Trans; it reports more than 4,500 buses deployed in over 55 cities and an order book above 7,950 vehicles",
-  "seg": "CVs",
-  "so": "Another city fleet from one of India's largest e-bus order books: close to 8,000 more buses still to deliver, each needing a battery pack.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "E-buses & e-trucks",
-  "effect": "E-bus deliveries",
-  "direction": "up",
-  "source": "Business Standard (ANI press release)",
-  "url": "https://www.business-standard.com/amp/content/press-releases-ani/olectra-introduces-35-electric-buses-in-chhatrapati-sambhajinagar-strengthening-sustainable-public-transportation-in-maharashtra-126110301247_1.html",
-  "sources": "Business Standard"
- },
- {
   "id": "n175",
   "date": "2026-11-06",
   "day": "6 Nov",
@@ -2882,140 +3036,6 @@
   "so": "An Indian carmaker expects local EV cells within a year and local materials in two to three: imported cells stay the norm until then."
  },
  {
-  "id": "n151",
-  "date": "2026-11-03",
-  "day": "3 Nov",
-  "headline": "Citi cuts its three-month lithium carbonate target to $12,000 a tonne (from $20,000), hydroxide to $12,000 and spodumene to $1,200, and lowers estimates through 2028 on weaker 2027 battery demand and new supply such as a possible restart of CATL's Jianxiawo mine",
-  "category": "Lithium & materials",
-  "effect": "Bearish forecast",
-  "direction": "down",
-  "source": "Mining.com.au",
-  "url": "https://mining.com.au/citi-cuts-lithium-price-forecasts-as-battery-demand-concerns-grow",
-  "sources": "Mining.com.au · Yahoo Finance · Bloomberg (headline)",
-  "source2": "Bloomberg (headline only)",
-  "url2": "https://www.bloomberg.com/news/articles/2026-11-02/citi-cuts-lithium-forecasts-on-worsening-battery-demand-outlook",
-  "risk": [
-   {
-    "m": "lithium",
-    "k": "price",
-    "s": -1
-   }
-  ],
-  "weight": 3,
-  "impact": [
-   {
-    "k": "cost",
-    "s": 1
-   }
-  ],
-  "seg": "Batteries",
-  "so": "A major bank now sees lithium staying cheap into 2028: supports lower cell prices in 2027 contracts."
- },
- {
-  "id": "n152",
-  "date": "2026-11-03",
-  "day": "3 Nov",
-  "headline": "Rio Tinto adds 25,000 t a year of lithium carbonate capacity in Argentina for about $1.4 billion: the Fénix 1B expansion (+10,000 t, taking the site to about 40,000 t) and the new 15,000 t Sal de Vida operation, both producing since the second quarter",
-  "category": "Lithium & materials",
-  "effect": "More lithium supply",
-  "direction": "down",
-  "source": "electrive",
-  "url": "https://www.electrive.com/2026/11/03/rio-tinto-expands-lithium-production-in-argentina/",
-  "sources": "electrive",
-  "risk": [
-   {
-    "m": "lithium",
-    "k": "supply",
-    "s": -1
-   }
-  ],
-  "weight": 2,
-  "impact": [
-   {
-    "k": "cost",
-    "s": 1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "seg": "Batteries",
-  "so": "More lithium supply outside China from 2026–27: keeps raw-material costs down and widens sourcing options."
- },
- {
-  "id": "n154",
-  "date": "2026-11-03",
-  "day": "3 Nov",
-  "headline": "Chinese storage and battery Q3 results split: Gotion's revenue rose about 75% but it swung to a net loss, Sungrow's profit fell about 68% on revenue down 22%, while BYD (+28%), Deye (+89%) and HyperStrong (+71%) grew profits",
-  "category": "Cell makers & competitors",
-  "effect": "Margin squeeze",
-  "direction": "down",
-  "source": "EnergyTrend",
-  "url": "https://www.energytrend.com/news/20261103-52440.html",
-  "sources": "EnergyTrend",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "cost",
-    "s": 1
-   }
-  ],
-  "seg": "BESS",
-  "so": "Chinese storage makers are fighting on price and some are losing money: buyers keep bargaining power on cells and systems."
- },
- {
-  "id": "n155",
-  "date": "2026-11-03",
-  "day": "3 Nov",
-  "headline": "Noida Power Company tenders an 80 MW / 320 MWh four-hour standalone battery in Greater Noida on a 12-year build-own-operate-transfer basis (bids of 20–80 MW, 95% monthly availability, e-reverse auction); bids are due 9 Dec",
-  "category": "India BESS",
-  "effect": "New India tender",
-  "direction": "up",
-  "source": "SolarQuarter",
-  "url": "https://solarquarter.com/2026/11/03/noida-power-company-invites-bids-for-320-mwh-standalone-bess-project-in-greater-noida-under-12-year-boot-model/",
-  "sources": "SolarQuarter · Mercom",
-  "source2": "Mercom",
-  "url2": "https://www.mercomindia.com/noida-power-company-invites-bids-for-battery-storage-projects-in-uttar-pradesh",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "seg": "BESS",
-  "so": "Another four-hour storage tender in Uttar Pradesh: small (320 MWh) but adds to Indian demand; bids due 9 Dec."
- },
- {
-  "id": "n157",
-  "date": "2026-11-03",
-  "day": "3 Nov",
-  "headline": "Energy In Motion and Sorigin Green Mobility agree to deploy 500 electric heavy trucks (EIM's 55-tonne Ashwa tractors) over two years on freight corridors, starting with 18 at JNPA port with battery swapping and pay-per-freight pricing",
-  "category": "E-buses & e-trucks",
-  "effect": "E-truck competition",
-  "direction": "up",
-  "source": "Autocar Professional",
-  "url": "https://www.autocarpro.in/news/eim-sorigin-plan-two-year-deployment-of-500-electric-trucks-135677",
-  "sources": "Autocar Professional",
-  "alert": true,
-  "alert_reason": "500 e-truck deal",
-  "short": "EIM and Sorigin plan 500 electric heavy trucks over two years",
-  "weight": 3,
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "seg": "CVs",
-  "so": "500 battery-swap heavy e-trucks on Indian freight corridors: a large test of swapping against plug-in charging for heavy trucks."
- },
- {
   "id": "n46",
   "date": "2026-10-21",
   "day": "21 Oct",
@@ -3289,29 +3309,6 @@
   ],
   "seg": "Batteries",
   "so": "A long lithium supply deal from Chile and Texas: more non-China lithium for the market."
- },
- {
-  "date": "2026-11-19",
-  "headline": "CATL's Robin Zeng says Europe's plan to recycle batteries at home will raise costs for customers, proposes shipping spent cells to China and returning the recovered metals, and asks the EU to define what counts as local content",
-  "seg": "Batteries",
-  "so": "Recycling and local-content rules are turning into trade levers: the definitions Europe settles on are a reference point for India's own battery localisation rules.",
-  "impact": [
-   {
-    "k": "policy",
-    "s": 0
-   }
-  ],
-  "weight": 1,
-  "category": "Regulation & trade",
-  "effect": "Recycling trade dispute",
-  "direction": "flat",
-  "url": "https://www.bloomberg.com/news/articles/2026-11-19/catl-boss-challenges-europe-s-push-for-local-battery-recycling",
-  "source": "Bloomberg",
-  "sources": "Bloomberg (subscriber copy)",
-  "via": "subscriber",
-  "id": "n289",
-  "day": "19 Nov",
-  "brief": "CATL's chairman Robin Zeng argues that Europe's plan to keep battery recycling at home would be costly and uncompetitive, with customers paying the bill. He proposes shipping spent cells to China, where most recycling capacity sits, and sending the recovered metals back.\n\nEurope currently treats spent batteries and black mass as hazardous waste, which limits exports. Zeng also asked the EU to define clearly what counts as local content, since Europe will still have to import minerals."
  },
  {
   "date": "2026-11-17",

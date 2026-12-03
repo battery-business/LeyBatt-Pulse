@@ -614,5 +614,21 @@
   "source": "InfoLink weekly",
   "url": "https://infolink-group.com/spot-price-energy-storage",
   "note": "InfoLink battery-grade spot average about $12,840 on 2 Dec, up 0.6% on the week"
+ },
+ {
+  "date": "2026-12-03",
+  "series": "Futures",
+  "usd_t": 13210,
+  "source": "SMM lithium carbonate weekly review (GFEX most-traded contract)",
+  "url": "https://news.metal.com/newscontent/5LULQHWQ2WE7VNYHPHO7QPEEPVM56GEHDTWBE4I-lithium-carbonate-prices-surge-47-weekly-driven-by-short-covering-and-stable-production",
+  "note": "GFEX most-traded contract about $13,210 at the 3 Dec close, up 5.1% on the week on short covering"
+ },
+ {
+  "date": "2026-12-03",
+  "series": "Spot",
+  "usd_t": 13190,
+  "source": "SMM spot price report",
+  "url": "https://news.metal.com/newscontent/5LULQHWQ2WE7VNYHPHO7QPEEPVM56GEHDTWBE4I-lithium-carbonate-prices-surge-47-weekly-driven-by-short-covering-and-stable-production",
+  "note": "SMM battery-grade spot about $13,190 on 3 Dec, up 4.7% vs 27 Nov"
  }
 ]

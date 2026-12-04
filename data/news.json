@@ -1,5 +1,197 @@
 [
  {
+  "id": "n340",
+  "date": "2026-12-04",
+  "day": "4 Dec",
+  "headline": "Montra Electric rolls its 1,000th Rhino electric heavy truck off the Manesar line: the fleet has run over 36 million km, and the 55-tonne Rhino 5538 tractor qualifies for up to ₹9.6 lakh a truck under PM E-DRIVE",
+  "seg": "CVs",
+  "so": "An Indian heavy e-truck maker reaches 1,000 units with repeat fleet orders: heavy e-trucks are moving past pilots into regular fleet buying.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "Heavy e-truck scale-up",
+  "direction": "up",
+  "source": "The Hans India",
+  "url": "https://www.thehansindia.com/auto/montra-electric-becomes-the-first-and-fastest-indian-brand-to-roll-out-1000-electric-heavy-duty-trucks-1148480",
+  "sources": "The Hans India"
+ },
+ {
+  "id": "n341",
+  "date": "2026-12-04",
+  "day": "4 Dec",
+  "headline": "Delhi exempts pure-electric N2 trucks (3.5–12 t) registered in Delhi between 1 Jul 2026 and 31 Mar 2027 from goods-vehicle no-entry timings for 10 years from registration",
+  "seg": "CVs",
+  "so": "Electric medium trucks get all-day access to Delhi roads that diesel trucks lack, a direct push for urban e-truck and e-LCV buying.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": 1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "Regulation & trade",
+  "effect": "E-truck access boost",
+  "direction": "up",
+  "source": "ThePrint (PTI)",
+  "url": "https://theprint.in/india/delhi-govt-exempts-electric-trucks-from-no-entry-restrictions-for-10-years/3118114/",
+  "sources": "ThePrint (PTI)"
+ },
+ {
+  "id": "n342",
+  "date": "2026-12-03",
+  "day": "3 Dec",
+  "headline": "Ministry of Power drafts changes to the Late Payment Surcharge Rules to cover standalone battery storage providers, closing a payment-security gap when distribution companies pay late",
+  "seg": "BESS",
+  "so": "Proposed payment protection for standalone storage owners would make Indian BESS projects easier to finance and support tender pipelines.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": 1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "India BESS",
+  "effect": "Storage payment security",
+  "direction": "up",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/centers-proposed-rules-aim-to-close-payment-security-gap-for-standalone-bess",
+  "sources": "Mercom India"
+ },
+ {
+  "id": "n343",
+  "date": "2026-12-04",
+  "day": "4 Dec",
+  "headline": "Zetwerk agrees to buy all of battery storage maker OGO Energy India for ₹8 crore (revenue ₹9 crore in FY26), adding storage and power-electronics capability; completion expected in about two months",
+  "seg": "BESS",
+  "so": "Another large Indian manufacturer enters battery storage through an acquisition, adding to the crowd of domestic BESS integrators.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "New BESS entrant",
+  "direction": "flat",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/zetwerk-to-acquire-100-stake-in-battery-storage-manufacturer-ogo-energy",
+  "sources": "Mercom India"
+ },
+ {
+  "id": "n344",
+  "date": "2026-12-04",
+  "day": "4 Dec",
+  "headline": "CATL signs a 10 GWh energy-storage cooperation deal with Dutch storage developer Return Group, also covering flexibility platforms and asset operation; chemistry, timing and value not disclosed",
+  "seg": "BESS",
+  "so": "Another multi-GWh European order for CATL keeps its storage lines busy, adding to the demand that has tightened LFP storage-cell supply.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "supply",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "Energy storage",
+  "effect": "Big storage order",
+  "direction": "up",
+  "source": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/04/catl-10-gwh-energy-storage-deal-dutch-return/",
+  "sources": "CnEVPost"
+ },
+ {
+  "id": "n345",
+  "date": "2026-12-02",
+  "day": "2 Dec",
+  "headline": "SNE Research: global EV battery use reaches 1,142 GWh in January–October (+21%); CATL 38.4%, BYD 15.6%, LGES 7.8%, Gotion 5.4%, CALB 5.1%, EVE 3.8%; seven Chinese makers hold 73.6% of the top 10",
+  "seg": "Batteries",
+  "so": "Chinese makers keep gaining share while Korean makers slip, so EV cell sourcing stays concentrated in China.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 0
+   }
+  ],
+  "weight": 2,
+  "category": "Cell makers & competitors",
+  "effect": "China share rises",
+  "direction": "flat",
+  "source": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/02/global-ev-battery-market-share-jan-oct-2026/",
+  "sources": "CnEVPost"
+ },
+ {
+  "id": "n346",
+  "date": "2026-12-04",
+  "day": "4 Dec",
+  "headline": "BYD says its sodium-ion Magic Cube storage cabinets passed the large-scale UL 9540A-2026 fire test: fire burned 22 hours inside one cabinet at 100% charge with suppression off, without spreading to neighbours",
+  "seg": "Batteries",
+  "so": "A sodium-ion storage product clears the fire test now mandatory for large systems, a step toward sodium cells competing with LFP in storage.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "R&D & new products",
+  "effect": "Sodium-ion safety step",
+  "direction": "flat",
+  "source": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/04/byd-sodium-ion-energy-storage-fire-test/",
+  "sources": "CnEVPost"
+ },
+ {
+  "id": "n347",
+  "date": "2026-12-02",
+  "day": "2 Dec",
+  "headline": "Factorial signs a joint development deal for its Solstice sulfide solid-state cells (up to 450 Wh/kg) with an unnamed sixth top-10 automaker; no production timeline given",
+  "seg": "Batteries",
+  "so": "More carmakers test solid-state cells, but with no production date the effect on cell supply and prices stays years away.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "R&D & new products",
+  "effect": "Solid-state testing",
+  "direction": "flat",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/12/02/factorial-secures-another-major-partner-for-solid-state-batteries/",
+  "sources": "electrive"
+ },
+ {
   "id": "n332",
   "date": "2026-12-03",
   "day": "3 Dec",
@@ -1388,27 +1580,6 @@
   ]
  },
  {
-  "id": "n266",
-  "date": "2026-11-20",
-  "day": "20 Nov",
-  "headline": "Proper Voltage and Unigrid launch Salt Vault High Power, a sodium-ion UPS cabinet for data centres: 73.1 kWh, 333 kW at 522 V DC, rated for 10,000 cycles, with deliveries from April 2027; price and independent test data were not disclosed",
-  "seg": "BESS",
-  "so": "Sodium-ion moves into data-centre backup power: an early commercial use for a lithium-free storage chemistry.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 1,
-  "category": "R&D & new products",
-  "effect": "Sodium-ion UPS product",
-  "direction": "flat",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/11/20/new-sodium-ion-energy-storage-solution-for-data-centers-from-californias-proper-voltage-and-unigrid/",
-  "sources": "ESS News"
- },
- {
   "date": "2026-11-20",
   "day": "20 Nov",
   "headline": "Ashok Leyland says its Pillaipakkam pack plant near Chennai will start production in Q3 2027 with about 4 GW of captive capacity for itself and Switch, expandable to 8–12 GW; a decision on making its own cells comes in FY28. Switch delivered 439 e-buses and 732 e-LCVs in H1 FY27",
@@ -2568,31 +2739,6 @@
   "sources": "Mercom India"
  },
  {
-  "id": "n183",
-  "date": "2026-11-04",
-  "day": "4 Nov",
-  "headline": "Gotion shareholders approve three LFP joint ventures with Volkswagen's PowerCo worth about €3.22 billion: 29.1 GWh a year of cells in Valencia (Spain), 8.4 GWh in Šurany (Slovakia) and 100,000 t a year of LFP cathode in Kenitra (Morocco); regulatory clearances and final supply terms are still pending",
-  "seg": "Batteries",
-  "so": "A Chinese cell maker and a carmaker plan 37.5 GWh of LFP cells in Europe: more LFP supply outside China, but not before clearances and construction.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "Cell makers & competitors",
-  "effect": "Europe LFP JVs",
-  "direction": "flat",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/11/04/gotion-shareholders-approve-e3-22-billion-battery-jv-plans-with-powerco-in-europe-morocco/",
-  "sources": "ESS News"
- },
- {
   "id": "n175",
   "date": "2026-11-06",
   "day": "6 Nov",
@@ -2638,34 +2784,6 @@
   "source": "BioEnergy Times (FADA data)",
   "url": "https://bioenergytimes.com/indias-ev-retail-sales-hit-all-time-high-of-3-55-lakh-units-in-october-up-44-88-fada/",
   "sources": "BioEnergy Times · FADA"
- },
- {
-  "id": "n177",
-  "date": "2026-11-04",
-  "day": "4 Nov",
-  "headline": "Blackbuck EV shows the ELON 3X, a 15-metre three-axle electric sleeper coach with 42 berths and 425 kWh or 565 kWh battery options; reservations are open and commercial production is targeted for mid-2027",
-  "seg": "CVs",
-  "so": "A 15-metre electric sleeper coach with packs up to 565 kWh: long-distance e-buses in India would need some of the largest packs on the road.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "E-buses & e-trucks",
-  "effect": "Intercity e-coach launch",
-  "direction": "up",
-  "source": "EVreporter",
-  "url": "https://evreporter.com/blackbuck-ev-unveils-15-metre-multi-axle-electric-sleeper-coach-elon-3x/",
-  "sources": "EVreporter",
-  "alert": true,
-  "alert_reason": "New Indian e-coach",
-  "short": "Blackbuck EV shows 15 m electric sleeper coach with up to 565 kWh"
  },
  {
   "id": "n178",
@@ -2716,33 +2834,6 @@
   "source": "Powerpeak Digest",
   "url": "https://powerpeakdigest.com/premier-energies-q2-fy27-results-order-book/",
   "sources": "Powerpeak Digest"
- },
- {
-  "id": "n180",
-  "date": "2026-11-04",
-  "day": "4 Nov",
-  "headline": "Albemarle's third-quarter energy-storage sales rose 58% to $1.12 billion on a realised lithium price of about $20 per kg, but it expects fourth-quarter sales and margins to fall on lower prices, cuts 2026 capex to $300–350 million and says global lithium demand rose 48% to August",
-  "seg": "Batteries",
-  "so": "The largest Western lithium producer expects lower prices and spends less: near-term lithium stays soft, while capex cuts slow new supply later.",
-  "impact": [
-   {
-    "k": "cost",
-    "s": 1
-   },
-   {
-    "k": "supply",
-    "s": 0
-   }
-  ],
-  "weight": 2,
-  "category": "Lithium & materials",
-  "effect": "Lower Q4 prices",
-  "direction": "down",
-  "source": "Albemarle (SEC filing)",
-  "url": "https://www.sec.gov/Archives/edgar/data/0000915913/000091591326000128/a3q26earningsreleaseex991.htm",
-  "source2": "The EV Report",
-  "url2": "https://theevreport.com/albemarle-q3-2026-results-energy-storage-lithium",
-  "sources": "Albemarle · The EV Report"
  },
  {
   "id": "n182",

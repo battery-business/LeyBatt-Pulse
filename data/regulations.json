@@ -654,5 +654,55 @@
   "checked": "2026-11-19",
   "seg": "CVs",
   "so": "Each e-bus or e-truck sold would count up to three times toward a maker's fleet fuel target."
+ },
+ {
+  "id": "in-delhi-etruck-noentry",
+  "title": "Delhi: electric N2 trucks exempt from no-entry timings",
+  "short": "Delhi e-truck no-entry exemption (10 years)",
+  "region": "India",
+  "area": "Incentives",
+  "status": "In force",
+  "date": "2027-03-31",
+  "date_label": "Applies to trucks registered 1 Jul 2026 – 31 Mar 2027",
+  "what": "Delhi's Transport Department, with the Lieutenant Governor's approval and under the Motor Vehicles Act, exempts pure-electric N2 goods vehicles (3.5–12 t gross) bought and registered in Delhi between 1 Jul 2026 and 31 Mar 2027 from the city's goods-vehicle no-entry timings for 10 years from registration. Other restrictions still apply.",
+  "impact": "Gives electric medium trucks road access diesel trucks lack in Delhi, supporting demand for e-LCV and medium e-truck packs.",
+  "effects": [
+   "Demand up"
+  ],
+  "affects": [
+   "EV packs",
+   "EV cells"
+  ],
+  "source": "ThePrint (PTI), 4 Dec 2026",
+  "url": "https://theprint.in/india/delhi-govt-exempts-electric-trucks-from-no-entry-restrictions-for-10-years/3118114/",
+  "checked": "2026-12-05",
+  "changed": "2026-12-05",
+  "seg": "CVs",
+  "so": "Electric medium trucks in Delhi get all-day access for 10 years, a clear edge over diesel for city freight."
+ },
+ {
+  "id": "in-lps-bess-draft",
+  "title": "Late Payment Surcharge Rules: draft cover for standalone storage",
+  "short": "Draft late-payment cover for standalone BESS",
+  "region": "India",
+  "area": "Grid & storage rules",
+  "status": "Proposed",
+  "date": "2026-12-03",
+  "date_label": "Draft amendment reported 3 Dec 2026",
+  "what": "The Ministry of Power has proposed amending the Electricity (Late Payment Surcharge and Related Matters) Rules so that standalone battery storage providers get the same protection against late payment by distribution companies as generators.",
+  "impact": "Lowers payment risk for standalone BESS owners, making Indian storage projects easier to finance and supporting tender volumes.",
+  "effects": [
+   "Demand up"
+  ],
+  "affects": [
+   "BESS",
+   "Storage cells"
+  ],
+  "source": "Mercom India, 3 Dec 2026",
+  "url": "https://www.mercomindia.com/centers-proposed-rules-aim-to-close-payment-security-gap-for-standalone-bess",
+  "checked": "2026-12-05",
+  "changed": "2026-12-05",
+  "seg": "BESS",
+  "so": "Storage owners would get protection against late discom payments, easing finance for standalone BESS."
  }
 ]

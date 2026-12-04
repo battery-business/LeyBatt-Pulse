@@ -469,6 +469,17 @@
   "so": "First deliveries of one of India's largest e-bus orders: shows whether makers hit the PM E-DRIVE timetable."
  },
  {
+  "date": "2027-03-31",
+  "what": "Last day to register a pure-electric N2 truck (3.5–12 t) in Delhi and get 10 years' exemption from goods-vehicle no-entry timings",
+  "kind": "Rule change",
+  "source": "ThePrint (PTI)",
+  "url": "https://theprint.in/india/delhi-govt-exempts-electric-trucks-from-no-entry-restrictions-for-10-years/3118114/",
+  "short": "Delhi e-truck no-entry exemption window closes",
+  "weight": 2,
+  "seg": "CVs",
+  "so": "Electric medium trucks registered in Delhi by this date get 10 years of all-day road access."
+ },
+ {
   "date": "2027-04-01",
   "what": "China cuts the export VAT rebate on EVs, e-buses and e-truck tractors from 13% to 9%",
   "kind": "Rule change",

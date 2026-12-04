@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-04",
- "generated": "2026-12-03T22:43:45+00:00",
+ "generated": "2026-12-04T11:34:55+00:00",
  "horizons": {
   "h3": {
    "label": "Next 3 months",
@@ -111,27 +111,26 @@
    },
    "h3": {
     "price": {
-     "score": 5.2,
+     "score": 5.1,
      "level": "Elevated",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 1.7,
-       "detail": "1 month +2.6% · 3 months −37.1% (rising prices push the score up)",
+       "score": 0.9,
+       "detail": "1 month −1.1% · 3 months −39.4% (rising prices push the score up)",
        "key": "momentum",
        "weight": 35,
        "prev": 0.0,
        "prev_detail": "1 month −9.6% · 3 months −46.7% (rising prices push the score up)",
-       "moved": 0.59
+       "moved": 0.32
       },
       {
        "label": "How much the price swings",
        "score": 8.9,
-       "detail": "About 54% a year, from 121 price moves in the last 6 months",
+       "detail": "About 54% a year, from 122 price moves in the last 6 months",
        "key": "volatility",
        "weight": 24,
        "prev": 8.9,
-       "prev_detail": "About 54% a year, from 122 price moves in the last 6 months",
        "moved": 0.0
       },
       {
@@ -147,14 +146,14 @@
       },
       {
        "label": "What forecasters expect",
-       "score": 8.1,
-       "detail": "Average forecast +18.9% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
+       "score": 8.9,
+       "detail": "Average forecast +23.3% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
        "url": "https://www.mysteel.net/analysis/5150281-lithium-carbonate-in-2027-narrowing-deficit-meets-slowing-demand-growth",
        "key": "expectations",
        "weight": 18,
        "prev": 9.1,
        "prev_detail": "Average forecast +24.9% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
-       "moved": -0.18
+       "moved": -0.04
       },
       {
        "label": "Room above the cost to make",
@@ -225,7 +224,7 @@
       }
      ],
      "prev_date": "2026-11-27",
-     "change": 0.4
+     "change": 0.3
     },
     "supply": {
      "score": 4.3,
@@ -295,31 +294,30 @@
      "change": 0.0
     },
     "confidence": "High",
-    "obs180": 122
+    "obs180": 123
    },
    "h12": {
     "price": {
-     "score": 6.8,
+     "score": 7.1,
      "level": "High",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 1.7,
-       "detail": "1 month +2.6% · 3 months −37.1% (rising prices push the score up)",
+       "score": 0.9,
+       "detail": "1 month −1.1% · 3 months −39.4% (rising prices push the score up)",
        "key": "momentum",
        "weight": 17,
        "prev": 0.0,
        "prev_detail": "1 month −9.6% · 3 months −46.7% (rising prices push the score up)",
-       "moved": 0.29
+       "moved": 0.15
       },
       {
        "label": "How much the price swings",
        "score": 8.9,
-       "detail": "About 54% a year, from 121 price moves in the last 6 months",
+       "detail": "About 54% a year, from 122 price moves in the last 6 months",
        "key": "volatility",
        "weight": 25,
        "prev": 8.9,
-       "prev_detail": "About 54% a year, from 122 price moves in the last 6 months",
        "moved": 0.0
       },
       {
@@ -335,14 +333,14 @@
       },
       {
        "label": "What forecasters expect",
-       "score": 8.1,
-       "detail": "Average forecast +18.9% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
+       "score": 8.9,
+       "detail": "Average forecast +23.3% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
        "url": "https://www.mysteel.net/analysis/5150281-lithium-carbonate-in-2027-narrowing-deficit-meets-slowing-demand-growth",
        "key": "expectations",
        "weight": 50,
        "prev": 9.1,
        "prev_detail": "Average forecast +24.9% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
-       "moved": -0.5
+       "moved": -0.1
       },
       {
        "label": "Room above the cost to make",
@@ -413,7 +411,7 @@
       }
      ],
      "prev_date": "2026-11-27",
-     "change": -0.2
+     "change": 0.1
     },
     "supply": {
      "score": 5.6,
@@ -483,7 +481,7 @@
      "change": 0.0
     },
     "confidence": "High",
-    "obs180": 122
+    "obs180": 123
    },
    "trend": [
     [
@@ -613,7 +611,7 @@
     ],
     [
      "2026-12-04",
-     5.2,
+     5.1,
      4.3
     ]
    ]
@@ -636,23 +634,23 @@
    },
    "h3": {
     "price": {
-     "score": 4.2,
+     "score": 4.1,
      "level": "Elevated",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 2.9,
-       "detail": "1 month +1.3% · 3 months −22.7% (rising prices push the score up)",
+       "score": 2.5,
+       "detail": "1 month −0.5% · 3 months −24.1% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
        "prev": 1.3,
        "prev_detail": "1 month −4.9% · 3 months −29.9% (rising prices push the score up)",
-       "moved": 0.53
+       "moved": 0.4
       },
       {
        "label": "How much the price swings",
        "score": 4.8,
-       "detail": "About 31% a year, from 121 price moves in the last 6 months",
+       "detail": "About 31% a year, from 122 price moves in the last 6 months",
        "key": "volatility",
        "weight": 22,
        "prev": 4.8,
@@ -690,13 +688,13 @@
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 5.2,
-       "detail": "Lithium price risk 5.2/10 feeds into this material's cost",
+       "score": 5.1,
+       "detail": "Lithium price risk 5.1/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 11,
        "prev": 4.8,
        "prev_detail": "Lithium price risk 4.8/10 feeds into this material's cost",
-       "moved": 0.04
+       "moved": 0.03
       },
       {
        "label": "Price news",
@@ -735,7 +733,7 @@
       }
      ],
      "prev_date": "2026-11-27",
-     "change": 0.6
+     "change": 0.5
     },
     "supply": {
      "score": 5.7,
@@ -800,7 +798,7 @@
      "change": 0.7
     },
     "confidence": "Medium",
-    "obs180": 122
+    "obs180": 123
    },
    "h12": {
     "price": {
@@ -809,18 +807,18 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 2.9,
-       "detail": "1 month +1.3% · 3 months −22.7% (rising prices push the score up)",
+       "score": 2.5,
+       "detail": "1 month −0.5% · 3 months −24.1% (rising prices push the score up)",
        "key": "momentum",
        "weight": 17,
        "prev": 1.3,
        "prev_detail": "1 month −4.9% · 3 months −29.9% (rising prices push the score up)",
-       "moved": 0.27
+       "moved": 0.2
       },
       {
        "label": "How much the price swings",
        "score": 4.8,
-       "detail": "About 31% a year, from 121 price moves in the last 6 months",
+       "detail": "About 31% a year, from 122 price moves in the last 6 months",
        "key": "volatility",
        "weight": 25,
        "prev": 4.8,
@@ -858,13 +856,13 @@
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 6.8,
-       "detail": "Lithium price risk 6.8/10 feeds into this material's cost",
+       "score": 7.1,
+       "detail": "Lithium price risk 7.1/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 17,
        "prev": 7.0,
        "prev_detail": "Lithium price risk 7.0/10 feeds into this material's cost",
-       "moved": -0.03
+       "moved": 0.02
       },
       {
        "label": "Price news",
@@ -968,7 +966,7 @@
      "change": 0.6
     },
     "confidence": "Medium",
-    "obs180": 122
+    "obs180": 123
    },
    "trend": [
     [
@@ -1098,7 +1096,7 @@
     ],
     [
      "2026-12-04",
-     4.2,
+     4.1,
      5.7
     ]
    ]
@@ -1617,23 +1615,23 @@
       },
       {
        "label": "Room above the cost to make",
-       "score": 6.9,
-       "detail": "Price $44.9/kWh vs modelled cost $40.7/kWh: margin 9% (thin margin = little room to fall)",
+       "score": 6.7,
+       "detail": "Price $44.9/kWh vs modelled cost $40.5/kWh: margin 10% (thin margin = little room to fall)",
        "key": "floor",
        "weight": 14,
        "prev": 6.4,
        "prev_detail": "Price $45.3/kWh vs modelled cost $40.4/kWh: margin 11% (thin margin = little room to fall)",
-       "moved": 0.07
+       "moved": 0.04
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 5.2,
-       "detail": "Lithium price risk 5.2/10 feeds into this material's cost",
+       "score": 5.1,
+       "detail": "Lithium price risk 5.1/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 10,
        "prev": 4.8,
        "prev_detail": "Lithium price risk 4.8/10 feeds into this material's cost",
-       "moved": 0.04
+       "moved": 0.03
       },
       {
        "label": "Price news",
@@ -1829,23 +1827,23 @@
       },
       {
        "label": "Room above the cost to make",
-       "score": 6.9,
-       "detail": "Price $44.9/kWh vs modelled cost $40.7/kWh: margin 9% (thin margin = little room to fall)",
+       "score": 6.7,
+       "detail": "Price $44.9/kWh vs modelled cost $40.5/kWh: margin 10% (thin margin = little room to fall)",
        "key": "floor",
        "weight": 29,
        "prev": 6.4,
        "prev_detail": "Price $45.3/kWh vs modelled cost $40.4/kWh: margin 11% (thin margin = little room to fall)",
-       "moved": 0.15
+       "moved": 0.09
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 6.8,
-       "detail": "Lithium price risk 6.8/10 feeds into this material's cost",
+       "score": 7.1,
+       "detail": "Lithium price risk 7.1/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 12,
        "prev": 7.0,
        "prev_detail": "Lithium price risk 7.0/10 feeds into this material's cost",
-       "moved": -0.02
+       "moved": 0.01
       },
       {
        "label": "Price news",
@@ -2190,23 +2188,23 @@
       },
       {
        "label": "Room above the cost to make",
-       "score": 2.4,
-       "detail": "Price $52.8/kWh vs modelled cost $40.7/kWh: margin 23% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
+       "score": 2.2,
+       "detail": "Price $52.8/kWh vs modelled cost $40.5/kWh: margin 23% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
        "key": "floor",
        "weight": 14,
        "prev": 2.2,
        "prev_detail": "Price $52.8/kWh vs modelled cost $40.4/kWh: margin 23% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
-       "moved": 0.03
+       "moved": 0.0
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 5.2,
-       "detail": "Lithium price risk 5.2/10 feeds into this material's cost",
+       "score": 5.1,
+       "detail": "Lithium price risk 5.1/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 10,
        "prev": 4.8,
        "prev_detail": "Lithium price risk 4.8/10 feeds into this material's cost",
-       "moved": 0.04
+       "moved": 0.03
       },
       {
        "label": "Price news",
@@ -2343,7 +2341,7 @@
    },
    "h12": {
     "price": {
-     "score": 4.1,
+     "score": 4.0,
      "level": "Elevated",
      "drivers": [
       {
@@ -2388,23 +2386,23 @@
       },
       {
        "label": "Room above the cost to make",
-       "score": 2.4,
-       "detail": "Price $52.8/kWh vs modelled cost $40.7/kWh: margin 23% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
+       "score": 2.2,
+       "detail": "Price $52.8/kWh vs modelled cost $40.5/kWh: margin 23% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
        "key": "floor",
        "weight": 29,
        "prev": 2.2,
        "prev_detail": "Price $52.8/kWh vs modelled cost $40.4/kWh: margin 23% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
-       "moved": 0.06
+       "moved": 0.0
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 6.8,
-       "detail": "Lithium price risk 6.8/10 feeds into this material's cost",
+       "score": 7.1,
+       "detail": "Lithium price risk 7.1/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 12,
        "prev": 7.0,
        "prev_detail": "Lithium price risk 7.0/10 feeds into this material's cost",
-       "moved": -0.02
+       "moved": 0.01
       },
       {
        "label": "Price news",
@@ -2474,7 +2472,7 @@
       }
      ],
      "prev_date": "2026-11-27",
-     "change": 0.1
+     "change": 0.0
     },
     "supply": {
      "score": 5.7,
@@ -2695,7 +2693,7 @@
       {
        "label": "Recent price trend",
        "score": 1.5,
-       "detail": "1 month −13.4% · 3 months −14.4% (rising prices push the score up)",
+       "detail": "1 month −13.6% · 3 months −14.6% (rising prices push the score up)",
        "key": "momentum",
        "weight": 50,
        "prev": 1.1,
@@ -2705,7 +2703,7 @@
       {
        "label": "How much the price swings",
        "score": 3.0,
-       "detail": "About 21% a year, from 126 price moves in the last 6 months",
+       "detail": "About 21% a year, from 127 price moves in the last 6 months",
        "key": "volatility",
        "weight": 33,
        "prev": 3.0,
@@ -2813,7 +2811,7 @@
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 127
+    "obs180": 128
    },
    "h12": {
     "price": {
@@ -2823,7 +2821,7 @@
       {
        "label": "Recent price trend",
        "score": 1.5,
-       "detail": "1 month −13.4% · 3 months −14.4% (rising prices push the score up)",
+       "detail": "1 month −13.6% · 3 months −14.6% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
        "prev": 1.1,
@@ -2833,7 +2831,7 @@
       {
        "label": "How much the price swings",
        "score": 3.0,
-       "detail": "About 21% a year, from 126 price moves in the last 6 months",
+       "detail": "About 21% a year, from 127 price moves in the last 6 months",
        "key": "volatility",
        "weight": 50,
        "prev": 3.0,
@@ -2941,7 +2939,7 @@
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 127
+    "obs180": 128
    },
    "trend": [
     [
@@ -3094,23 +3092,23 @@
    },
    "h3": {
     "price": {
-     "score": 3.8,
+     "score": 3.6,
      "level": "Low",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 3.2,
-       "detail": "1 month −5.6% · 3 months −10.1% (rising prices push the score up)",
+       "score": 2.8,
+       "detail": "1 month −7.2% · 3 months −11.6% (rising prices push the score up)",
        "key": "momentum",
        "weight": 50,
        "prev": 3.7,
        "prev_detail": "1 month −3.8% · 3 months −7.4% (rising prices push the score up)",
-       "moved": -0.25
+       "moved": -0.45
       },
       {
        "label": "How much the price swings",
        "score": 4.9,
-       "detail": "About 32% a year, from 126 price moves in the last 6 months",
+       "detail": "About 32% a year, from 127 price moves in the last 6 months",
        "key": "volatility",
        "weight": 33,
        "prev": 4.8,
@@ -3177,7 +3175,7 @@
       }
      ],
      "prev_date": "2026-11-27",
-     "change": -0.1
+     "change": -0.3
     },
     "supply": {
      "score": 2.4,
@@ -3218,27 +3216,27 @@
      "change": 0.0
     },
     "confidence": "Low",
-    "obs180": 127
+    "obs180": 128
    },
    "h12": {
     "price": {
-     "score": 4.1,
-     "level": "Elevated",
+     "score": 3.9,
+     "level": "Low",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 3.2,
-       "detail": "1 month −5.6% · 3 months −10.1% (rising prices push the score up)",
+       "score": 2.8,
+       "detail": "1 month −7.2% · 3 months −11.6% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
        "prev": 3.7,
        "prev_detail": "1 month −3.8% · 3 months −7.4% (rising prices push the score up)",
-       "moved": -0.17
+       "moved": -0.3
       },
       {
        "label": "How much the price swings",
        "score": 4.9,
-       "detail": "About 32% a year, from 126 price moves in the last 6 months",
+       "detail": "About 32% a year, from 127 price moves in the last 6 months",
        "key": "volatility",
        "weight": 50,
        "prev": 4.8,
@@ -3305,7 +3303,7 @@
       }
      ],
      "prev_date": "2026-11-27",
-     "change": 0.0
+     "change": -0.2
     },
     "supply": {
      "score": 2.5,
@@ -3346,7 +3344,7 @@
      "change": 0.0
     },
     "confidence": "Low",
-    "obs180": 127
+    "obs180": 128
    },
    "trend": [
     [
@@ -3476,7 +3474,7 @@
     ],
     [
      "2026-12-04",
-     3.8,
+     3.6,
      2.4
     ]
    ]
@@ -3487,7 +3485,7 @@
    "material": "lithium",
    "name": "Lithium carbonate",
    "from": "2023-07-21",
-   "to": "2026-12-03",
+   "to": "2026-12-04",
    "samples": 68,
    "step_days": 14,
    "cut_low": 4.7,
@@ -3518,7 +3516,7 @@
    "material": "copper",
    "name": "Copper",
    "from": "2018-01-02",
-   "to": "2026-12-02",
+   "to": "2026-12-03",
    "samples": 212,
    "step_days": 14,
    "cut_low": 4.1,
@@ -3549,7 +3547,7 @@
    "material": "aluminium",
    "name": "Aluminium",
    "from": "2018-01-02",
-   "to": "2026-12-02",
+   "to": "2026-12-03",
    "samples": 212,
    "step_days": 14,
    "cut_low": 4.1,

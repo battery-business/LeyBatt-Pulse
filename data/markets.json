@@ -155,16 +155,16 @@
    ],
    [
     "2026-12-04",
-    12816
+    12793
    ]
   ],
   "source": "Guangzhou futures close (via Sina Finance), at the ECB rate",
   "url": "https://finance.sina.com.cn/futures/quotes/LC0.shtml"
  },
  "fx": {
-  "date": "2026-12-03",
-  "usd_inr": 92.9736,
-  "usd_cny": 6.6587,
+  "date": "2026-12-04",
+  "usd_inr": 92.9794,
+  "usd_cny": 6.6706,
   "source": "ECB euro reference rates (cross rates)"
  }
 }

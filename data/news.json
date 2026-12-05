@@ -1,5 +1,76 @@
 [
  {
+  "id": "n348",
+  "date": "2026-12-04",
+  "day": "4 Dec",
+  "headline": "India's commercial vehicle retail sales rise 14.1% year on year in November to about 1,05,528 units (down 5.6% from October); Tata Motors says its electric CV sales nearly tripled in the month",
+  "seg": "CVs",
+  "so": "Indian CV retail keeps growing and the largest truck maker's electric sales nearly triple: electric trucks and vans are gaining share in a growing market.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "CV retail up",
+  "direction": "up",
+  "source": "Business Today",
+  "url": "https://www.businesstoday.in/auto/story/indias-cv-retail-sales-grow-14-in-november-as-tata-motors-electric-sales-surge-571352-2026-12-04",
+  "sources": "Business Today"
+ },
+ {
+  "id": "n349",
+  "date": "2026-12-03",
+  "day": "3 Dec",
+  "headline": "China's passenger NEV retail sales fall 10% year on year to 1.189 million in November (CPCA preliminary), the 11th straight yearly drop but up 7% on October; NEV share of retail hits a record 70.2%",
+  "seg": "EVs",
+  "so": "China's EV retail is still shrinking year on year: weaker home demand for EV cells keeps pressure on cell and lithium prices.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": -1
+   },
+   {
+    "k": "cost",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "EV market",
+  "effect": "China EV sales down",
+  "direction": "down",
+  "source": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/03/china-nov-2026-nev-retail-preliminary-cpca/",
+  "sources": "CnEVPost"
+ },
+ {
+  "id": "n350",
+  "date": "2026-12-02",
+  "day": "2 Dec",
+  "headline": "Kabra Extrusiontechnik's GEON division commissions a 15 MWh turnkey battery storage project in Jaisalmer, Rajasthan; Mercom puts India's storage additions at 8.2 GWh in the first half of 2026",
+  "seg": "BESS",
+  "so": "A machinery maker turned storage integrator delivers its own Indian project: more small integrators are entering India's fast-growing storage market.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "India BESS",
+  "effect": "New integrator",
+  "direction": "flat",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/kabra-commissions-15-mwh-battery-storage-project-in-rajasthan",
+  "sources": "Mercom India"
+ },
+ {
   "id": "n340",
   "date": "2026-12-04",
   "day": "4 Dec",

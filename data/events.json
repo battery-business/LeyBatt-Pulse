@@ -480,6 +480,17 @@
   "so": "Electric medium trucks registered in Delhi by this date get 10 years of all-day road access."
  },
  {
+  "date": "2027-03-31",
+  "what": "Switch Mobility's target to finish deploying 950 electric buses in Delhi (a further 840-bus Delhi order follows in 2027)",
+  "kind": "India competitor",
+  "source": "Autocar Professional",
+  "url": "https://www.autocarpro.in/news/switch-mobility-plans-rs-500-crore-investment-in-2027-report-136393",
+  "short": "Switch to finish 950 Delhi e-buses",
+  "weight": 2,
+  "seg": "CVs",
+  "so": "Delivery deadline for a large Delhi e-bus order: bus pack supply for it runs through the quarter."
+ },
+ {
   "date": "2027-04-01",
   "what": "China cuts the export VAT rebate on EVs, e-buses and e-truck tractors from 13% to 9%",
   "kind": "Rule change",

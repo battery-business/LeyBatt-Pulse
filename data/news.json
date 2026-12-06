@@ -1,5 +1,56 @@
 [
  {
+  "id": "n351",
+  "date": "2026-12-06",
+  "day": "6 Dec",
+  "headline": "Switch Mobility plans about ₹500 crore of investment and six to seven new electric bus and light commercial vehicle models in 2027; it aims to finish delivering 950 e-buses to Delhi by end-March 2027, with a further 840-bus Delhi order to roll out in 2027",
+  "seg": "CVs",
+  "so": "A large Indian e-bus maker widens its bus and e-LCV range while working through about 1,800 Delhi buses: steady demand for bus and LCV packs into 2027.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "More e-CV models",
+  "direction": "up",
+  "source": "Autocar Professional",
+  "url": "https://www.autocarpro.in/news/switch-mobility-plans-rs-500-crore-investment-in-2027-report-136393",
+  "sources": "Autocar Professional",
+  "alert": true,
+  "alert_reason": "Competitor e-bus/LCV push",
+  "short": "Switch plans ₹500 crore and 6–7 new e-bus and e-LCV models in 2027"
+ },
+ {
+  "id": "n352",
+  "date": "2026-12-04",
+  "day": "4 Dec",
+  "headline": "Brazil holds its first battery storage capacity auctions: about 2.2 GW contracted in the 2 Dec local-content round (15-year contracts from 2028, at least four hours of storage), with a second round open to imported equipment on 4 Dec; WEG and Moura are expanding local battery plants",
+  "seg": "BESS",
+  "so": "A new four-hour storage market opens in Brazil with contracts from 2028: more global demand for storage cells and containers.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Energy storage",
+  "effect": "New storage market",
+  "direction": "up",
+  "source": "Bloomberg via Energy Connects",
+  "url": "https://www.energyconnects.com/news/utilities/2026/december/brazil-s-battery-push-won-t-solve-its-excess-renewables-problem/",
+  "source2": "S&P Global",
+  "url2": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/120326-brazil-contracts-22-gw-in-battery-storage-in-auction-to-curb-renewable-curtailment",
+  "sources": "Bloomberg via Energy Connects · S&P Global"
+ },
+ {
   "id": "n348",
   "date": "2026-12-04",
   "day": "4 Dec",
@@ -2739,103 +2790,6 @@
   "short": "Olectra to launch new-generation e-buses by March 2027"
  },
  {
-  "id": "n187",
-  "date": "2026-11-06",
-  "day": "6 Nov",
-  "headline": "Wood Mackenzie: sodium-ion cells should reach cost parity with LFP at leading makers by late 2026, with more than 70 GWh already under supply agreements; at module and system level parity is not expected before 2030, and LFP stays the default for 2–4 hour storage",
-  "seg": "Batteries",
-  "so": "Sodium-ion is becoming a real second chemistry at cell level, but LFP keeps its lead in storage systems for several years.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "R&D & new products",
-  "effect": "Sodium-ion nears parity",
-  "direction": "flat",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/11/06/sodium-ion-batteries-approach-cost-parity-with-lfp-says-woodmac/",
-  "sources": "ESS News"
- },
- {
-  "id": "n188",
-  "date": "2026-11-05",
-  "day": "5 Nov",
-  "headline": "Exide says its 6 GWh lithium-ion cell plant in Bengaluru was commissioned on 23 Sep: LFP cells already earn revenue, a line for 300+ Ah prismatic storage cells is ready, major carmakers should start buying from about February, and it puts its cost gap to imported Chinese cells at 5–10%",
-  "seg": "Batteries",
-  "so": "A second large Indian cell plant is running: local LFP cells for two-wheelers and storage, still a little dearer than Chinese imports.",
-  "impact": [
-   {
-    "k": "supply",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 2,
-  "category": "Indian cell & pack makers",
-  "effect": "Indian cell output",
-  "direction": "flat",
-  "source": "GuruFocus (Q2 FY27 earnings call)",
-  "url": "https://www.gurufocus.com/news/9175565/exide-industries-ltd-bom500086-q2-2027-earnings-call-highlights-revenue-tops-rs-10000-crore-as-lithiumion-ramp-begins",
-  "sources": "GuruFocus"
- },
- {
-  "id": "n189",
-  "date": "2026-11-06",
-  "day": "6 Nov",
-  "headline": "Hyderabad's TREX Energy commissions an automated battery module assembly line in E-City for 52S packs used in its 261 kWh and 5 MWh storage systems, and plans a second plant in Madhya Pradesh",
-  "seg": "BESS",
-  "so": "One more Indian BESS assembler adds pack lines: local container capacity keeps growing while cells are still imported.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 2,
-  "category": "India BESS",
-  "effect": "BESS pack assembly",
-  "direction": "flat",
-  "source": "Mercom India",
-  "url": "https://www.mercomindia.com/trex-energy-commissions-lithium-battery-manufacturing-facility-in-hyderabad",
-  "sources": "Mercom India"
- },
- {
-  "id": "n175",
-  "date": "2026-11-06",
-  "day": "6 Nov",
-  "headline": "NHPC seeks developers for 800 MW of battery storage at the 1.2 GW Jalaun solar park in Uttar Pradesh, in two options (800 MW / 4.8 GWh or 800 MW / 3.2 GWh) on a build-own-operate basis; bids due mid-December, completion within 18 months",
-  "seg": "BESS",
-  "so": "Another multi-GWh solar-plus-storage tender in India: 3.2–4.8 GWh more battery demand for delivery around 2028.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "India BESS",
-  "effect": "3.2–4.8 GWh tender",
-  "direction": "up",
-  "source": "TaiyangNews",
-  "url": "https://taiyangnews.info/tenders/nhpc-seeks-bids-12-gw-solar-plus-storage-project-up",
-  "source2": "Mercom India",
-  "url2": "https://www.mercomindia.com/daily-news-wrap-up-battery-storage-hybrid-projects-lead-q3-auctions",
-  "sources": "TaiyangNews · Mercom India",
-  "alert": true,
-  "alert_reason": "Up to 4.8 GWh India tender",
-  "short": "NHPC tenders 800 MW / up to 4.8 GWh of storage at Jalaun solar park"
- },
- {
   "id": "n176",
   "date": "2026-11-06",
   "day": "6 Nov",
@@ -2855,347 +2809,6 @@
   "source": "BioEnergy Times (FADA data)",
   "url": "https://bioenergytimes.com/indias-ev-retail-sales-hit-all-time-high-of-3-55-lakh-units-in-october-up-44-88-fada/",
   "sources": "BioEnergy Times · FADA"
- },
- {
-  "id": "n178",
-  "date": "2026-11-05",
-  "day": "5 Nov",
-  "headline": "An International Solar Alliance report on India's energy storage cites CEA projections of 888 GWh of storage needed by 2035-36, of which 321 GWh battery storage, and urges revenue stacking, ancillary-service access, grid-forming inverters in new tenders and a second VGF tranche by 2027",
-  "seg": "BESS",
-  "so": "321 GWh of battery storage needed in India by 2035-36: a long runway for BESS demand if market rules let projects earn from several services.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "policy",
-    "s": 0
-   }
-  ],
-  "weight": 2,
-  "category": "India BESS",
-  "effect": "Long-term demand",
-  "direction": "up",
-  "source": "Powerpeak Digest",
-  "url": "https://powerpeakdigest.com/india-energy-storage-requirement-888gwh-isa/",
-  "sources": "Powerpeak Digest"
- },
- {
-  "id": "n179",
-  "date": "2026-11-05",
-  "day": "5 Nov",
-  "headline": "Premier Energies says its 6 GWh BESS Phase I project, with RCT as technology and equity partner, targets commissioning in July 2027, with site and civil work under way; it lists 12 GWh of BESS container capacity under construction",
-  "seg": "BESS",
-  "so": "A solar maker adds 6 GWh of storage-system capacity in India from mid-2027: more local BESS suppliers ahead of domestic-content rules.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "India BESS",
-  "effect": "New BESS capacity",
-  "direction": "flat",
-  "source": "Powerpeak Digest",
-  "url": "https://powerpeakdigest.com/premier-energies-q2-fy27-results-order-book/",
-  "sources": "Powerpeak Digest"
- },
- {
-  "id": "n182",
-  "date": "2026-11-06",
-  "day": "6 Nov",
-  "headline": "SMM: bids in a 2026 energy-storage framework procurement by CHN Energy's renewables arm ranged from about $84.5 to $89.3 per kWh (excl. VAT), up from about $68.7 in CNNC's mid-October tender, while mainstream storage cell quotes held near $72.6 per kWh",
-  "seg": "BESS",
-  "so": "Chinese storage tender prices are rising again: higher BESS equipment costs for buyers ordering for 2027.",
-  "impact": [
-   {
-    "k": "cost",
-    "s": -1
-   }
-  ],
-  "weight": 2,
-  "category": "Energy storage",
-  "effect": "Tender prices up",
-  "direction": "up",
-  "source": "SMM",
-  "url": "https://news.metal.com/newscontent/104208325-smm-cobalt-lithium-morning-meeting-summary-industry-chain-prices-consolidate-differentiated-demand-under-pressure-energy-storage-market-continues-to-improve",
-  "sources": "SMM"
- },
- {
-  "id": "n167",
-  "date": "2026-11-05",
-  "day": "5 Nov",
-  "headline": "India plans to make power distributors buy energy storage with their renewable power purchases; Power Secretary Pankaj Agarwal says the rules should be final by March, with the required share still under discussion, and an advisory for developers to add storage will become mandatory",
-  "seg": "BESS",
-  "so": "A storage purchase mandate for Indian distributors would turn today's tender-by-tender demand into a standing obligation: steadier BESS demand from 2027.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "policy",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "India BESS",
-  "effect": "Storage mandate planned",
-  "direction": "up",
-  "source": "Business Standard (Bloomberg)",
-  "url": "https://www.business-standard.com/amp/industry/news/govt-plans-mandatory-energy-storage-rules-for-power-distributors-by-march-126110500942_1.html",
-  "source2": "Bloomberg (headline)",
-  "url2": "https://www.bloomberg.com/news/articles/2026-11-05/india-plans-mandatory-energy-storage-rules-for-power-retailers",
-  "sources": "Business Standard · Bloomberg",
-  "alert": true,
-  "alert_reason": "India storage mandate plan",
-  "short": "India plans to make distributors buy storage with renewables"
- },
- {
-  "id": "n168",
-  "date": "2026-11-05",
-  "day": "5 Nov",
-  "headline": "SNE Research: outside China, CATL's EV battery installations rose 46.7% to 143.7 GWh in January–September (33.7% share) and BYD's 66.8% to 45.9 GWh, while LG Energy Solution, SK On and Samsung SDI together fell 13.5% to 113 GWh",
-  "seg": "Batteries",
-  "so": "Chinese cell makers keep gaining ground outside China as Korean makers shrink: buyers abroad lean further on Chinese cell supply.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "supply",
-    "s": 0
-   }
-  ],
-  "weight": 2,
-  "category": "Cell makers & competitors",
-  "effect": "Chinese share up",
-  "direction": "flat",
-  "source": "CnEVPost",
-  "url": "https://cnevpost.com/2026/11/05/catl-byd-gain-ev-battery-share-outside-china/",
-  "sources": "CnEVPost"
- },
- {
-  "id": "n169",
-  "date": "2026-11-05",
-  "day": "5 Nov",
-  "headline": "SNE Research: global storage-battery shipments reached 779.9 GWh in January–September, up 73%, with a record 286.8 GWh in the third quarter; CATL leads with 198.3 GWh, ahead of Hithium (75.7 GWh) and EVE (71.6 GWh)",
-  "seg": "BESS",
-  "so": "Storage-cell demand is still growing fast worldwide, which keeps storage-cell factories busy and limits how far cell prices can fall.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "cost",
-    "s": 0
-   }
-  ],
-  "weight": 2,
-  "category": "Energy storage",
-  "effect": "Storage demand strong",
-  "direction": "up",
-  "source": "ChinaEVHome",
-  "url": "https://chinaevhome.com/2026/11/05/catl-hithium-and-eve-lead-global-ess-battery-shipments-in-jan-sep/",
-  "sources": "ChinaEVHome",
-  "risk": [
-   {
-    "m": "cell_ess",
-    "k": "price",
-    "s": 1
-   }
-  ]
- },
- {
-  "id": "n170",
-  "date": "2026-11-04",
-  "day": "4 Nov",
-  "headline": "A study released by the Ministry of Heavy Industries (NETRA with ARCI, CSIR-NCL, IIT Madras and Deloitte) finds Indian cathode, anode, electrolyte, separator and foil makers face costs 18–61% above imports, and proposes capital subsidies or operating incentives to close part of the gap",
-  "seg": "Batteries",
-  "so": "Indian-made cell materials cost well above imports today: localising cells depends on new support for component makers.",
-  "impact": [
-   {
-    "k": "cost",
-    "s": -1
-   },
-   {
-    "k": "policy",
-    "s": 0
-   }
-  ],
-  "weight": 2,
-  "category": "Indian cell & pack makers",
-  "effect": "Local cost gap",
-  "direction": "flat",
-  "source": "SolarQuarter",
-  "url": "https://solarquarter.com/2026/11/04/indias-battery-component-manufacturers-face-up-to-61-cost-gap-against-global-imports-study-recommends-targeted-incentives-report/",
-  "sources": "SolarQuarter"
- },
- {
-  "id": "n171",
-  "date": "2026-11-04",
-  "day": "4 Nov",
-  "headline": "Tata's Agratas is installing equipment at its Sanand (Gujarat) and Somerset (UK) cell plants, with anchor demand from Tata Motors and JLR; its Bengaluru lab works on LFP for mass-market cars and Oxford on NMC, and assets more than doubled in FY26",
-  "seg": "Batteries",
-  "so": "India's largest planned cell plant is moving towards commissioning: Indian-made LFP cells for EVs come closer, initially for Tata vehicles.",
-  "impact": [
-   {
-    "k": "supply",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 2,
-  "category": "Indian cell & pack makers",
-  "effect": "Local cells closer",
-  "direction": "flat",
-  "source": "Autocar Professional",
-  "url": "https://www.autocarpro.in/news/bound-digital-scale-armed-inside-agratas-dual-continent-battery-blueprint-135720",
-  "sources": "Autocar Professional"
- },
- {
-  "id": "n159",
-  "date": "2026-11-04",
-  "day": "4 Nov",
-  "headline": "India's Cabinet approves a ₹14,500 crore viability gap funding scheme for 92 GWh of grid-scale storage between FY27 and FY31 (30 GWh of battery storage, 60 GWh pumped hydro, 2 GWh other technologies), allocated by tariff-based bidding, with at least 40% domestic content required for battery projects",
-  "category": "India BESS",
-  "effect": "Storage demand, local content",
-  "direction": "up",
-  "source": "PM India (Cabinet decision)",
-  "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-rs-14500-crore-viability-gap-funding-scheme-for-development-of-92-gwh-grid-scale-energy-storage-systems/?comment=disable",
-  "source2": "Mercom India",
-  "url2": "https://www.mercomindia.com/cabinet-approves-%E2%82%B9145-billion-viability-gap-funding-for-92-gwh-energy-storage",
-  "sources": "PM India · Mercom India · Bloomberg",
-  "alert": true,
-  "alert_reason": "30 GWh BESS VGF, 40% local",
-  "short": "India backs 30 GWh of battery storage with new VGF; 40% local content",
-  "weight": 3,
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "policy",
-    "s": 1
-   },
-   {
-    "k": "cost",
-    "s": -1
-   }
-  ],
-  "seg": "BESS",
-  "so": "New central funding for 30 GWh of battery storage to 2031, but with 40% local content: more demand, with pressure to source systems in India."
- },
- {
-  "id": "n160",
-  "date": "2026-11-04",
-  "day": "4 Nov",
-  "headline": "NTPC Green Energy plans an international tender to buy 10 GW / 40 GWh of LFP battery containers and grid-forming power conversion systems for its projects, with supervision of installation and a 15-year service agreement; the bid documents are to follow on NTPC's portal",
-  "category": "India BESS",
-  "effect": "Huge equipment buy",
-  "direction": "up",
-  "source": "SolarQuarter",
-  "url": "https://solarquarter.com/2026/11/04/ntpc-green-energy-plans-10-gw-40-gwh-bess-procurement-with-15-year-maintenance-contract/",
-  "sources": "SolarQuarter",
-  "alert": true,
-  "alert_reason": "40 GWh NTPC BESS buy",
-  "short": "NTPC Green to tender 40 GWh of battery containers and grid-forming PCS",
-  "weight": 3,
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "seg": "BESS",
-  "so": "A single 40 GWh equipment buy, open to foreign suppliers: one of the largest storage procurements yet and a strong pull on container suppliers."
- },
- {
-  "id": "n161",
-  "date": "2026-11-04",
-  "day": "4 Nov",
-  "headline": "India's Cabinet also approves a ₹2,814 crore capital-subsidy scheme for domestic processing of lithium, nickel and other critical minerals, covering two lithium and two nickel processing plants",
-  "category": "Lithium & materials",
-  "effect": "Local refining push",
-  "direction": "flat",
-  "source": "Mercom India",
-  "url": "https://www.mercomindia.com/government-approves-%E2%82%B928-billion-program-for-lithium-and-nickel-processing",
-  "sources": "Mercom India",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "supply",
-    "s": 1
-   },
-   {
-    "k": "policy",
-    "s": 1
-   }
-  ],
-  "seg": "Batteries",
-  "so": "Subsidies for two lithium and two nickel refineries in India: a first step toward local cell materials, years from output."
- },
- {
-  "id": "n162",
-  "date": "2026-11-04",
-  "day": "4 Nov",
-  "headline": "Huawei Digital Power tells customers it will raise prices: 5–15% for inverters and residential and commercial storage, 5–10% for grid-forming utility storage and PCS, citing costlier commodities, circuit boards and memory; Sungrow, Growatt, Kehua and others raised prices earlier",
-  "category": "Energy storage",
-  "effect": "Equipment prices up",
-  "direction": "up",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/11/04/huawei-plans-price-increases-of-up-to-15-for-storage-equipment/",
-  "sources": "ESS News",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "cost",
-    "s": -1
-   }
-  ],
-  "seg": "BESS",
-  "so": "Chinese PCS and storage equipment makers are raising prices 5–15%: non-cell parts of BESS quotes are getting dearer even as cells soften."
- },
- {
-  "id": "n163",
-  "date": "2026-11-04",
-  "day": "4 Nov",
-  "headline": "Tata Motors' passenger EV chief Shailesh Chandra says Indian cell making should start within a year and cells and their materials could be localised in two to three years; Agratas' 20 GWh Sanand plant is due to start in 2027",
-  "category": "Indian cell & pack makers",
-  "effect": "Localisation timeline",
-  "direction": "flat",
-  "source": "Autocar Professional",
-  "url": "https://www.autocarpro.in/news/indias-ev-battery-cells-could-be-localised-in-2-3-years-shailesh-chandra-135669",
-  "sources": "Autocar Professional",
-  "weight": 2,
-  "impact": [
-   {
-    "k": "supply",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "seg": "Batteries",
-  "so": "An Indian carmaker expects local EV cells within a year and local materials in two to three: imported cells stay the norm until then."
  },
  {
   "id": "n46",

@@ -282,6 +282,20 @@
    "note": "Products from 5 kWh home systems to 5 MWh containers; cell source not stated",
    "source": "Energetica India",
    "url": "https://www.energetica-india.net/news/feston-ess-inaugurates-3-gwh-bess-manufacturing-facility-in-chennai"
+  },
+  {
+   "id": "p-godawari-bidkin-bess",
+   "date": "2026-12-07",
+   "company": "Godawari New Energy (Godawari Power and Ispat)",
+   "kind": "Storage systems",
+   "location": "Bidkin, Chhatrapati Sambhajinagar (Aurangabad Industrial City), Maharashtra",
+   "capacity": "20 GWh a year of battery storage systems, using 618 Ah cells; first-year target 5 GWh",
+   "gwh": 20,
+   "stage": "Planned",
+   "start": "Aims for 20–25% use of capacity by March 2028",
+   "note": "SBI approved about $234 million of loans; a separate 3 GWh line for 261 kWh and 418 kWh C&I systems is due by March 2028; 40–50% of output meant for the group's own storage bids",
+   "source": "Mercom India",
+   "url": "https://www.mercomindia.com/godawari-secure-%E2%82%B921-75-billion-from-sbi-for-20-gwh-battery-storage-facility"
   }
  ]
 }

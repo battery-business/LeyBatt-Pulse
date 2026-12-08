@@ -382,6 +382,17 @@
   "so": "New light goods vehicles in Delhi must be electric: a forced test of e-LCV supply and charging in a large city market."
  },
  {
+  "date": "2027-01-04",
+  "what": "NTPC Green Energy: bids due for its EPC package to build battery storage projects across India (Tranche I)",
+  "kind": "India tender",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/ntpc-green-energy-invites-bids-battery-storage-projects-across-india",
+  "short": "NTPC Green BESS EPC (Tranche I) bids due",
+  "weight": 2,
+  "seg": "BESS",
+  "so": "Another NTPC Green storage EPC round closes: more Indian BESS build-out and cell demand in 2027."
+ },
+ {
   "date": "2027-01-10",
   "what": "China's extended pause on export licences for lithium-ion batteries, LFP cathode, artificial graphite anode and related equipment (2025 Announcement No. 58) ends unless renewed again",
   "kind": "Rule change",

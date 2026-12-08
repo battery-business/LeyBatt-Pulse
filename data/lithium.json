@@ -646,5 +646,29 @@
   "source": "Trading Economics",
   "url": "https://tradingeconomics.com/commodity/lithium",
   "note": "Trading Economics lithium carbonate about $12,910 on 7 Dec, down 0.8% vs 4 Dec"
+ },
+ {
+  "date": "2026-12-07",
+  "series": "Futures",
+  "usd_t": 12680,
+  "source": "SMM via Wisevoter (GFEX most-traded contract LC2701)",
+  "url": "https://wisevoter.com/world/2026/12/07/lithium-carbonate-spot-prices-fall",
+  "note": "GFEX most-traded LC2701 closed about $12,680 on 7 Dec, down 1.42% vs the previous settlement; −4.0% vs 3 Dec"
+ },
+ {
+  "date": "2026-12-07",
+  "series": "Spot",
+  "usd_t": 12910,
+  "source": "SMM via Wisevoter",
+  "url": "https://wisevoter.com/world/2026/12/07/lithium-carbonate-spot-prices-fall",
+  "note": "SMM battery-grade spot averaged about $12,910 on 7 Dec (range $12,660–$13,160), down 0.8% on the day; −2.1% vs 3 Dec"
+ },
+ {
+  "date": "2026-12-08",
+  "series": "Spot",
+  "usd_t": 12990,
+  "source": "Trading Economics",
+  "url": "https://tradingeconomics.com/commodity/lithium",
+  "note": "Trading Economics lithium carbonate about $12,990 on 8 Dec, up 0.6% vs 7 Dec"
  }
 ]

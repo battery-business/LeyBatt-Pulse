@@ -3,13 +3,13 @@
   "id": "lithium",
   "layer": "Raw material",
   "label": "Lithium carbonate futures",
-  "price": "$13,210",
+  "price": "$12,680",
   "unit": "per tonne",
-  "asof": "3 Dec",
-  "move": "+9.8% vs 26 Nov",
-  "direction": "up",
-  "source": "SMM lithium carbonate weekly review (GFEX most-traded contract)",
-  "url": "https://news.metal.com/newscontent/5LULQHWQ2WE7VNYHPHO7QPEEPVM56GEHDTWBE4I-lithium-carbonate-prices-surge-47-weekly-driven-by-short-covering-and-stable-production"
+  "asof": "7 Dec",
+  "move": "−4.0% vs 3 Dec",
+  "direction": "down",
+  "source": "SMM via Wisevoter (GFEX most-traded contract LC2701)",
+  "url": "https://wisevoter.com/world/2026/12/07/lithium-carbonate-spot-prices-fall"
  },
  {
   "id": "cathode",

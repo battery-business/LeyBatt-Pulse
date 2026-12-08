@@ -92,7 +92,7 @@ Browsers and GitHub Pages keep `assets/app.js` and `assets/style.css` for a few 
 
 ## New since your last visit
 
-"New since your last visit" (tags, tab counts and the line above the headline) is worked out in each reader's browser by comparing the data files with what that browser saw last time; it needs no upkeep, but it relies on stable `id`s for stories and rules, so never renumber them.
+Switched off on 8 Dec 2026 after the IT security review: the site stores nothing in the reader's browser (no localStorage, sessionStorage or cookies), so it cannot remember earlier visits. The theme follows the computer's light or dark setting, and the Theme button changes it for that visit only. Keep stable `id`s for stories and rules anyway (never renumber them); links depend on them.
 
 The old `live-test.html` connection test was removed on 8 Dec 2026, because it loaded scripts from Sina Finance in the browser. The live lithium price is fetched only by GitHub Actions (`data/live.json`).
 
@@ -199,6 +199,7 @@ The search box in the header (also Ctrl K / ⌘K, or `/`) runs entirely in the v
 ## Security settings (from the IT security review, 8 Dec 2026)
 
 - Both pages carry a Content-Security-Policy meta tag: everything must load from the site itself (`'self'`). Do not add third-party scripts, fonts, trackers or iframes, and do not fetch other sites from the browser; any outside data is fetched by GitHub Actions and saved into `data/`.
+- No browser storage (localStorage, sessionStorage, cookies). The code clears the three keys earlier versions saved.
 - No company logo or branding on the site or in the email (the mark is `assets/mark.svg`, rendered to `logo.png`, `icon.png`, `apple-touch-icon.png` and `email-mark.png`). Pages carry `noindex`; there is no robots.txt.
 - Nothing internal: no notes about company systems, mail flows or security controls in code comments or docs.
 

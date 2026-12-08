@@ -36,7 +36,11 @@
   const dayFmt = d3.utcFormat('%-d %b %Y');
   const shortDay = d3.utcFormat('%-d %b');
   const dirClass = (d) => (d === 'down' ? ' is-down' : d === 'up' ? ' is-up' : '');
-  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } } };
+  // Nothing is stored in the reader's browser (IT security review, 8 Dec 2026): settings last for the visit only.
+  // Clear what earlier versions saved (theme and the 'new since your last visit' snapshot).
+  try { ['bmi-theme', 'lbp-visit', 'lbp-prev'].forEach((k) => window.localStorage.removeItem(k)); } catch (e) { /* ignore */ }
+  const MEM = new Map();
+  const store = { get: (k) => (MEM.has(k) ? MEM.get(k) : null), set: (k, v) => { MEM.set(k, v); } };
 
   // ---------- tooltip ----------
   const tipEl = $('#tip');
@@ -2234,13 +2238,13 @@
   }
 
   // ---------- alive: new since your last visit ----------
-  // Kept in this browser only (localStorage); nothing is sent anywhere. A visit ends after 30 minutes away.
+  // Switched off: it needed browser storage, which the site no longer uses (IT security review, 8 Dec 2026).
   const VISIT = { prev: null, first: false, news: new Set(), rules: new Set(), prices: new Map(), keepNews: new Set(), keepRules: new Set(), ruleOld: new Map(), keepRuleOld: new Map() };
   const isNewNews = (id) => VISIT.news.has(id) || VISIT.keepNews.has(id);
   const isNewRule = (id) => VISIT.rules.has(id) || VISIT.keepRules.has(id);
   const ruleSig = (r) => [r.status, r.date, r.changed || ''].join('|');
-  const readJSON = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return undefined; } };
-  const writeJSON = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } };
+  const readJSON = () => undefined; // no browser storage: the feature stays off
+  const writeJSON = () => {};
   function visitSnap() {
     return {
       p: Object.fromEntries((D.latest || []).map((r) => [r.id, [r.price, r.asof]])),

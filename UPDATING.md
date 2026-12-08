@@ -92,7 +92,7 @@ Browsers and GitHub Pages keep `assets/app.js` and `assets/style.css` for a few 
 
 ## New since your last visit
 
-Switched off on 8 Dec 2026 after the IT security review: the site stores nothing in the reader's browser (no localStorage, sessionStorage or cookies), so it cannot remember earlier visits. The theme follows the computer's light or dark setting, and the Theme button changes it for that visit only. Keep stable `id`s for stories and rules anyway (never renumber them); links depend on them.
+Switched off on 8 Dec 2026 after the IT security review: the site stores nothing in the reader's browser (no localStorage, sessionStorage or cookies), so it cannot remember earlier visits. The site always opens in the light theme; the Theme button switches to dark for that visit only. Keep stable `id`s for stories and rules anyway (never renumber them); links depend on them.
 
 The old `live-test.html` connection test was removed on 8 Dec 2026, because it loaded scripts from Sina Finance in the browser. The live lithium price is fetched only by GitHub Actions (`data/live.json`).
 

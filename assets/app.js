@@ -4115,7 +4115,7 @@
 
   // ---------- theme ----------
   const themes = ['light', 'dark'];
-  let theme = store.get('bmi-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  let theme = store.get('bmi-theme') || 'light'; // always opens light; the Theme button switches to dark for the visit
   if (!themes.includes(theme)) theme = 'light'; // older 'auto' choice falls back to light
   const applyTheme = () => {
     document.documentElement.setAttribute('data-theme', theme);

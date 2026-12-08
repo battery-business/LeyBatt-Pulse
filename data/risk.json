@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-08",
- "generated": "2026-12-07T22:39:52+00:00",
+ "generated": "2026-12-08T04:59:58+00:00",
  "horizons": {
   "h3": {
    "label": "Next 3 months",
@@ -244,20 +244,13 @@
       {
        "label": "Supply news",
        "score": 0.0,
-       "detail": "4 recent stories (easing)",
+       "detail": "3 recent stories (easing)",
        "items": [
         {
          "id": "n357",
          "date": "2026-12-07",
          "text": "Chile exports 29,779 t of lithium carbonate in November, up 33.6% on October and 65.8% on a year earlier; 16,201 t went to China and 10,187 t to South Korea (SMM, from Chilean customs data)",
          "url": "https://news.metal.com/newscontent/36QAUY2LAPXEF7TE5KFBY6WPDUPRMPFQVXMVV2Q-chiles-lithium-carbonate-exports-in-november-2026-29800-mt-lithium-sulfate-exports-14700-mt",
-         "s": -1
-        },
-        {
-         "id": "n258",
-         "date": "2026-11-18",
-         "text": "SQM keeps expanding into a lithium surplus, betting prices recover: it expects Chile output above 300,000 t in 2027 (280,000–290,000 t in 2026), sees demand up 15–20% next year after about 30% in 2026, and its average realised price fell 10% on the quarter to about $19.60/kg",
-         "url": "https://www.bloomberg.com/news/articles/2026-11-18/sqm-sees-positive-lithium-demand-outlook-even-as-prices-slide",
          "s": -1
         },
         {
@@ -277,8 +270,8 @@
        ],
        "key": "supply_news",
        "weight": 30,
-       "prev": 0.0,
-       "prev_detail": "3 recent stories (easing)",
+       "prev": 0.2,
+       "prev_detail": "2 recent stories (easing)",
        "new_items": [
         {
          "id": "n357",
@@ -288,7 +281,7 @@
          "s": -1
         }
        ],
-       "moved": 0.0
+       "moved": -0.06
       },
       {
        "label": "Rule changes and deadlines ahead",
@@ -309,7 +302,7 @@
       }
      ],
      "prev_date": "2026-12-01",
-     "change": 0.1
+     "change": 0.0
     },
     "confidence": "High",
     "obs180": 121
@@ -449,20 +442,13 @@
       {
        "label": "Supply news",
        "score": 0.0,
-       "detail": "4 recent stories (easing)",
+       "detail": "3 recent stories (easing)",
        "items": [
         {
          "id": "n357",
          "date": "2026-12-07",
          "text": "Chile exports 29,779 t of lithium carbonate in November, up 33.6% on October and 65.8% on a year earlier; 16,201 t went to China and 10,187 t to South Korea (SMM, from Chilean customs data)",
          "url": "https://news.metal.com/newscontent/36QAUY2LAPXEF7TE5KFBY6WPDUPRMPFQVXMVV2Q-chiles-lithium-carbonate-exports-in-november-2026-29800-mt-lithium-sulfate-exports-14700-mt",
-         "s": -1
-        },
-        {
-         "id": "n258",
-         "date": "2026-11-18",
-         "text": "SQM keeps expanding into a lithium surplus, betting prices recover: it expects Chile output above 300,000 t in 2027 (280,000–290,000 t in 2026), sees demand up 15–20% next year after about 30% in 2026, and its average realised price fell 10% on the quarter to about $19.60/kg",
-         "url": "https://www.bloomberg.com/news/articles/2026-11-18/sqm-sees-positive-lithium-demand-outlook-even-as-prices-slide",
          "s": -1
         },
         {
@@ -482,8 +468,8 @@
        ],
        "key": "supply_news",
        "weight": 15,
-       "prev": 0.0,
-       "prev_detail": "3 recent stories (easing)",
+       "prev": 0.2,
+       "prev_detail": "2 recent stories (easing)",
        "new_items": [
         {
          "id": "n357",
@@ -493,7 +479,7 @@
          "s": -1
         }
        ],
-       "moved": 0.0
+       "moved": -0.03
       },
       {
        "label": "Rule changes and deadlines ahead",
@@ -2708,18 +2694,18 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 1.3,
-       "detail": "1 month −13.2% · 3 months −17.5% (rising prices push the score up)",
+       "score": 1.2,
+       "detail": "1 month −13.5% · 3 months −17.7% (rising prices push the score up)",
        "key": "momentum",
        "weight": 50,
        "prev": 1.5,
        "prev_detail": "1 month −13.7% · 3 months −14.4% (rising prices push the score up)",
-       "moved": -0.1
+       "moved": -0.15
       },
       {
        "label": "How much the price swings",
        "score": 2.9,
-       "detail": "About 21% a year, from 125 price moves in the last 6 months",
+       "detail": "About 21% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 33,
        "prev": 3.0,
@@ -2827,7 +2813,7 @@
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 126
+    "obs180": 127
    },
    "h12": {
     "price": {
@@ -2836,18 +2822,18 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 1.3,
-       "detail": "1 month −13.2% · 3 months −17.5% (rising prices push the score up)",
+       "score": 1.2,
+       "detail": "1 month −13.5% · 3 months −17.7% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
        "prev": 1.5,
        "prev_detail": "1 month −13.7% · 3 months −14.4% (rising prices push the score up)",
-       "moved": -0.07
+       "moved": -0.1
       },
       {
        "label": "How much the price swings",
        "score": 2.9,
-       "detail": "About 21% a year, from 125 price moves in the last 6 months",
+       "detail": "About 21% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 50,
        "prev": 3.0,
@@ -2955,7 +2941,7 @@
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 126
+    "obs180": 127
    },
    "trend": [
     [
@@ -3108,23 +3094,23 @@
    },
    "h3": {
     "price": {
-     "score": 3.9,
+     "score": 3.7,
      "level": "Low",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 3.4,
-       "detail": "1 month −3.8% · 3 months −10.6% (rising prices push the score up)",
+       "score": 3.1,
+       "detail": "1 month −5.0% · 3 months −11.7% (rising prices push the score up)",
        "key": "momentum",
        "weight": 50,
        "prev": 2.9,
        "prev_detail": "1 month −6.7% · 3 months −10.8% (rising prices push the score up)",
-       "moved": 0.25
+       "moved": 0.1
       },
       {
        "label": "How much the price swings",
        "score": 4.9,
-       "detail": "About 32% a year, from 125 price moves in the last 6 months",
+       "detail": "About 32% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 33,
        "prev": 4.8,
@@ -3191,7 +3177,7 @@
       }
      ],
      "prev_date": "2026-12-01",
-     "change": 0.4
+     "change": 0.2
     },
     "supply": {
      "score": 2.4,
@@ -3232,27 +3218,27 @@
      "change": 0.0
     },
     "confidence": "Low",
-    "obs180": 126
+    "obs180": 127
    },
    "h12": {
     "price": {
-     "score": 4.1,
+     "score": 4.0,
      "level": "Elevated",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 3.4,
-       "detail": "1 month −3.8% · 3 months −10.6% (rising prices push the score up)",
+       "score": 3.1,
+       "detail": "1 month −5.0% · 3 months −11.7% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
        "prev": 2.9,
        "prev_detail": "1 month −6.7% · 3 months −10.8% (rising prices push the score up)",
-       "moved": 0.17
+       "moved": 0.07
       },
       {
        "label": "How much the price swings",
        "score": 4.9,
-       "detail": "About 32% a year, from 125 price moves in the last 6 months",
+       "detail": "About 32% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 50,
        "prev": 4.8,
@@ -3319,7 +3305,7 @@
       }
      ],
      "prev_date": "2026-12-01",
-     "change": 0.3
+     "change": 0.2
     },
     "supply": {
      "score": 2.5,
@@ -3360,7 +3346,7 @@
      "change": 0.0
     },
     "confidence": "Low",
-    "obs180": 126
+    "obs180": 127
    },
    "trend": [
     [
@@ -3490,7 +3476,7 @@
     ],
     [
      "2026-12-08",
-     3.9,
+     3.7,
      2.4
     ]
    ]
@@ -3532,61 +3518,61 @@
    "material": "copper",
    "name": "Copper",
    "from": "2018-01-02",
-   "to": "2026-12-04",
-   "samples": 212,
+   "to": "2026-12-07",
+   "samples": 213,
    "step_days": 14,
    "cut_low": 4.1,
    "cut_high": 4.9,
    "high": {
-    "n": 70,
-    "rise5": 50,
-    "fall5": 19,
+    "n": 71,
+    "rise5": 49,
+    "fall5": 20,
     "big10": 41,
-    "avg": 4.8
+    "avg": 4.6
    },
    "low": {
-    "n": 70,
+    "n": 71,
     "rise5": 34,
     "fall5": 14,
-    "big10": 19,
+    "big10": 18,
     "avg": 2.3
    },
    "all": {
-    "n": 212,
-    "rise5": 39,
-    "fall5": 19,
-    "big10": 30,
-    "avg": 3.2
+    "n": 213,
+    "rise5": 38,
+    "fall5": 20,
+    "big10": 31,
+    "avg": 3.1
    }
   },
   {
    "material": "aluminium",
    "name": "Aluminium",
    "from": "2018-01-02",
-   "to": "2026-12-04",
-   "samples": 212,
+   "to": "2026-12-07",
+   "samples": 213,
    "step_days": 14,
    "cut_low": 4.1,
    "cut_high": 5.0,
    "high": {
-    "n": 70,
-    "rise5": 29,
-    "fall5": 40,
+    "n": 71,
+    "rise5": 30,
+    "fall5": 39,
     "big10": 31,
-    "avg": -1.7
+    "avg": -1.6
    },
    "low": {
-    "n": 70,
-    "rise5": 33,
-    "fall5": 20,
-    "big10": 33,
-    "avg": 1.8
+    "n": 71,
+    "rise5": 32,
+    "fall5": 21,
+    "big10": 32,
+    "avg": 1.6
    },
    "all": {
-    "n": 212,
+    "n": 213,
     "rise5": 37,
-    "fall5": 26,
-    "big10": 33,
+    "fall5": 27,
+    "big10": 32,
     "avg": 1.8
    }
   }

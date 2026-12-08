@@ -1991,40 +1991,6 @@
  {
   "date": "2026-11-18",
   "day": "18 Nov",
-  "headline": "SQM keeps expanding into a lithium surplus, betting prices recover: it expects Chile output above 300,000 t in 2027 (280,000–290,000 t in 2026), sees demand up 15–20% next year after about 30% in 2026, and its average realised price fell 10% on the quarter to about $19.60/kg",
-  "seg": "Batteries",
-  "so": "A lowest-cost producer adds volume into an expected 2027 surplus: that keeps the lithium cost outlook for cells soft, even though SQM argues prices are now below what new mines need.",
-  "impact": [
-   {
-    "k": "cost",
-    "s": 1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "Lithium & materials",
-  "effect": "More lithium supply",
-  "direction": "down",
-  "source": "Bloomberg",
-  "url": "https://www.bloomberg.com/news/articles/2026-11-18/sqm-sees-positive-lithium-demand-outlook-even-as-prices-slide",
-  "sources": "Bloomberg (subscriber copy)",
-  "id": "n258",
-  "risk": [
-   {
-    "m": "lithium",
-    "k": "supply",
-    "s": -1
-   }
-  ],
-  "via": "subscriber",
-  "brief": "SQM is keeping its expansion plans despite the lithium price slump, arguing that today's prices are too low to bring on the new mines future demand will need. It expects demand to grow 15–20% next year after about 30% this year.\n\nIts Chilean output should exceed 300,000 t in 2027, up from 280,000–290,000 t in 2026. Its average selling price fell 10% on the quarter to about $19.60/kg and may fall further. It is also planning a roughly $3 billion upgrade of its Atacama operations and expanding the Mount Holland mine in Australia."
- },
- {
-  "date": "2026-11-18",
-  "day": "18 Nov",
   "headline": "Adani Cement flags off its first heavy electric trucks at its Sanghi plant in Gujarat to haul clinker and cement, the start of a planned 410-truck fleet it says will save about 11 million litres of diesel a year (truck maker and battery size not given)",
   "seg": "CVs",
   "so": "A 410-truck electric fleet plan from one cement maker: heavy e-truck demand in India is moving from pilots to fleet-scale orders.",
@@ -2742,29 +2708,6 @@
   "sources": "EnergyTrend"
  },
  {
-  "id": "n207",
-  "date": "2026-11-11",
-  "day": "11 Nov",
-  "headline": "Ganfeng says lithium price cycles have become shorter and more extreme: demand is growing about 40% this year but supply is catching up, and one large mine failure could tip the market into shortage; Benchmark still sees a tighter market in 2027",
-  "seg": "Batteries",
-  "so": "Cell costs can now move faster than usual in either direction; Benchmark's view of a tighter 2027 is the upside risk.",
-  "impact": [
-   {
-    "k": "cost",
-    "s": 0
-   }
-  ],
-  "weight": 2,
-  "category": "Lithium & materials",
-  "effect": "More volatility",
-  "direction": "flat",
-  "source": "Bloomberg",
-  "url": "https://www.bloomberg.com/news/articles/2026-11-11/chinese-lithium-giant-says-price-swings-have-turned-more-extreme",
-  "sources": "Bloomberg (subscriber copy)",
-  "via": "subscriber",
-  "brief": "Ganfeng says lithium has gone through a whole price cycle in a single year and that swings are getting sharper and shorter, with sentiment on the Guangzhou exchange often outweighing fundamentals. Demand is growing about 40% this year, but supply is catching up.\n\nIt warns that one large mine failure could flip the market into shortage. Benchmark still expects a tighter market in 2027 because stocks are low, while a possible mine restart in China and Zimbabwe's planned export halt from January are the swing factors traders are watching."
- },
- {
   "id": "n201",
   "date": "2026-11-10",
   "day": "10 Nov",
@@ -3204,34 +3147,6 @@
   ],
   "seg": "Batteries",
   "so": "A long lithium supply deal from Chile and Texas: more non-China lithium for the market."
- },
- {
-  "date": "2026-11-17",
-  "headline": "India's storage auctions drew bidders from tiles, plastic packaging and ayurvedic medicine: JMK Research says almost three-quarters of bids for the most common project type were unrealistically low, a 450 MW Gujarat winner has withdrawn and the project is being re-bid, and Tata Power's COO expects about half of the awarded projects never to be built",
-  "seg": "BESS",
-  "so": "A large share of awarded Indian storage may stall or be re-tendered: real orders for containers and cells could come later and more slowly than the awarded GWh suggest, and re-bids reopen the field for experienced suppliers.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": -1
-   },
-   {
-    "k": "competition",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "India BESS",
-  "effect": "Delivery risk on awards",
-  "direction": "down",
-  "url": "https://www.bloomberg.com/news/articles/2026-11-17/india-s-battery-auctions-draw-makers-of-tiles-and-ayurvedic-meds",
-  "short": "Bloomberg: many Indian storage awards may never be built",
-  "source": "Bloomberg",
-  "sources": "Bloomberg (subscriber copy)",
-  "via": "subscriber",
-  "id": "n286",
-  "day": "17 Nov",
-  "brief": "India has relied on state auctions to build grid batteries, expecting established power companies to bid. Many winners instead came from unrelated trades, among them tiles, plastic packaging and an ayurvedic-medicine group, and won by quoting very low tariffs on the assumption that imported Chinese cells would keep getting cheaper.\n\nJMK Research counts almost three-quarters of bids for the most common project type as unrealistically low. A plastic-packaging firm has already pulled out of a 450 MW Gujarat project, which is being re-tendered, and Tata Power's COO expects roughly half of the awarded projects never to be built. On the positive side, integrator Pace Digitek plans to double its pack and container output to 10 GWh a year and move more production to India."
  },
  {
   "id": "n292",

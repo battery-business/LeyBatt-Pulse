@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1f5b9e"/>
+      <stop offset="0.55" stop-color="#1a8a8f"/>
+      <stop offset="1" stop-color="#1cab7c"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#g)"/>
+  <!-- battery outline -->
+  <rect x="24" y="38" width="66" height="44" rx="9" fill="none" stroke="#fff" stroke-width="6" stroke-opacity="0.9"/>
+  <rect x="91" y="52" width="7" height="16" rx="2.5" fill="#fff" fill-opacity="0.9"/>
+  <!-- pulse line -->
+  <polyline points="14,60 36,60 44,60 51,46 59,76 66,52 71,60 106,60" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

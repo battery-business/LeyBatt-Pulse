@@ -525,8 +525,6 @@ def build(today):
     strip = "".join(f'<td width="20%" style="height:4px;background:{c};font-size:0;line-height:0">&nbsp;</td>' for c in L)
 
     # NOTE: the hidden preview line below must keep ending with the words "Leyland Pulse briefing".
-    # Aniket's Power Automate flow cuts everything above them, which removes the company's
-    # external-sender CAUTION box before forwarding the digest to the team.
     logo = f"{SITE}assets/email-mark.png"
     mq = ("@media (max-width:520px){ .tile { display:block !important; width:100% !important; } .px { padding-left:16px !important; padding-right:16px !important; } "
           ".dsk { display:none !important; } .mob { display:block !important; max-height:none !important; overflow:visible !important; } .hero { font-size:26px !important; } }")

@@ -13,7 +13,7 @@ A daily update changes only the files in `data/`. Do not change the page layout 
 - **Public market data only.** Nothing internal about the site owner's company: no supplier negotiation notes, no internal programme details (bids, customers, targets). Public news about any company is fine.
 - **Every number needs a working source link** (`source` + `url`). Only add a figure you read on a page you opened. Search snippets alone are not enough.
 - **Never invent or interpolate.** If a source has not published since the last update, leave the old row; its date shows it is older.
-- **Summarise news in your own words.** Never copy article text. Bloomberg is paywalled, and no one's Bloomberg login is ever used. For a Bloomberg story worth adding: (1) search its exact headline for a free, complete republication that credits Bloomberg (Energy Connects and BusinessMirror both carry Bloomberg News stories; any site is fine if the page says the story is from Bloomberg). If you open one, summarise from it, link that page and set source to "Bloomberg via <site>". (2) If there is none, summarise the headline and the short summary Bloomberg itself shows in search results, link the bloomberg.com article and add "(Bloomberg summary only)". (3) Stories Aniket pastes in from his own subscription are summarised in own words only, never quoted, and linked to bloomberg.com; set "via": "subscriber" on them, and write a "brief": a short summary in own words (two short paragraphs, about 60–120 words, separated by a blank line; facts and figures only, no quotes, no copied sentences). On the site and in the email, a story with a "brief" opens that summary when its title is clicked, with the source link below it, instead of sending readers to the paywall. Only write a "brief" from a full article you have read; never from a headline or a search snippet.
+- **Summarise news in your own words.** Never copy article text. Bloomberg is paywalled, and no one's Bloomberg login is ever used. For a Bloomberg story worth adding: (1) search its exact headline for a free, complete republication that credits Bloomberg (Energy Connects and BusinessMirror both carry Bloomberg News stories; any site is fine if the page says the story is from Bloomberg). If you open one, summarise from it, link that page and set source to "Bloomberg via <site>". (2) If there is none, summarise the headline and the short summary Bloomberg itself shows in search results, link the bloomberg.com article and add "(Bloomberg summary only)". (3) **Paused since 8 Dec 2026:** while the site is publicly hosted, do NOT publish summaries of subscriber-only Bloomberg articles ("via": "subscriber" items with a "brief"); the three earlier ones were removed after the IT security review. This resumes only once the site moves to access-controlled company hosting. When it does: stories Aniket pastes in from his own subscription are summarised in own words only, never quoted, and linked to bloomberg.com; set "via": "subscriber" on them, and write a "brief": a short summary in own words (two short paragraphs, about 60–120 words, separated by a blank line; facts and figures only, no quotes, no copied sentences). On the site and in the email, a story with a "brief" opens that summary when its title is clicked, with the source link below it, instead of sending readers to the paywall. Only write a "brief" from a full article you have read; never from a headline or a search snippet.
 - If an article cannot be opened, add "(headline only, not verified)" to the headline.
 
 ## Sources to check each weekday
@@ -88,13 +88,13 @@ Keeping pages short: on the Cells and Packs & systems steps, reference material 
 
 ## Page code changes
 
-Browsers and GitHub Pages keep `assets/app.js` and `assets/style.css` for a few minutes. Whenever either file changes, change the `?v=` number after it in `index.html` (and the stylesheet's in `live-test.html`), for example to the current date and time, so every reader gets the new page and the new code together. Data-only updates (the daily run) don't need this.
+Browsers and GitHub Pages keep `assets/app.js` and `assets/style.css` for a few minutes. Whenever either file changes, change the `?v=` number after it in `index.html`, for example to the current date and time, so every reader gets the new page and the new code together. Data-only updates (the daily run) don't need this.
 
 ## New since your last visit
 
 "New since your last visit" (tags, tab counts and the line above the headline) is worked out in each reader's browser by comparing the data files with what that browser saw last time; it needs no upkeep, but it relies on stable `id`s for stories and rules, so never renumber them.
 
-`live-test.html` (not linked from the page) checks whether a browser can reach the Sina live lithium feed.
+The old `live-test.html` connection test was removed on 8 Dec 2026, because it loaded scripts from Sina Finance in the browser. The live lithium price is fetched only by GitHub Actions (`data/live.json`).
 
 ## Regulations (`regulations.json`)
 
@@ -195,6 +195,12 @@ The search box in the header (also Ctrl K / ⌘K, or `/`) runs entirely in the v
 - Direct answers are worked out in the browser from the same data (never guessed): a price now, its change over a day / week / month / 3 or 6 months / year ("How much did lithium fall this month?"), a 2027–2029 outlook ("EV cell price 2028"), the landed cost in India from the Bidding desk ("landed cost of 314 Ah cell"), and a date ("When does the China export pause end?"). Matched words are highlighted, with a snippet when they matched only in the story's "What it means" text.
 - A "Didn't find what you needed?" link under the results opens an email to `profile.json` → `feedback_email` with the search filled in; it is hidden while that field is empty.
 
+
+## Security settings (from the IT security review, 8 Dec 2026)
+
+- Both pages carry a Content-Security-Policy meta tag: everything must load from the site itself (`'self'`). Do not add third-party scripts, fonts, trackers or iframes, and do not fetch other sites from the browser; any outside data is fetched by GitHub Actions and saved into `data/`.
+- No company logo or branding on the site or in the email (the mark is `assets/mark.svg`, rendered to `logo.png`, `icon.png`, `apple-touch-icon.png` and `email-mark.png`). Pages carry `noindex`; there is no robots.txt.
+- Nothing internal: no notes about company systems, mail flows or security controls in code comments or docs.
 
 ## Stocks tab (share prices, and why they moved)
 

@@ -110,10 +110,6 @@
  "lithium": {
   "recent": [
    [
-    "2026-11-20",
-    13484
-   ],
-   [
     "2026-11-23",
     13579
    ],
@@ -156,15 +152,19 @@
    [
     "2026-12-07",
     12491
+   ],
+   [
+    "2026-12-08",
+    12425
    ]
   ],
   "source": "Guangzhou futures close (via Sina Finance), at the ECB rate",
   "url": "https://finance.sina.com.cn/futures/quotes/LC0.shtml"
  },
  "fx": {
-  "date": "2026-12-07",
-  "usd_inr": 92.7299,
-  "usd_cny": 6.6657,
+  "date": "2026-12-08",
+  "usd_inr": 92.5401,
+  "usd_cny": 6.6735,
   "source": "ECB euro reference rates (cross rates)"
  }
 }

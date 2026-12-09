@@ -264,5 +264,12 @@
   "v": 12680.0,
   "source": "SMM via Wisevoter (GFEX most-traded contract LC2701)",
   "url": "https://wisevoter.com/world/2026/12/07/lithium-carbonate-spot-prices-fall"
+ },
+ {
+  "m": "lithium",
+  "date": "2026-12-09",
+  "v": 12575,
+  "source": "Guangzhou futures close, at the ECB rate",
+  "url": "https://finance.sina.com.cn/futures/quotes/LC0.shtml"
  }
 ]

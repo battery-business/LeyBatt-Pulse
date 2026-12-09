@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-09",
- "generated": "2026-12-09T07:44:20+00:00",
+ "generated": "2026-12-09T10:19:05+00:00",
  "horizons": {
   "h3": {
    "label": "Next 3 months",
@@ -104,34 +104,33 @@
     "Forecasts are the average of the bank and broker forecasts tracked on the Raw materials page, each taken at the middle of its range."
    ],
    "now": {
-    "value": 12680.0,
-    "date": "2026-12-07",
-    "source": "SMM via Wisevoter (GFEX most-traded contract LC2701)",
-    "url": "https://wisevoter.com/world/2026/12/07/lithium-carbonate-spot-prices-fall"
+    "value": 12575,
+    "date": "2026-12-09",
+    "source": "Guangzhou futures close, at the ECB rate",
+    "url": "https://finance.sina.com.cn/futures/quotes/LC0.shtml"
    },
    "h3": {
     "price": {
-     "score": 4.8,
+     "score": 4.9,
      "level": "Elevated",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 0.1,
-       "detail": "1 month −5.2% · 3 months −41.0% (rising prices push the score up)",
+       "score": 0.4,
+       "detail": "1 month −4.1% · 3 months −40.3% (rising prices push the score up)",
        "key": "momentum",
        "weight": 35,
        "prev": 0.0,
        "prev_detail": "1 month −5.5% · 3 months −42.2% (rising prices push the score up)",
-       "moved": 0.04
+       "moved": 0.14
       },
       {
        "label": "How much the price swings",
        "score": 8.8,
-       "detail": "About 53% a year, from 120 price moves in the last 6 months",
+       "detail": "About 53% a year, from 121 price moves in the last 6 months",
        "key": "volatility",
        "weight": 24,
        "prev": 8.8,
-       "prev_detail": "About 53% a year, from 121 price moves in the last 6 months",
        "moved": 0.0
       },
       {
@@ -147,14 +146,14 @@
       },
       {
        "label": "What forecasters expect",
-       "score": 9.5,
-       "detail": "Average forecast +27.2% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
+       "score": 9.3,
+       "detail": "Average forecast +25.7% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
        "url": "https://www.mysteel.net/analysis/5150281-lithium-carbonate-in-2027-narrowing-deficit-meets-slowing-demand-growth",
        "key": "expectations",
        "weight": 18,
        "prev": 8.8,
        "prev_detail": "Average forecast +22.6% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
-       "moved": 0.13
+       "moved": 0.09
       },
       {
        "label": "Room above the cost to make",
@@ -225,7 +224,7 @@
       }
      ],
      "prev_date": "2026-12-02",
-     "change": 0.1
+     "change": 0.2
     },
     "supply": {
      "score": 4.4,
@@ -305,7 +304,7 @@
      "change": 0.0
     },
     "confidence": "High",
-    "obs180": 121
+    "obs180": 122
    },
    "h12": {
     "price": {
@@ -314,22 +313,21 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 0.1,
-       "detail": "1 month −5.2% · 3 months −41.0% (rising prices push the score up)",
+       "score": 0.4,
+       "detail": "1 month −4.1% · 3 months −40.3% (rising prices push the score up)",
        "key": "momentum",
        "weight": 17,
        "prev": 0.0,
        "prev_detail": "1 month −5.5% · 3 months −42.2% (rising prices push the score up)",
-       "moved": 0.02
+       "moved": 0.07
       },
       {
        "label": "How much the price swings",
        "score": 8.8,
-       "detail": "About 53% a year, from 120 price moves in the last 6 months",
+       "detail": "About 53% a year, from 121 price moves in the last 6 months",
        "key": "volatility",
        "weight": 25,
        "prev": 8.8,
-       "prev_detail": "About 53% a year, from 121 price moves in the last 6 months",
        "moved": 0.0
       },
       {
@@ -345,14 +343,14 @@
       },
       {
        "label": "What forecasters expect",
-       "score": 9.5,
-       "detail": "Average forecast +27.2% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
+       "score": 9.3,
+       "detail": "Average forecast +25.7% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
        "url": "https://www.mysteel.net/analysis/5150281-lithium-carbonate-in-2027-narrowing-deficit-meets-slowing-demand-growth",
        "key": "expectations",
        "weight": 50,
        "prev": 8.8,
        "prev_detail": "Average forecast +22.6% vs today (Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, CITIC Securities Q4 2026, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
-       "moved": 0.35
+       "moved": 0.25
       },
       {
        "label": "Room above the cost to make",
@@ -503,7 +501,7 @@
      "change": 0.0
     },
     "confidence": "High",
-    "obs180": 121
+    "obs180": 122
    },
    "trend": [
     [
@@ -633,7 +631,7 @@
     ],
     [
      "2026-12-09",
-     4.8,
+     4.9,
      4.4
     ]
    ]
@@ -661,22 +659,21 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 2.1,
-       "detail": "1 month −2.6% · 3 months −25.1% (rising prices push the score up)",
+       "score": 2.2,
+       "detail": "1 month −2.0% · 3 months −24.7% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
        "prev": 1.9,
        "prev_detail": "1 month −2.8% · 3 months −26.4% (rising prices push the score up)",
-       "moved": 0.07
+       "moved": 0.1
       },
       {
        "label": "How much the price swings",
        "score": 4.7,
-       "detail": "About 31% a year, from 120 price moves in the last 6 months",
+       "detail": "About 31% a year, from 121 price moves in the last 6 months",
        "key": "volatility",
        "weight": 22,
        "prev": 4.7,
-       "prev_detail": "About 31% a year, from 121 price moves in the last 6 months",
        "moved": 0.0
       },
       {
@@ -710,13 +707,13 @@
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 4.8,
-       "detail": "Lithium price risk 4.8/10 feeds into this material's cost",
+       "score": 4.9,
+       "detail": "Lithium price risk 4.9/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 11,
        "prev": 4.7,
        "prev_detail": "Lithium price risk 4.7/10 feeds into this material's cost",
-       "moved": 0.01
+       "moved": 0.02
       },
       {
        "label": "Price news",
@@ -811,7 +808,7 @@
      "change": 0.1
     },
     "confidence": "Medium",
-    "obs180": 121
+    "obs180": 122
    },
    "h12": {
     "price": {
@@ -820,22 +817,21 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 2.1,
-       "detail": "1 month −2.6% · 3 months −25.1% (rising prices push the score up)",
+       "score": 2.2,
+       "detail": "1 month −2.0% · 3 months −24.7% (rising prices push the score up)",
        "key": "momentum",
        "weight": 17,
        "prev": 1.9,
        "prev_detail": "1 month −2.8% · 3 months −26.4% (rising prices push the score up)",
-       "moved": 0.03
+       "moved": 0.05
       },
       {
        "label": "How much the price swings",
        "score": 4.7,
-       "detail": "About 31% a year, from 120 price moves in the last 6 months",
+       "detail": "About 31% a year, from 121 price moves in the last 6 months",
        "key": "volatility",
        "weight": 25,
        "prev": 4.7,
-       "prev_detail": "About 31% a year, from 121 price moves in the last 6 months",
        "moved": 0.0
       },
       {
@@ -970,7 +966,7 @@
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 121
+    "obs180": 122
    },
    "trend": [
     [
@@ -1113,7 +1109,7 @@
    "unit": "/t",
    "assumptions": [
     "There is no free regular graphite anode price, so the two price drivers are assumptions, marked as such: the trend is set slightly above flat because SMM's October headlines describe artificial graphite anode as slightly raised and its raw materials as 'more likely to rise than fall' (headlines only; the articles could not be opened), and swings are set low because anode prices have moved little since early 2026.",
-    "China's export controls on artificial graphite anode, paused until 10 Nov 2026, would add licence costs and delays for buyers outside China; that date is counted as a price and supply risk."
+    "China's export controls on artificial graphite anode, paused until 10 Jan 2027 (extended on 9 Nov 2026), would add licence costs and delays for buyers outside China; that date is counted as a price and supply risk."
    ],
    "now": {
     "value": 3710.0,
@@ -1619,7 +1615,7 @@
       {
        "label": "Room above the cost to make",
        "score": 6.6,
-       "detail": "Price $44.9/kWh vs modelled cost $40.3/kWh: margin 10% (thin margin = little room to fall)",
+       "detail": "Price $44.9/kWh vs modelled cost $40.4/kWh: margin 10% (thin margin = little room to fall)",
        "key": "floor",
        "weight": 14,
        "prev": 6.8,
@@ -1628,13 +1624,13 @@
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 4.8,
-       "detail": "Lithium price risk 4.8/10 feeds into this material's cost",
+       "score": 4.9,
+       "detail": "Lithium price risk 4.9/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 10,
        "prev": 4.7,
        "prev_detail": "Lithium price risk 4.7/10 feeds into this material's cost",
-       "moved": 0.01
+       "moved": 0.02
       },
       {
        "label": "Price news",
@@ -1813,7 +1809,7 @@
       {
        "label": "Room above the cost to make",
        "score": 6.6,
-       "detail": "Price $44.9/kWh vs modelled cost $40.3/kWh: margin 10% (thin margin = little room to fall)",
+       "detail": "Price $44.9/kWh vs modelled cost $40.4/kWh: margin 10% (thin margin = little room to fall)",
        "key": "floor",
        "weight": 29,
        "prev": 6.8,
@@ -2155,23 +2151,23 @@
       },
       {
        "label": "Room above the cost to make",
-       "score": 2.1,
-       "detail": "Price $52.8/kWh vs modelled cost $40.3/kWh: margin 24% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
+       "score": 2.2,
+       "detail": "Price $52.8/kWh vs modelled cost $40.4/kWh: margin 24% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
        "key": "floor",
        "weight": 14,
        "prev": 2.3,
        "prev_detail": "Price $52.8/kWh vs modelled cost $40.5/kWh: margin 23% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
-       "moved": -0.03
+       "moved": -0.01
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 4.8,
-       "detail": "Lithium price risk 4.8/10 feeds into this material's cost",
+       "score": 4.9,
+       "detail": "Lithium price risk 4.9/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 10,
        "prev": 4.7,
        "prev_detail": "Lithium price risk 4.7/10 feeds into this material's cost",
-       "moved": 0.01
+       "moved": 0.02
       },
       {
        "label": "Price news",
@@ -2329,7 +2325,7 @@
    },
    "h12": {
     "price": {
-     "score": 4.0,
+     "score": 4.1,
      "level": "Elevated",
      "drivers": [
       {
@@ -2373,13 +2369,13 @@
       },
       {
        "label": "Room above the cost to make",
-       "score": 2.1,
-       "detail": "Price $52.8/kWh vs modelled cost $40.3/kWh: margin 24% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
+       "score": 2.2,
+       "detail": "Price $52.8/kWh vs modelled cost $40.4/kWh: margin 24% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
        "key": "floor",
        "weight": 29,
        "prev": 2.3,
        "prev_detail": "Price $52.8/kWh vs modelled cost $40.5/kWh: margin 23% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
-       "moved": -0.06
+       "moved": -0.03
       },
       {
        "label": "Lithium price risk passed through",
@@ -2449,7 +2445,7 @@
       }
      ],
      "prev_date": "2026-12-02",
-     "change": 0.0
+     "change": 0.1
     },
     "supply": {
      "score": 5.7,
@@ -3493,7 +3489,7 @@
    "material": "lithium",
    "name": "Lithium carbonate",
    "from": "2023-07-21",
-   "to": "2026-12-08",
+   "to": "2026-12-09",
    "samples": 68,
    "step_days": 14,
    "cut_low": 4.7,
@@ -3594,6 +3590,11 @@
     "text": "Stationary, grid-scale and industrial battery storage systems qualify for a concessional 10% (Notification 45/2025-Customs, S. No. 325); battery packs for making electric vehicles are excluded from that concession.",
     "source": "CBIC Circular 45/2026-Customs, via TaxGuru; Mercom, 12 Oct 2026",
     "url": "https://www.mercomindia.com/finance-ministry-clarifies-battery-storage-systems-attract-10-customs-duty"
+   },
+   {
+    "text": "Lithium-ion cells imported to make EV battery packs pay a concessional 5% (Notification 45/2025-Customs, S.No. 321, extended to 31 March 2028). Storage cells are taken at 10% (S.No. 325) on this site, because the 5% entry for cells used in other battery packs (S.No. 319) could not be confirmed as extended.",
+    "source": "Notification 45/2025-Customs (CAalley copy)",
+    "url": "https://www.caalley.com/cus25/cst-45-2025.pdf"
    },
    {
     "text": "On top of basic duty: social welfare surcharge of 10% of the duty, and 18% IGST (normally reclaimable as input credit).",

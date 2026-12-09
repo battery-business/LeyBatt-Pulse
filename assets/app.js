@@ -3069,7 +3069,7 @@
     const latest = d3.max(rows, (r) => r.date);
     const k = stkCoParam(); const detail = !!(k && rows.some((r) => stkKey(r) === k));
     $('#stk-over').hidden = detail; $('#stk-detail').hidden = !detail;
-    $$('#stk-per button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.k === STK.per)); if (!b.dataset.ready) { b.dataset.ready = '1'; b.addEventListener('click', () => { STK.per = b.dataset.k; stkRank(rows); }); } });
+    $$('#stk-per button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.k === STK.per)); if (!b.dataset.ready) { b.dataset.ready = '1'; b.addEventListener('click', () => { STK.per = b.dataset.k; $$('#stk-per button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === STK.per))); stkRank(rows); }); } });
     $$('#stk-area button').forEach((b) => { if (!b.dataset.ready) { b.dataset.ready = '1'; b.addEventListener('click', () => { STK.area = b.dataset.a || ''; stkEvents(rows); }); } });
     const mb = $('#stk-more-ev'); if (mb && !mb.dataset.ready) { mb.dataset.ready = '1'; mb.addEventListener('click', () => { STK.allEv = !STK.allEv; stkEvents(rows); }); }
     if (detail) stkDetail(k, rows);

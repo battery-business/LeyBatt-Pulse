@@ -110,7 +110,7 @@
    },
    "assumptions": [
     "There is no free regular graphite anode price, so the two price drivers are assumptions, marked as such: the trend is set slightly above flat because SMM's October headlines describe artificial graphite anode as slightly raised and its raw materials as 'more likely to rise than fall' (headlines only; the articles could not be opened), and swings are set low because anode prices have moved little since early 2026.",
-    "China's export controls on artificial graphite anode, paused until 10 Nov 2026, would add licence costs and delays for buyers outside China; that date is counted as a price and supply risk."
+    "China's export controls on artificial graphite anode, paused until 10 Jan 2027 (extended on 9 Nov 2026), would add licence costs and delays for buyers outside China; that date is counted as a price and supply risk."
    ],
    "assumed": {
     "momentum": {
@@ -239,6 +239,11 @@
     "text": "Stationary, grid-scale and industrial battery storage systems qualify for a concessional 10% (Notification 45/2025-Customs, S. No. 325); battery packs for making electric vehicles are excluded from that concession.",
     "source": "CBIC Circular 45/2026-Customs, via TaxGuru; Mercom, 12 Oct 2026",
     "url": "https://www.mercomindia.com/finance-ministry-clarifies-battery-storage-systems-attract-10-customs-duty"
+   },
+   {
+    "text": "Lithium-ion cells imported to make EV battery packs pay a concessional 5% (Notification 45/2025-Customs, S.No. 321, extended to 31 March 2028). Storage cells are taken at 10% (S.No. 325) on this site, because the 5% entry for cells used in other battery packs (S.No. 319) could not be confirmed as extended.",
+    "source": "Notification 45/2025-Customs (CAalley copy)",
+    "url": "https://www.caalley.com/cus25/cst-45-2025.pdf"
    },
    {
     "text": "On top of basic duty: social welfare surcharge of 10% of the duty, and 18% IGST (normally reclaimable as input credit).",

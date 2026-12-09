@@ -129,8 +129,17 @@ class Inputs:
         L, R = self.latest, self.raw
         num = lambda s: float(re.sub(r"[^\d.]", "", str(s)) or 0)  # noqa: E731
         out = {}
-        if "lithium" in L:  # the site's headline lithium price (Guangzhou futures settlement)
+        fut = None  # the Guangzhou futures close from the nightly history, at that day's ECB rate: the site's one lithium figure
+        if self.lifut:
+            fd, cny = self.lifut[-1]; k = self.fx_at(fd, 2)
+            if k:
+                fut = (fd, round(cny / k), "Guangzhou futures close, at the ECB rate", "https://finance.sina.com.cn/futures/quotes/LC0.shtml")
+        if "lithium" in L:  # the site's headline lithium price (Guangzhou futures)
             r = L["lithium"]; out["lithium"] = (asof_date(r["asof"], self.today), num(r["price"]), r["source"], r.get("url"))
+            if fut and (not out["lithium"][0] or fut[0] >= out["lithium"][0]):
+                out["lithium"] = fut
+        elif fut:
+            out["lithium"] = fut
         else:
             spot = sorted((r for r in self.lithium if r.get("series") == "Spot"), key=lambda r: r["date"])
             if spot:

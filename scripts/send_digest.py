@@ -2,7 +2,7 @@
 """LeyBatt Pulse daily email digest.
 
 Builds the morning email from the data files in data/ (written by the 4 am update) and sends it
-through Gmail SMTP. Run by .github/workflows/daily-digest.yml at about 5:15 am IST.
+through Gmail SMTP. Run by .github/workflows/daily-digest.yml at 6:00 am IST.
 
 Settings (GitHub repository secrets, never stored in the repo):
   GMAIL_USER          the Gmail address that sends the email
@@ -226,7 +226,7 @@ def build(today):
             end = nxt - dt.timedelta(days=nxt.day)
         if end >= today:
             up.append(e)
-    nextd = [e for e in up if (d(e["date"]) - today).days <= 14 and ((e.get("weight") or 0) >= 2 or e.get("kind") == "Rule change")]
+    nextd = [e for e in up if e.get("precision") != "month" and (d(e["date"]) - today).days <= 14 and ((e.get("weight") or 0) >= 2 or e.get("kind") == "Rule change")]
     have = {(e["date"], "rule") for e in nextd if e.get("kind") == "Rule change"}
     for r in load("regulations", []) or []:
         rd = d(r["date"])
@@ -411,13 +411,13 @@ def build(today):
         if e.get("end") and ed <= today:
             when, chip, yr = "On now", f"{ed.day} {ed.strftime('%b')}", str(ed.year)
         elif e.get("precision") == "month":
-            n_days = (ed - today).days
-            when, chip, yr = (f"In about {max(1, round(n_days / 30))} month{'s' if round(n_days / 30) > 1 else ''}" if n_days > 31 else "This month"), ed.strftime("%b"), str(ed.year)
+            k = (ed.year - today.year) * 12 + ed.month - today.month   # calendar months, not days
+            when, chip, yr = ("This month" if k <= 0 else "Next month" if k == 1 else f"In {k} months"), ed.strftime("%b"), str(ed.year)
         else:
             n_days = (ed - today).days
             when = "Today" if n_days == 0 else "Tomorrow" if n_days == 1 else f"In {n_days} days"
             chip, yr = f"{ed.day} {ed.strftime('%b')}", str(ed.year)
-        soon = (ed - today).days <= 7
+        soon = (ed - today).days <= 7 and e.get("precision") != "month"
         up_html += (f'<tr><td style="padding:0 24px" class="px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
                     f'<td width="68" valign="top" style="padding:12px 0;{"" if i == 0 else f"border-top:1px solid {LINE};"}">{datebox(chip, yr)}</td>'
                     f'<td valign="top" style="padding:12px 0 12px 14px;{"" if i == 0 else f"border-top:1px solid {LINE};"}">'
@@ -562,7 +562,7 @@ def build(today):
 <tr><td align="center" style="padding:34px 24px 10px"><a href="{SITE}" style="display:inline-block;background:{ACCENT};color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:13px 28px;border-radius:999px">Open LeyBatt Pulse ›</a>
  <div style="font-size:12.5px;color:{MUTED};margin-top:10px">Charts, the full value chain, all news and the cost calculator</div></td></tr>
 <tr><td style="padding:20px 24px 24px;font-size:11.5px;line-height:1.5;color:{MUTED};text-align:center" class="px">
- LeyBatt Pulse is an automated daily digest built from public sources every morning at about 5:15 am IST.</td></tr>
+ LeyBatt Pulse is an automated daily digest built from public sources and sent every morning at 6:00 am IST.</td></tr>
 </table></td></tr></table><!--LP-BODY-END--></body></html>"""
     # plain-text version
     t = [f"LeyBatt Pulse | Daily | {date_label}", ""]

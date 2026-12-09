@@ -93,6 +93,22 @@ def yahoo(symbol):
 CCY = {"SZ": "CNY", "SS": "CNY", "HK": "HKD", "KS": "KRW"}
 
 
+# local UTC offset and closing time (UTC hour, minute) of each exchange
+SESSION = {"KS": (9, (6, 40)), "SZ": (8, (7, 10)), "SS": (8, (7, 10)), "HK": (8, (8, 20))}
+
+
+def drop_open_day(ex, rows):
+    """Leave out today's bar while that market is still trading: it is not a close yet."""
+    if ex not in SESSION or not rows:
+        return rows
+    off, (h, m) = SESSION[ex]
+    now = datetime.now(timezone.utc)
+    local_today = (now + timedelta(hours=off)).date().isoformat()
+    if rows[-1][0] == local_today and (now.hour, now.minute) < (h, m):
+        return rows[:-1]
+    return rows
+
+
 def chart(symbol):
     ex = symbol.split(".")[-1]
     tries = {"SZ": [eastmoney, tencent, sina], "SS": [eastmoney, tencent, sina], "HK": [eastmoney, tencent], "KS": [naver]}.get(ex, []) + [yahoo]
@@ -101,7 +117,7 @@ def chart(symbol):
         for attempt in range(3):
             try:
                 rows, src = fn(symbol)
-                rows = sorted(dict(rows).items())
+                rows = drop_open_day(ex, sorted(dict(rows).items()))
                 if len(rows) > 20:
                     return {"currency": CCY.get(ex, ""), "source": src}, rows
                 errs.append(f"{fn.__name__}: only {len(rows)} rows")

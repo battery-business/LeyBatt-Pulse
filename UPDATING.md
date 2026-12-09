@@ -8,7 +8,7 @@ A daily update changes only the files in `data/`. Do not change the page layout 
 - **US$ only.** Never show yuan/CNY. Convert with `scripts/convert.py` (US$1 = 6.70 yuan; cell and system prices from China have 13% VAT removed).
 - **One VAT basis per kind of price.** China raw-material prices (lithium carbonate, LFP cathode, iron phosphate, graphite anode, electrolyte, separator) stay as quoted in China, *including* 13% VAT; the site labels them so, and the cost model and forecasts assume it. Cell and system prices *exclude* VAT. Never mix the two in one series.
 - **One source per series.** Keep each series to the source named in the table below. The site compares like with like (e.g. lithium spot changes use SMM readings only).
-- **Exact dates.** Give `asof` as a day ("22 Oct"), not a month, whenever the source gives one: the site shows each price's age ("2 weeks old") from it.
+- **Exact dates.** Give `asof` as a day ("22 Oct"), not a month, whenever the source gives one: a price more than 10 days old shows its age ("4 weeks old") from it; fresher prices show only their date.
 - **Changes always say what they compare against:** write `move` as "−1.5% vs 16 Oct" (never "on the day", "since …", "vs previous"). For lithium, the 314 Ah cell, the EV cell, the storage systems, copper and aluminium the site works the change out itself from the series (latest reading vs about a week earlier), so only the series files matter for those.
 - **Public market data only.** Nothing internal about the site owner's company: no supplier negotiation notes, no internal programme details (bids, customers, targets). Public news about any company is fine.
 - **Every number needs a working source link** (`source` + `url`). Only add a figure you read on a page you opened. Search snippets alone are not enough.
@@ -20,7 +20,7 @@ A daily update changes only the files in `data/`. Do not change the page layout 
 
 | What | Where | Cadence | File |
 |---|---|---|---|
-| Lithium carbonate futures (GFEX most-active) and China spot | SMM daily lithium review (news.metal.com), Trading Economics lithium, SunSirs | Daily | `lithium.json` (append rows), `latest.json` id `lithium` |
+| Lithium carbonate futures (GFEX most-active) and China spot | SMM daily lithium review (news.metal.com), SunSirs. The site shows one futures figure (the Guangzhou close from the nightly history, also used by the Risk navigator and the outlook) and one spot figure (SMM). Trading Economics rows are ignored by the site; do not add new ones | Daily | `lithium.json` (append rows), `latest.json` id `lithium` |
 | 314 Ah cell, spodumene, lithium carbonate spot, China system prices | InfoLink energy-storage spot price page (infolink-group.com/spot-price-energy-storage/) | Weekly (Wed/Thu) | `cell314.json` (append), `rawmats.json` (Spodumene), `latest.json` id `cell314` |
 | China storage tender awards | TrendForce / EnergyTrend monthly report (energytrend.com/research) | Monthly, mid-month | `systems.json` (append month), `latest.json` id `system` (this entry is shown as the reference "tender awards" price; the headline 4-hour system price comes from `weekly.json` automatically) |
 | Lithium hydroxide | LME lithium hydroxide CIF page | Daily | `rawmats.json` |
@@ -117,6 +117,8 @@ The End use step of the value chain and the India storage page chart standalone 
 
 Freight, insurance, duty and rebate assumptions for the "Landed in India" panels. The page reads today's cell and system prices and the ECB rupee rate by itself, so a routine update changes nothing here. Change a default only when a new public source justifies it (a customs notification, a new freight index reading), and update its note and source in the same edit.
 
+Duty basis (one basis everywhere on the site, set 9 Dec 2026): `bcd_pct.evcells` 5% for cells imported to make EV packs (Notification 45/2025-Customs, S.No. 321, to 31 Mar 2028); `bcd_pct.cells` 10% for storage cells and `bcd_pct.bess` 10% for storage systems (S.No. 325). The 20% tariff rate is mentioned only as the rate without a concession. If a public source confirms that S.No. 319 (5% for cells used in other battery packs) was extended, storage cells can move to 5%: change `landed.json`, the Risk page duty lines in `risk_config.json` and the Bidding desk note together.
+
 ## Automotive cell cost calculator (`costmodel.json` → `auto`)
 
 The Cost calculator page now models an automotive (EV prismatic LFP) cell and a CV pack. It starts from the storage-cell model in `costmodel.json` (which still drives the Cells and Materials steps) and applies the `auto` block: the EV-grade cathode premium (added to the processing fee), the EV-grade graphite price, the cell size (case/parts and part of manufacturing scale per cell; the 70% and 50% shares are the site's assumption), 5% customs duty on cells for EV packs, and the default fleet (pack kWh × vehicles). The market price and margin come from TrendForce's EV cell average (`evcells.json`); the rest of the pack comes from the pack calculator's heavy e-truck preset. A routine update changes nothing here. Update `cathode_premium_usd_t` and `graphite_usd_t` only from a new public price for power-type LFP or mid-grade artificial graphite, with the source in `auto.notes`.
@@ -207,7 +209,7 @@ The search box in the header (also Ctrl K / ⌘K, or `/`) runs entirely in the v
 
 - **The front page** has four parts:
   - A ranked bar chart of the 12 makers for a chosen period (Day, Week, Month, This year, 1 year), with the Chinese and Korean averages.
-  - "What moved the sector this year": the average Chinese and Korean lines, each rebased to 100, with numbered event dots and an event list.
+  - "What moved the sector this year": the average Chinese and Korean lines, as % change from the start of the year, with numbered event dots and an event list.
   - "The forces behind the moves": theme cards.
   - A folded "All the numbers" table.
 - **Clicking a company** opens `#stocks?co=<key>` (catl, byd, calb, gotion, eve, rept, sunwoda, farasis, greatpower, lges, sdi, skinno). The company view shows:
@@ -218,7 +220,7 @@ The search box in the header (also Ctrl K / ⌘K, or `/`) runs entirely in the v
   - strategy lines;
   - matching stories from the News tab (matched on `aliases` in the headline).
 - **Charts:** the company chart shows the share price in US$ (converted at each day's ECB rate, `series_usd`) or % change vs peers (0% = no change), for 1M to 5Y. 5Y loads `data/stocks5y.json` (weekly closes for five years) only when picked. The makers' average is a chained equal-weight index, so makers listed later join fairly. Lines for listings that started after the period began are left out of the % view, with a note.
-- **Share prices** (`data/stocks.json`) fill themselves: `.github/workflows/stocks.yml` runs `scripts/stocks.py` on weekdays at 14:15 IST. **Never edit stocks.json by hand.**
+- **Share prices** (`data/stocks.json`) fill themselves: `.github/workflows/stocks.yml` runs `scripts/stocks.py` straight after the early-morning update (so the previous trading day's close is on the site before 6 am IST), with a 5:45 am backup, and again at 14:15 IST on weekdays after Asian markets close. A bar for a market that is still trading is left out, so only closes are shown. **Never edit stocks.json by hand.**
   - The list of companies is in `data/stocks_config.json`.
   - Sources: Eastmoney, then Tencent or Sina for China and Hong Kong; Naver for Seoul; Yahoo only as a last resort, since it blocks GitHub with error 429. Exchange rates are ECB reference rates.
   - A failed fetch keeps the last row with `stale: true`.

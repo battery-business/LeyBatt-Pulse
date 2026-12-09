@@ -1,8 +1,15 @@
-# Battery makers' share prices for the Stocks tab: refreshed on weekdays after Asian markets close
-# (Seoul 3:30 pm, Shenzhen/Shanghai 3 pm, Hong Kong 4 pm local), at about 2:15 pm IST, and on demand.
+# Battery makers' share prices for the Stocks tab.
+# Main run: straight after the early-morning update (about 5 am IST), so the previous trading day's close
+# is on the site before the 6 am email. Backups: 5:45 am IST, and 2:15 pm IST after Asian markets close
+# (Seoul 3:30 pm, Shenzhen/Shanghai 3 pm, Hong Kong 4 pm local). This workflow never sends email.
 name: LeyBatt Pulse share prices
 on:
+  workflow_run:
+    workflows: ["LeyBatt Pulse risk navigator"]
+    types: [completed]
+    branches: [main]
   schedule:
+    - cron: "15 0 * * *"     # 00:15 UTC = 05:45 IST (backup)
     - cron: "45 8 * * 1-5"   # 08:45 UTC = 14:15 IST
   workflow_dispatch:
 permissions:
@@ -16,10 +23,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Morning run only
+        id: gate
+        run: |
+          # the risk navigator also runs after ordinary edits during the day; only its early-morning run
+          # (04:00-09:00 IST) should fetch prices
+          h=$(TZ=Asia/Kolkata date +%H)
+          if [ "${{ github.event_name }}" = "workflow_run" ] && { [ "$h" -lt 4 ] || [ "$h" -ge 9 ]; }; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Not the morning run; skipped."
+          fi
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.skip != '1'
       - name: Fetch share prices
+        if: steps.gate.outputs.skip != '1'
         run: python3 scripts/stocks.py
       - name: Save and publish
+        if: steps.gate.outputs.skip != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

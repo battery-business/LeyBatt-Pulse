@@ -12,12 +12,13 @@
  "insurance_source": "EximPe: CIF, FOB and assessable value",
  "insurance_url": "https://eximpe.com/blog/b2b/cif-fob-and-assessable-value-how-customs-calculates-duty-on-imports",
  "bcd_pct": {
-  "cells": 20,
+  "cells": 10,
+  "evcells": 5,
   "bess": 10
  },
- "bcd_note": "20% is the tariff rate for lithium-ion accumulators (8507 60 00); stationary BESS get a concessional 10%. The rate for cells imported to build EV packs depends on the exemption claimed and could not be confirmed from a public source, so the standard 20% is used.",
- "bcd_source": "CBIC Circular 45/2026-Customs, via TaxGuru",
- "bcd_url": "https://taxguru.in/custom-duty/cbic-clarifies-10-percent-customs-duty-industrial-bess-power-bank-exclusion-circular-no-45-2026-customs.html",
+ "bcd_note": "Cells imported to make EV battery packs pay 5% (Notification 45/2025-Customs, S.No. 321; extended to 31 March 2028 in the Union Budget 2026-27). Storage cells and stationary storage systems are taken at the concessional 10% (S.No. 325), as CBIC confirmed for storage in October 2026. Cells for other battery packs had 5% under S.No. 319; whether that entry was extended could not be confirmed, so 10% is used for storage cells. The tariff rate without a concession is 20%.",
+ "bcd_source": "Notification 45/2025-Customs (CAalley copy)",
+ "bcd_url": "https://www.caalley.com/cus25/cst-45-2025.pdf",
  "sws_pct_of_bcd": 10,
  "igst_pct": 18,
  "duty_note": "Assessable value = CIF (FOB + freight + insurance). Duty = BCD on assessable value, plus social welfare surcharge of 10% of BCD. IGST of 18% is charged on assessable value + BCD + SWS and is shown separately because businesses normally reclaim it.",
@@ -27,5 +28,7 @@
  "rebate_note": "China removes its 6% export VAT rebate on batteries on 1 Jan 2027. The 'from 1 Jan' line assumes exporters raise prices by the full 6%.",
  "rebate_source": "CnEVPost, 21 Oct 2026",
  "rebate_url": "https://cnevpost.com/2026/10/21/catl-shares-fall-profit-pressure/",
- "fob_note": "The China price (excluding VAT) stands in for the export (FOB) price. Real export quotes can differ by supplier, volume and terms."
+ "fob_note": "The China price (excluding VAT) stands in for the export (FOB) price. Real export quotes can differ by supplier, volume and terms.",
+ "bcd_source2": "CBIC Circular 45/2026-Customs, via TaxGuru",
+ "bcd_url2": "https://taxguru.in/custom-duty/cbic-clarifies-10-percent-customs-duty-industrial-bess-power-bank-exclusion-circular-no-45-2026-customs.html"
 }

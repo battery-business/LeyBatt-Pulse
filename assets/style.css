@@ -1191,7 +1191,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px 
 }
 .news-side { display: flex; flex-direction: column; gap: 14px; }
 .ns-card { background: var(--soft); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
-.ns-card h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.ns-card h2, .ns-card h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
 .ns-card > .sub { margin: -4px 0 2px; font-size: 12.5px; }
 .ns-split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .ns-stat { appearance: none; border: 0; font: inherit; color: inherit; text-align: left; background: var(--panel); border-radius: 14px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; box-shadow: inset 0 3px 0 var(--c); }
@@ -1885,3 +1885,46 @@ button.hl-brief[aria-expanded="true"]::after { content: ' ▴'; }
 }
 .stk-ctrls { display: flex; flex-wrap: wrap; gap: 8px; }
 .stk-cmp { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+
+/* ---- audit fixes, 9 Dec 2026 ---- */
+/* number columns: the heading sits over its numbers */
+table th.numh { text-align: right; }
+/* phones: the "typical pack" buttons wrap instead of running off-screen */
+.bid-controls .bid-ctl { max-width: 100%; min-width: 0; }
+.bid-controls .seg { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 640px) { .bid-controls .seg { border-radius: 16px; } }
+/* legend under the bidding-desk landed-cost bar */
+#bid-bar-key { margin-top: 8px; }
+/* a price published every few weeks: a plain note, not an empty chart box */
+.sparkbox.sparkbox-note .none { border: 0; padding: 0; text-align: left; font-style: normal; }
+/* news source line: small and grey, as on the News tab */
+.newslist li > .nsrc { font-size: 12px; color: var(--muted); }
+.newslist li > .nsrc a { color: inherit; }
+/* Chinese cell makers grid: a price range may wrap inside its tile */
+.cm-p.avg b { font-size: 14px; }
+/* Stocks: short control labels on phones, so both groups stay on their own single line */
+.lab-short { display: none; }
+@media (max-width: 520px) { .lab-long { display: none; } .lab-short { display: inline; } }
+.stk-ctrls .seg { flex-wrap: nowrap; white-space: nowrap; }
+/* contrast: every text colour reaches 4.5:1 on its background (light theme) */
+:root, :root[data-theme="light"] { --muted: #616166; --head-muted: #616166; --warn: #924d00; --ok: #1a6c44; }
+:root:not([data-theme="dark"]) .ch-eyebrow { color: var(--muted); }
+:root:not([data-theme="dark"]) .chp-hero .ch-eyebrow, :root:not([data-theme="dark"]) .pg-hero .ch-eyebrow { color: color-mix(in srgb, var(--cc, var(--muted)) 72%, #000); }
+:root:not([data-theme="dark"]) .ch-switch button .n { background: color-mix(in srgb, var(--cc) 76%, #000); }
+:root:not([data-theme="dark"]) .tag { color: color-mix(in srgb, var(--cc, var(--fg)) 72%, #000); }
+:root:not([data-theme="dark"]) .rule-status { color: color-mix(in srgb, var(--sc) 70%, #000); }
+:root:not([data-theme="dark"]) .newslist.feed .meta .cat { color: color-mix(in srgb, var(--cc) 72%, #000); }
+:root:not([data-theme="dark"]) .ns-stat b { color: color-mix(in srgb, var(--c) 72%, #000); }
+:root:not([data-theme="dark"]) .ns-alert .d { color: color-mix(in srgb, var(--amber) 72%, #000); }
+:root:not([data-theme="dark"]) .card .layer { color: color-mix(in srgb, var(--lc) 72%, #000); }
+:root:not([data-theme="dark"]) .ot-seg, :root:not([data-theme="dark"]) .ot-item .ot-seg { color: color-mix(in srgb, var(--l2) 80%, #000); }
+:root:not([data-theme="dark"]) .ot-item.seg-EVs .ot-seg { color: color-mix(in srgb, var(--l1) 85%, #000); }
+:root:not([data-theme="dark"]) .ot-item.seg-BESS .ot-seg { color: color-mix(in srgb, var(--l5) 68%, #000); }
+:root:not([data-theme="dark"]) .ot-item.seg-CVs .ot-seg { color: color-mix(in srgb, var(--teal) 72%, #000); }
+/* a control that does not apply (scenarios for "today") is disabled, and its label stays readable */
+.bid-ctl.off { opacity: 1; }
+.bid-ctl.off .lbl { color: var(--muted); }
+.bid-ctl.off .seg button:disabled { opacity: .55; cursor: not-allowed; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:root[data-theme="dark"] .ch-switch button .n { color: #0b1220; }
+.cm-p.avg .cm-pk { white-space: normal; }

@@ -326,7 +326,8 @@ def main():
     rng = random.Random(cfg["seed"])
 
     # today's prices (site headline values where available)
-    li_now = D.num(D.latest["lithium"]["price"]) if "lithium" in D.latest else D.lithium[-1][1]
+    # lithium today: the Guangzhou futures close (nightly history, at that day's ECB rate), the same figure as the site's price strip
+    li_now = D.lithium[-1][1] if D.lithium else D.num(D.latest["lithium"]["price"])
     cu_now = D.metal["copper"][-1][1]
     al_now = D.metal["aluminium"][-1][1]
     inr_now = D.inr[-1][1]

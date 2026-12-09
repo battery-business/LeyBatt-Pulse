@@ -32,7 +32,7 @@
    "id": "curbs",
    "name": "China export curbs",
    "short": "What-if: export licences return",
-   "say": "A what-if, not a forecast: China lets its one-year pause on export licences for lithium batteries, graphite anode and LFP cathode lapse on 10 Nov 2026, and buyers outside China pay extra. Lithium, copper and aluminium follow the Base case."
+   "say": "A what-if, not a forecast: China lets its pause on export licences for lithium batteries, graphite anode and LFP cathode lapse when it ends on 10 Jan 2027 (it was extended from 10 Nov 2026), and buyers outside China pay extra. Lithium, copper and aluminium follow the Base case."
   }
  ],
  "anchors": {
@@ -154,7 +154,7 @@
   ]
  },
  "curbs": {
-  "from": "2026-11-10",
+  "from": "2027-01-11",
   "premium": {
    "graphite": 0.15,
    "cathode": 0.1,
@@ -166,6 +166,10 @@
    {
     "text": "China suspends export controls on lithium batteries and artificial graphite anode materials for one year (HSF Kramer)",
     "url": "https://www.hsfkramer.com/notes/energy/2025-posts/china-suspends-export-controls-on-lithium-batteries-and-artificial-graphite-anode-materials"
+   },
+   {
+    "text": "China extends the pause to 10 Jan 2027 (Sina, MOFCOM/GAC notice, 9 Nov 2026)",
+    "url": "https://k.sina.cn/article_5953740931_162dee083067044xc4.html"
    }
   ]
  },

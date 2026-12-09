@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=202612081319">
+<link rel="stylesheet" href="assets/style.css?v=202612091548">
 </head>
 <body>
 <button class="skip" id="skip" type="button">Skip to content</button>
@@ -331,7 +331,7 @@
       </div>
       <p class="pk-config" id="pk-config"></p>
       <div class="kpis three" id="pk-kpis"></div>
-      <div class="stackbar" id="pk-stack" aria-label="Pack cost by part"></div>
+      <div class="stackbar" id="pk-stack" role="img" aria-label="Pack cost by part"></div>
       <div class="legend" id="pk-legend"></div>
       <h3 class="grp">The same pack with other cell sizes</h3>
       <p class="sub" id="pk-compare-sub"></p>
@@ -501,15 +501,15 @@
   </section>
 
   <footer class="foot">
-    <p>Method: every price links to the public source it comes from and shows its date. Daily prices from Chinese sources are converted to US$ at a fixed US$1 = 6.70 yuan, close to this year's rate; the long histories (lithium futures since 2023) use each day's ECB rate. Raw-material prices from China (lithium, cathode, anode, electrolyte) are quoted there including 13% VAT and are shown that way; cell and system prices have the VAT removed so they compare with international prices. Copper and aluminium are LME cash prices, refreshed every night. Changes compare the latest reading with the one about a week earlier from the same source. Pack prices come from BloombergNEF's annual survey (December 2025).</p>
+    <p>Method: every price links to the public source it comes from and shows its date. Daily prices from Chinese sources are converted to US$ at a fixed rate close to this year's average; the long histories (lithium futures since 2023) use each day's ECB rate. Raw-material prices from China (lithium, cathode, anode, electrolyte) are quoted there including 13% VAT and are shown that way; cell and system prices have the VAT removed so they compare with international prices. Copper and aluminium are LME cash prices, refreshed every night. Changes compare the latest reading with the one about a week earlier from the same source. Pack prices come from BloombergNEF's annual survey (December 2026).</p>
     <p><b>Automatic updates:</b> this website updates itself every day at 4:00 am IST. Chinese markets open later, so each morning shows the previous trading day’s prices; weekend updates mainly add news.</p>
     <p class="muted">Built only from public sources. A market summary, not investment or purchasing advice.</p>
   </footer>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="tip" id="tip" hidden></div>
-<script src="assets/d3.min.js?v=202612081319"></script>
-<script src="assets/app.js?v=202612081319"></script>
-<script src="assets/search.js?v=202612081319"></script>
+<script src="assets/d3.min.js?v=202612091548"></script>
+<script src="assets/app.js?v=202612091548"></script>
+<script src="assets/search.js?v=202612091548"></script>
 </body>
 </html>

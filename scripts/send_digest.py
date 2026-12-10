@@ -244,6 +244,15 @@ def build(today):
             uniq.append(a)
     subject = f"LeyBatt Pulse | Daily | {today.day} {today.strftime('%b')}"
     note = meta.get("note", "")
+    # a backup send on a day the morning update did not run says so, with the date of its data
+    upd = meta.get("updated", "")
+    stale_html = ""
+    if upd and upd != today.isoformat():
+        try:
+            ud = dt.date.fromisoformat(upd); ud_label = f"{ud.day} {ud.strftime('%b')}"
+        except ValueError:
+            ud_label = upd
+        stale_html = f'<tr><td style="padding:16px 24px 0" class="px"><div style="background:#fff4e5;border-radius:10px;padding:10px 14px;font-size:13px;color:#7a3e00;line-height:1.5">This morning\'s site update did not run, so prices and news below are as of {html.escape(ud_label)}.</div></td></tr>'
 
     # ---------- HTML (email-safe: tables and inline styles only) ----------
     # Look matches the website: light Apple-style page, white rounded cards, logo colours for the five value-chain steps.
@@ -546,7 +555,7 @@ def build(today):
 {alert_html}
 <tr><td style="padding:0 18px" class="px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{ktile_rows}</table></td></tr>
 <tr><td style="padding:8px 24px 0;font-size:12px;color:{MUTED};line-height:1.5" class="px">Lithium is a China price including 13% VAT; cells and systems exclude it. Outlook: middle of the simulated yearly average and the range 8 in 10 outcomes fall in, not a prediction. <a href="{SITE}#risk" style="color:{ACCENT};font-weight:600;text-decoration:none">How the outlook works ›</a></td></tr>
-<tr><td style="padding:26px 24px 4px" class="px">
+{stale_html}<tr><td style="padding:26px 24px 4px" class="px">
  <div style="font-size:12px;font-weight:700;color:{ACCENT};letter-spacing:1.4px;text-transform:uppercase">What matters today</div>
  <div class="hero" style="font-size:24px;font-weight:800;color:{INK};letter-spacing:-0.6px;line-height:1.25;margin-top:8px">{E(bottom) if bottom else "Today's battery market."}</div></td></tr>
 {forus_html}

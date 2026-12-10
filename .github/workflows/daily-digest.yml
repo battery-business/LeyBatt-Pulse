@@ -1,8 +1,10 @@
 # Sends the LeyBatt Pulse morning email once a day, at 6:00 am IST.
 # Main trigger: the morning data update is scored by the risk navigator at about 4:15 am IST. The job then waits
 # until 6:00 am IST and sends, but only if that day's update (data/meta.json "updated" = today in IST) has landed.
-# Backups: GitHub's schedule at 05:15 and 07:30 IST (it often starts hours late or not at all). From 7:30 am a backup
-# sends whatever data is there if nothing has gone out yet that day.
+# Backups: GitHub's schedule every half hour from 05:15 to 09:05 IST (GitHub often starts a timed run late or not at
+# all, so there are several). A backup sends as soon as today's update has landed. If there is no update by 8:00 am,
+# a backup between 8:00 and 9:30 sends the latest data, with a line saying which day it is from. After 9:30 only a
+# late update itself sends the email.
 # No automatic email ever goes out outside 6:00-11:00 am IST, so a late GitHub timer cannot send at midnight.
 # A marker on the email-log branch records the IST date of the last full send, so the mail never goes out twice.
 # Needs three repository secrets: GMAIL_USER, GMAIL_APP_PASSWORD, MAIL_TO (comma-separated).
@@ -16,8 +18,15 @@ on:
     types: [completed]
     branches: [main]
   schedule:
-    - cron: "45 23 * * *"   # 23:45 UTC = 05:15 IST (backup)
-    - cron: "0 2 * * *"     # 02:00 UTC = 07:30 IST (second backup)
+    # backups: GitHub may delay or drop a timed run, so there are several. Each sends only if today's email has not gone.
+    - cron: "45 23 * * *"   # 05:15 IST
+    - cron: "35 0 * * *"    # 06:05 IST
+    - cron: "5 1 * * *"     # 06:35 IST
+    - cron: "35 1 * * *"    # 07:05 IST
+    - cron: "5 2 * * *"     # 07:35 IST
+    - cron: "35 2 * * *"    # 08:05 IST
+    - cron: "5 3 * * *"     # 08:35 IST
+    - cron: "35 3 * * *"    # 09:05 IST
   workflow_dispatch:
     inputs:
       only_to:
@@ -69,7 +78,8 @@ jobs:
           elif [ "$last" = "$today" ]; then send=no; echo "::notice::Today's email already went out; skipping."
           elif [ "$EVENT" = "workflow_dispatch" ]; then send=yes                 # a manual run goes at once, at any hour
           elif [ "$now" -gt 1100 ]; then send=no; echo "::notice::It is after 11 am IST; no automatic email now. The next one goes at 6 am."
-          elif [ "$updated" != "$today" ] && { [ "$EVENT" = "workflow_run" ] || [ "$now" -lt 730 ]; }; then send=no; echo "::notice::Today's data update has not landed yet; skipping."
+          elif [ "$updated" != "$today" ] && { [ "$EVENT" = "workflow_run" ] || [ "$now" -lt 800 ]; }; then send=no; echo "::notice::Today's data update has not landed yet; skipping."
+          elif [ "$updated" != "$today" ] && [ "$now" -gt 930 ]; then send=no; echo "::notice::No data update today and it is after 9:30 am IST; a late update, if one runs, sends the email itself."
           elif [ "$now" -lt 600 ]; then wait=1
           fi
           echo "send=$send" >> "$GITHUB_OUTPUT"

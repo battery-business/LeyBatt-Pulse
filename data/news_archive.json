@@ -1,5 +1,28 @@
 [
  {
+  "id": "n312",
+  "date": "2026-11-26",
+  "day": "26 Nov",
+  "headline": "Kim Long Motor delivers 100 twelve-metre electric sleeper buses to Futa Bus Lines in Vietnam, each with a 357 kWh battery for about 400 km and 90-minute charging at 240 kW; its battery plant in Hue has BYD technical support",
+  "seg": "CVs",
+  "so": "100 intercity electric sleepers with 357 kWh packs in Vietnam: a nearby benchmark for long-distance e-coaches in Asia.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Sleeper e-buses",
+  "direction": "up",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/11/26/kim-long-motor-delivers-100-electric-sleeper-buses-in-vietnam/",
+  "sources": "electrive",
+  "added": "2026-12-01",
+  "archived": "2026-12-11"
+ },
+ {
   "id": "n299",
   "date": "2026-11-25",
   "day": "25 Nov",
@@ -634,6 +657,38 @@
   "archived": "2026-11-25"
  },
  {
+  "id": "n219",
+  "date": "2026-11-10",
+  "day": "10 Nov",
+  "headline": "India bans exports of unsorted battery waste and scrap, including lithium-ion black mass (ITC-HS 8549 14 00), moving it from 'free' to 'prohibited' with immediate effect under DGFT Notification 49/2026-27, to keep recycling feedstock at home",
+  "seg": "Batteries",
+  "so": "Black mass must now stay in India: more feedstock for Indian recyclers and a step toward local lithium, nickel and cobalt recovery.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   },
+   {
+    "k": "policy",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "Regulation & trade",
+  "effect": "Black mass export ban",
+  "direction": "flat",
+  "source": "World Trade Scanner (DGFT notification text)",
+  "url": "https://worldtradescanner.com/49-Ntfn-DGFT-10.11.2026.htm",
+  "source2": "SMM",
+  "url2": "https://news.metal.com/newscontent/2IOCU32RL55SQSDVB5SOJ3VP7O7HAWF6OTTMJEQ-smm-news-india-bans-black-mass-exports-retaining-secondary-lithium-feedstock",
+  "sources": "World Trade Scanner · SMM",
+  "alert": true,
+  "alert_reason": "India battery-waste rule",
+  "short": "India bans exports of lithium-ion battery black mass",
+  "added": "2026-11-14",
+  "archived": "2026-12-11"
+ },
+ {
   "id": "n210",
   "date": "2026-11-10",
   "day": "10 Nov",
@@ -680,6 +735,33 @@
   "archived": "2026-11-25"
  },
  {
+  "id": "n201",
+  "date": "2026-11-10",
+  "day": "10 Nov",
+  "headline": "Ravindra Energy plans to sell its solar plants to fund its electric heavy-truck unit Energy in Motion (EIM), whose quarterly sales rose to ₹130.8 crore from ₹44 crore; EIM runs at about 2,000 trucks a year and plans to grow its charging and swap stations from 8 to 15 by December and 40 by March 2027",
+  "seg": "CVs",
+  "so": "An Indian e-truck maker raises money for growth and a corridor swap network: more competition and charging cover for heavy e-trucks.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "E-truck expansion",
+  "direction": "up",
+  "source": "Powerpeak Digest",
+  "url": "https://powerpeakdigest.com/ravindra-energy-solar-assets-fund-ehcv/",
+  "sources": "Powerpeak Digest",
+  "added": "2026-11-11",
+  "archived": "2026-12-11"
+ },
+ {
   "id": "n199",
   "date": "2026-11-10",
   "day": "10 Nov",
@@ -701,6 +783,33 @@
   "sources": "Gasgoo",
   "added": "2026-11-11",
   "archived": "2026-11-25"
+ },
+ {
+  "id": "n198",
+  "date": "2026-11-10",
+  "day": "10 Nov",
+  "headline": "CATL chairman Robin Zeng says its battery-swap network, aiming for more than 3,000 car swap stations in China by end-2026, will speed up sodium-ion adoption by covering longer trips; CATL expects 10,000–20,000 cars on its Naxtra sodium-ion cells (up to 175 Wh/kg) this year",
+  "seg": "Batteries",
+  "so": "Sodium-ion paired with swapping to cover its range gap: a route for sodium cells into cars that limits lithium price exposure.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "R&D & new products",
+  "effect": "Sodium-ion push",
+  "direction": "down",
+  "source": "CnEVPost (Bloomberg report)",
+  "url": "https://cnevpost.com/2026/11/10/catl-swap-network-help-sodium-ion-adoption",
+  "sources": "CnEVPost · Bloomberg",
+  "added": "2026-11-11",
+  "archived": "2026-12-11"
  },
  {
   "id": "n197",

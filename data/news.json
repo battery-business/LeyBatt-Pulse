@@ -1750,28 +1750,6 @@
   "added": "2026-11-29"
  },
  {
-  "id": "n312",
-  "date": "2026-11-26",
-  "day": "26 Nov",
-  "headline": "Kim Long Motor delivers 100 twelve-metre electric sleeper buses to Futa Bus Lines in Vietnam, each with a 357 kWh battery for about 400 km and 90-minute charging at 240 kW; its battery plant in Hue has BYD technical support",
-  "seg": "CVs",
-  "so": "100 intercity electric sleepers with 357 kWh packs in Vietnam: a nearby benchmark for long-distance e-coaches in Asia.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "E-buses & e-trucks",
-  "effect": "Sleeper e-buses",
-  "direction": "up",
-  "source": "electrive",
-  "url": "https://www.electrive.com/2026/11/26/kim-long-motor-delivers-100-electric-sleeper-buses-in-vietnam/",
-  "sources": "electrive",
-  "added": "2026-12-01"
- },
- {
   "id": "n301",
   "date": "2026-11-26",
   "day": "26 Nov",
@@ -3431,89 +3409,6 @@
   "added": "2026-11-12"
  },
  {
-  "id": "n219",
-  "date": "2026-11-10",
-  "day": "10 Nov",
-  "headline": "India bans exports of unsorted battery waste and scrap, including lithium-ion black mass (ITC-HS 8549 14 00), moving it from 'free' to 'prohibited' with immediate effect under DGFT Notification 49/2026-27, to keep recycling feedstock at home",
-  "seg": "Batteries",
-  "so": "Black mass must now stay in India: more feedstock for Indian recyclers and a step toward local lithium, nickel and cobalt recovery.",
-  "impact": [
-   {
-    "k": "supply",
-    "s": 1
-   },
-   {
-    "k": "policy",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "Regulation & trade",
-  "effect": "Black mass export ban",
-  "direction": "flat",
-  "source": "World Trade Scanner (DGFT notification text)",
-  "url": "https://worldtradescanner.com/49-Ntfn-DGFT-10.11.2026.htm",
-  "source2": "SMM",
-  "url2": "https://news.metal.com/newscontent/2IOCU32RL55SQSDVB5SOJ3VP7O7HAWF6OTTMJEQ-smm-news-india-bans-black-mass-exports-retaining-secondary-lithium-feedstock",
-  "sources": "World Trade Scanner · SMM",
-  "alert": true,
-  "alert_reason": "India battery-waste rule",
-  "short": "India bans exports of lithium-ion battery black mass",
-  "added": "2026-11-14"
- },
- {
-  "id": "n201",
-  "date": "2026-11-10",
-  "day": "10 Nov",
-  "headline": "Ravindra Energy plans to sell its solar plants to fund its electric heavy-truck unit Energy in Motion (EIM), whose quarterly sales rose to ₹130.8 crore from ₹44 crore; EIM runs at about 2,000 trucks a year and plans to grow its charging and swap stations from 8 to 15 by December and 40 by March 2027",
-  "seg": "CVs",
-  "so": "An Indian e-truck maker raises money for growth and a corridor swap network: more competition and charging cover for heavy e-trucks.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 2,
-  "category": "E-buses & e-trucks",
-  "effect": "E-truck expansion",
-  "direction": "up",
-  "source": "Powerpeak Digest",
-  "url": "https://powerpeakdigest.com/ravindra-energy-solar-assets-fund-ehcv/",
-  "sources": "Powerpeak Digest",
-  "added": "2026-11-11"
- },
- {
-  "id": "n198",
-  "date": "2026-11-10",
-  "day": "10 Nov",
-  "headline": "CATL chairman Robin Zeng says its battery-swap network, aiming for more than 3,000 car swap stations in China by end-2026, will speed up sodium-ion adoption by covering longer trips; CATL expects 10,000–20,000 cars on its Naxtra sodium-ion cells (up to 175 Wh/kg) this year",
-  "seg": "Batteries",
-  "so": "Sodium-ion paired with swapping to cover its range gap: a route for sodium cells into cars that limits lithium price exposure.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "R&D & new products",
-  "effect": "Sodium-ion push",
-  "direction": "down",
-  "source": "CnEVPost (Bloomberg report)",
-  "url": "https://cnevpost.com/2026/11/10/catl-swap-network-help-sodium-ion-adoption",
-  "sources": "CnEVPost · Bloomberg",
-  "added": "2026-11-11"
- },
- {
   "id": "n176",
   "date": "2026-11-06",
   "day": "6 Nov",
@@ -3818,5 +3713,159 @@
   "seg": "Batteries",
   "so": "A long lithium supply deal from Chile and Texas: more non-China lithium for the market.",
   "added": "2026-10-23"
+ },
+ {
+  "id": "n372",
+  "date": "2026-12-10",
+  "day": "10 Dec",
+  "headline": "Switch Mobility wins a repeat order for 593 electric buses from Sai Green Projects under CESL's PM-eBus Sewa tender: 313 nine-metre EiV9 and 280 twelve-metre EiV12 air-conditioned standard-floor buses (pack size and delivery schedule not published)",
+  "seg": "CVs",
+  "so": "A near-600-bus PM-eBus Sewa order to one maker: e-bus volumes under the scheme are firming up, with Switch adding scale against its rivals.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "Large e-bus order",
+  "direction": "up",
+  "source": "CV Magazine",
+  "url": "https://commercialvehicle.in/switch-mobility-secures-593-electric-bus-order-from-sai-green-projects/",
+  "source2": "YourStory",
+  "url2": "https://yourstory.com/2026/12/startup-news-and-updates-daily-roundup-december-10-2026",
+  "sources": "CV Magazine · YourStory",
+  "alert": true,
+  "alert_reason": "593 e-bus order",
+  "short": "Switch Mobility wins 593 e-buses under PM-eBus Sewa",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "n373",
+  "date": "2026-12-10",
+  "day": "10 Dec",
+  "headline": "MEIL breaks ground on a ₹10,000 crore electric-mobility campus on 400 acres in Telangana next to its bus plant; group company Olectra plans about ₹600 crore for R&D and testing and to add capacity for 3,000 electric trucks a year",
+  "seg": "CVs",
+  "so": "An Indian e-bus maker funds capacity for 3,000 e-trucks a year: more home-grown competition in heavy e-trucks and more Indian truck-pack demand.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "E-truck capacity",
+  "direction": "up",
+  "source": "The Hans India",
+  "url": "https://www.thehansindia.com/news/cities/hyderabad/meil-olectra-set-wheels-in-motion-for-rs10600-cr-ev-push-1150063",
+  "sources": "The Hans India",
+  "alert": true,
+  "alert_reason": "Olectra e-truck capacity",
+  "short": "Olectra to add capacity for 3,000 e-trucks a year in Telangana",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "n374",
+  "date": "2026-12-09",
+  "day": "9 Dec",
+  "headline": "BEML plans an electric 100-tonne mining dumper after launching its 60-tonne battery-electric dump truck, which it is now offering to buyers, as a government mandate for electric mining fleets is discussed (no timeline); pack details not disclosed",
+  "seg": "CVs",
+  "so": "Mining haul trucks are the next heavy vehicles India is electrifying: very large packs per truck if a mining-fleet mandate follows.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Mining truck plans",
+  "direction": "up",
+  "source": "Autocar Professional",
+  "url": "https://www.autocarpro.in/news/beml-plans-electrification-of-100-ton-mining-dumper-ahead-of-anticipated-government-ev-mandate-136468",
+  "sources": "Autocar Professional",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "n375",
+  "date": "2026-12-10",
+  "day": "10 Dec",
+  "headline": "Mercom India Research: India added a record 13.8 GWh of battery storage in January–September 2026 (5.7 GWh in Q3, up 29% on Q2), taking installed capacity to 14.9 GWh; the pipeline is 112.6 GWh and 32 GW of storage was tendered in nine months",
+  "seg": "BESS",
+  "so": "Indian storage installs have jumped more than a hundredfold in a year with a 112 GWh pipeline: sustained demand for storage cells and containers.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "India BESS",
+  "effect": "Record installs",
+  "direction": "up",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/india-adds-record-13-8-gwh-of-battery-energy-storage-capacity-in-9m-2026",
+  "sources": "Mercom India",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "n376",
+  "date": "2026-12-10",
+  "day": "10 Dec",
+  "headline": "CATL starts batch production of sodium-ion energy storage systems and ships the first units to the 100 MW / 400 MWh Renqiu Zhihong standalone project in Hebei, which pairs LFP and sodium-ion batteries; CATL claims up to 15,000 cycles and plans large-scale rollout in 2027",
+  "seg": "BESS",
+  "so": "The largest cell maker now ships sodium-ion storage in volume: a second storage chemistry that relies less on lithium prices.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "R&D & new products",
+  "effect": "Sodium-ion ships",
+  "direction": "down",
+  "source": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/10/catl-begins-batch-production-sodium-energy-storage-systems/",
+  "sources": "CnEVPost",
+  "added": "2026-12-11"
+ },
+ {
+  "id": "n377",
+  "date": "2026-12-10",
+  "day": "10 Dec",
+  "headline": "Lithium carbonate moves sideways: SMM's battery-grade spot is about $12,930/t on 10 Dec (−0.6% on the week) and Guangzhou's most-traded contract closes about $12,750/t (+0.1%); output falls 4.4% and inventory 2.1% in the week, while Brazilian SC6 spodumene slips to $1,127.5/t",
+  "seg": "Batteries",
+  "so": "Lithium is stuck near this year's lows as producers cut output: cell material costs stay low into the year end.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "Lithium & materials",
+  "effect": "Lithium flat",
+  "direction": "flat",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/MGWK5XT7TGHXYZ4PUKA2HDYSUUIJS5DB543EZAI-smm-analysis-spot-lithium-carbonate-prices-moved-sideways-this-week-with-production-pulling-back-notably-and-inventory-continuing-to-destock",
+  "source2": "SMM",
+  "url2": "https://news.metal.com/newscontent/NKAMSYWAFG4JNZXB2Z5XZ6AJLKSKAIOMV5E3XTY-brazilian-spodumene-price-in-china-falls-44-in-a-month",
+  "sources": "SMM",
+  "added": "2026-12-11"
  }
 ]

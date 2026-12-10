@@ -694,5 +694,21 @@
   "source": "SMM daily review",
   "url": "https://news.metal.com/newscontent/VR4KNIIJ5W4RRS2FZDYPRG5QOCHA3BASZ4AX5WQ-smm-lithium-carbonate-daily-review-on-december-9-spot-lithium-carbonate-prices-held-steady-while-futures-opened-lower-moved-higher-and-closed-up-on-reduced-open-interest",
   "note": "SMM battery-grade spot averaged about $12,990 on 9 Dec (range $12,780–$13,210), flat on the previous trading day; +0.6% vs 7 Dec"
+ },
+ {
+  "date": "2026-12-10",
+  "series": "Futures",
+  "usd_t": 12750,
+  "source": "SMM weekly analysis (GFEX most-traded contract)",
+  "url": "https://news.metal.com/newscontent/MGWK5XT7TGHXYZ4PUKA2HDYSUUIJS5DB543EZAI-smm-analysis-spot-lithium-carbonate-prices-moved-sideways-this-week-with-production-pulling-back-notably-and-inventory-continuing-to-destock",
+  "note": "GFEX most-traded contract closed about $12,750 on 10 Dec, +0.1% on the week; −0.5% vs 9 Dec"
+ },
+ {
+  "date": "2026-12-10",
+  "series": "Spot",
+  "usd_t": 12930,
+  "source": "SMM weekly analysis",
+  "url": "https://news.metal.com/newscontent/MGWK5XT7TGHXYZ4PUKA2HDYSUUIJS5DB543EZAI-smm-analysis-spot-lithium-carbonate-prices-moved-sideways-this-week-with-production-pulling-back-notably-and-inventory-continuing-to-destock",
+  "note": "SMM battery-grade spot about $12,930 on 10 Dec, down about $80 from 4 Dec (−0.6% on the week); −0.5% vs 9 Dec"
  }
 ]

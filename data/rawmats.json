@@ -41,15 +41,15 @@
  {
   "material": "LFP electrolyte",
   "role": "Electrolyte for LFP cells",
-  "price": "$4,160",
-  "asof": "3 Dec",
-  "move": "−4.4% vs 26 Nov",
+  "price": "$4,030",
+  "asof": "10 Dec",
+  "move": "−3.1% vs 3 Dec",
   "direction": "down",
   "source": "SMM weekly review",
-  "url": "https://news.metal.com/newscontent/RVG6MRJFY3Y5CZGI3BAQUI675LSRAZRHI2NITLA-electrolyte-prices-declined-this-week-nov-30-dec-3-2026-smm-lithium-battery-electrolyte-market-weekly-review",
+  "url": "https://news.metal.com/newscontent/KGJJLMFUX37XUFCMIWEZULE3CUQHBJOUVMSUC2I-electrolyte-prices-declined-this-week-2026127-1210-smm-lithium-battery-electrolyte-market-weekly-review",
   "stage": "Other cell materials",
   "unit": "per tonne",
-  "usd": 4160.0
+  "usd": 4030.0
  },
  {
   "material": "Copper",

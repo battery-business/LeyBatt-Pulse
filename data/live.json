@@ -1,15 +1,15 @@
 {
- "time_bj": "2026-12-09 15:00",
- "time_ist": "2026-12-09 12:30",
- "day": "2026-12-09",
- "cny_t": 83920.0,
- "usd_t": 12575,
- "rate": 6.6735,
- "rate_date": "2026-12-08",
+ "time_bj": "2026-12-10 15:00",
+ "time_ist": "2026-12-10 12:30",
+ "day": "2026-12-10",
+ "cny_t": 83100.0,
+ "usd_t": 12451,
+ "rate": 6.6744,
+ "rate_date": "2026-12-09",
  "source": "Guangzhou Futures Exchange LC0 main contract, latest 5-minute price (via Sina Finance), at the ECB rate",
  "url": "https://finance.sina.com.cn/futures/quotes/LC0.shtml",
- "checked": "2026-12-09T12:27Z",
- "prev_date": "2026-12-08",
- "prev_usd_t": 12425,
- "chg_pct": 1.21
+ "checked": "2026-12-10T15:09Z",
+ "prev_date": "2026-12-09",
+ "prev_usd_t": 12573,
+ "chg_pct": -0.98
 }

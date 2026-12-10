@@ -1,5 +1,171 @@
 [
  {
+  "id": "n365",
+  "date": "2026-12-09",
+  "day": "9 Dec",
+  "headline": "Ashok Leyland teams up with charging operator MobiLane Network to build public charging points for electric trucks along freight corridors, starting with cement, steel, mining, e-commerce and port logistics routes; no station count, investment or timeline given",
+  "seg": "CVs",
+  "so": "A large Indian truck maker moves to fix corridor charging for its e-trucks: one more step toward plug-in heavy e-trucks in bulk freight.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "E-truck charging",
+  "direction": "up",
+  "source": "Autocar Professional",
+  "url": "https://www.autocarpro.in/news/ashok-leyland-partners-mobilane-network-to-expand-electric-truck-charging-infrastructure-136465",
+  "sources": "Autocar Professional"
+ },
+ {
+  "id": "n366",
+  "date": "2026-12-09",
+  "day": "9 Dec",
+  "headline": "CATL and EVE pitch standard heavy-truck battery packs: CATL's modular TECTRANS II claims 170 Wh/kg, about 0.6 t more payload, up to 1,000 km and 12 years or 1.5 million km of life; EVE shows a 641 kWh underfloor truck pack and an AI-based BMS",
+  "seg": "CVs",
+  "so": "Chinese cell makers now sell ready-made modular truck packs with long warranties: truck makers can buy rather than design heavy e-truck packs.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Packs & BMS",
+  "effect": "Modular truck packs",
+  "direction": "down",
+  "source": "Battery Technology",
+  "url": "https://www.batterytechonline.com/automotive-mobility/new-modular-ai-driven-heavy-truck-batteries-boost-fleet-uptime-and-payload-gains",
+  "sources": "Battery Technology"
+ },
+ {
+  "id": "n367",
+  "date": "2026-12-08",
+  "day": "8 Dec",
+  "headline": "Adani Green's operating battery storage at Khavda, Gujarat, reaches 10.14 GWh, up from 6.63 GWh in September (3.51 GWh in commercial operation); the company says this is nearly half of India's grid battery storage and targets 50 GWh by 2030",
+  "seg": "BESS",
+  "so": "One Indian developer added about 3.5 GWh in under three months: Indian grid storage is now being built at multi-GWh pace, pulling in storage cells.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "Storage build-out",
+  "direction": "up",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/adani-greens-battery-storage-capacity-khavda-reaches-10-14-gwh",
+  "sources": "Mercom India"
+ },
+ {
+  "id": "n368",
+  "date": "2026-12-09",
+  "day": "9 Dec",
+  "headline": "InfoLink: China storage prices hold for a second week as year-end demand weakens: 314 Ah cells stay at about $44.9/kWh and 4-hour AC systems at about $70/kWh; a Hebei 200 MW / 800 MWh equipment tender is led by a bid of about $63/kWh",
+  "seg": "BESS",
+  "so": "Storage cell and system prices are flat into year-end with no new round of cuts: little change expected in storage system quotes for early 2027.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "Energy storage",
+  "effect": "Prices flat",
+  "direction": "flat",
+  "source": "InfoLink",
+  "url": "https://infolink-group.com/energy-article/ess-spot-price-20261209",
+  "sources": "InfoLink"
+ },
+ {
+  "id": "n369",
+  "date": "2026-12-09",
+  "day": "9 Dec",
+  "headline": "Lithium carbonate steadies: SMM's battery-grade spot is flat on the day at about $12,990/t on 9 Dec, while Guangzhou's most-traded contract closes 1.3% higher at about $12,810/t on lower open interest",
+  "seg": "Batteries",
+  "so": "Lithium has stopped falling for now but shows no clear rebound: cell material costs stay near this month's lows.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "Lithium & materials",
+  "effect": "Lithium steady",
+  "direction": "flat",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/VR4KNIIJ5W4RRS2FZDYPRG5QOCHA3BASZ4AX5WQ-smm-lithium-carbonate-daily-review-on-december-9-spot-lithium-carbonate-prices-held-steady-while-futures-opened-lower-moved-higher-and-closed-up-on-reduced-open-interest",
+  "sources": "SMM"
+ },
+ {
+  "id": "n370",
+  "date": "2026-12-09",
+  "day": "9 Dec",
+  "headline": "Indonesia opens a $670 million, 6.9 GWh-a-year EV battery cell plant in Karawang, West Java, built with CATL, and breaks ground on two battery materials projects worth $2.34 billion due in 2028",
+  "seg": "Batteries",
+  "so": "CATL's first cell plant in Indonesia starts up: more cell capacity outside China, close to nickel and to Asian EV markets.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Cell makers & competitors",
+  "effect": "New cell plant",
+  "direction": "down",
+  "source": "Reuters via China-Global South Project",
+  "url": "https://chinaglobalsouth.com/2026/12/09/indonesia-catl-ev-battery-plant",
+  "sources": "Reuters via China-Global South Project",
+  "risk": [
+   {
+    "m": "cell_ev",
+    "k": "supply",
+    "s": -1
+   }
+  ]
+ },
+ {
+  "id": "n371",
+  "date": "2026-12-09",
+  "day": "9 Dec",
+  "headline": "EVE Energy unveils a racing cell it says charges and discharges at over 100C (a full charge in about 36 seconds), with electrodes 60% thinner than usual high-power cells; materials not disclosed and claims not independently tested",
+  "seg": "Batteries",
+  "so": "A Chinese cell maker shows extreme fast-charge cell design: a niche racing product far from bus, truck or storage use.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "R&D & new products",
+  "effect": "Fast-charge cell",
+  "direction": "flat",
+  "source": "CarNewsChina",
+  "url": "https://carnewschina.com/2026/12/09/bmw-supplier-eve-energy-reveals-the-impossible-100c-battery-that-can-be-fully-charged-in-36-seconds/",
+  "sources": "CarNewsChina"
+ },
+ {
   "id": "n360",
   "date": "2026-12-08",
   "day": "8 Dec",
@@ -1723,31 +1889,6 @@
   "url2": "https://electricalmirror.net/lt-wins-%E2%82%B91000-2500-crore-order-for-300-mw-900-mwh-battery-energy-storage-project-in-gujarat/"
  },
  {
-  "id": "n297",
-  "date": "2026-11-25",
-  "day": "25 Nov",
-  "headline": "Italy's second MACSE storage auction awards all 16 GWh on offer (16 projects for 2029 delivery) at a weighted average of €11,382 per MWh-year, about 12% below the first auction; Enel wins 7.3 GWh and about 43 GWh was bid",
-  "seg": "BESS",
-  "so": "Storage capacity auctions keep clearing lower as bidders crowd in: falling system prices are passing straight into auction results.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "cost",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "Energy storage",
-  "effect": "Cheaper storage auction",
-  "direction": "down",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/11/25/italy-awards-16-gwh-of-battery-storage-in-second-auction/",
-  "sources": "ESS News"
- },
- {
   "id": "n298",
   "date": "2026-11-25",
   "day": "25 Nov",
@@ -1778,27 +1919,6 @@
     "s": -1
    }
   ]
- },
- {
-  "id": "n299",
-  "date": "2026-11-25",
-  "day": "25 Nov",
-  "headline": "LG Energy Solution is reportedly preparing eight lines for prismatic lithium-manganese-rich (LMR) cells at Ultium Cells in Spring Hill, Tennessee, for mass production from 2028 (industry sources; not confirmed by LGES)",
-  "seg": "Batteries",
-  "so": "Korean makers push manganese-rich cells as a cheaper rival to nickel cells in the United States: a new chemistry to watch beside LFP from 2028.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 1,
-  "category": "R&D & new products",
-  "effect": "LMR cell lines",
-  "direction": "flat",
-  "source": "Battery-News.de",
-  "url": "https://battery-news.de/2026/11/25/lg-energy-solution-bereitet-offenbar-produktionslinien-fuer-lmr-batterien-vor",
-  "sources": "Battery-News.de"
  },
  {
   "id": "n278",
@@ -3258,101 +3378,6 @@
   "source": "CnEVPost (Bloomberg report)",
   "url": "https://cnevpost.com/2026/11/10/catl-swap-network-help-sodium-ion-adoption",
   "sources": "CnEVPost · Bloomberg"
- },
- {
-  "id": "n200",
-  "date": "2026-11-09",
-  "day": "9 Nov",
-  "headline": "Tinci Materials signs a long-term deal to supply EVE Energy with about 450,000 t of electrolyte (±20%) in 2027–2029, prices set by later orders; CATL also signs a strategic cooperation agreement with aluminium group Chinalco",
-  "seg": "Batteries",
-  "so": "A top cell maker locks in electrolyte for three years: big buyers securing materials ahead of a strong storage cell build-out.",
-  "impact": [
-   {
-    "k": "supply",
-    "s": 1
-   },
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "Lithium & materials",
-  "effect": "Electrolyte locked in",
-  "direction": "flat",
-  "source": "EnergyTrend",
-  "url": "https://www.energytrend.com/news/20261109-52477.html",
-  "sources": "EnergyTrend"
- },
- {
-  "id": "n191",
-  "date": "2026-11-09",
-  "day": "9 Nov",
-  "headline": "China extends its pause on export controls for lithium batteries, LFP cathode and artificial graphite anode (2025 Announcement No. 58) and five related notices from 11 Nov 2026 to 10 Jan 2027, in step with the US–China trade truce",
-  "seg": "Batteries",
-  "so": "Cell, cathode and graphite imports from China stay licence-free for two more months, but the risk returns on 10 Jan 2027.",
-  "impact": [
-   {
-    "k": "supply",
-    "s": 1
-   },
-   {
-    "k": "policy",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "Regulation & trade",
-  "effect": "Pause extended",
-  "direction": "down",
-  "source": "Sina (MOFCOM/GAC notice)",
-  "url": "https://k.sina.cn/article_5953740931_162dee083067044xc4.html",
-  "source2": "The Star (Reuters)",
-  "url2": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/09/china-extends-suspension-of-rare-earth-export-controls-until-january",
-  "sources": "Sina · The Star (Reuters)",
-  "alert": true,
-  "alert_reason": "China export pause extended",
-  "short": "China extends battery and graphite export-control pause to 10 Jan 2027",
-  "risk": [
-   {
-    "m": "graphite",
-    "k": "supply",
-    "s": -2
-   },
-   {
-    "m": "cathode",
-    "k": "supply",
-    "s": -1
-   }
-  ]
- },
- {
-  "id": "n192",
-  "date": "2026-11-09",
-  "day": "9 Nov",
-  "headline": "Olectra plans a new generation of more localised electric buses for India and export in January–March 2027; its order book tops 8,000 buses, and it delivered 401 vehicles in July–September (+7%) with revenue up 5% to ₹687 crore",
-  "seg": "CVs",
-  "so": "India's largest e-bus order book gets a new model range by early 2027: more competition and battery demand in Indian e-buses.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "E-buses & e-trucks",
-  "effect": "New bus range",
-  "direction": "up",
-  "source": "Autocar Professional",
-  "url": "https://www.autocarpro.in/news/olectra-to-launch-new-generation-electric-buses-in-q4-fy27-md-mahesh-babu-confirms-135833",
-  "sources": "Autocar Professional",
-  "alert": true,
-  "alert_reason": "Competitor e-bus launch",
-  "short": "Olectra to launch new-generation e-buses by March 2027"
  },
  {
   "id": "n176",

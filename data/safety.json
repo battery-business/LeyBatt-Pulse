@@ -2,6 +2,21 @@
  "about": "Battery fires and recalls in electric buses, trucks and storage systems: what happened, the stated cause and any lesson published. Causes are as reported; many investigations are still open.",
  "rows": [
   {
+   "id": "f-tgsrtc-karimnagar",
+   "date": "2026-06-21",
+   "kind": "E-bus fire",
+   "place": "Karimnagar–Hyderabad route, Telangana",
+   "country": "India",
+   "operator": "TGSRTC",
+   "what": "Electric bus caught fire mid-journey; the driver stopped and all 39 passengers were evacuated unhurt; reports differ on whether the bus was fully or partly burnt",
+   "cause": "Not determined (under investigation; battery, electrical or other technical fault to be checked)",
+   "lesson": null,
+   "source": "The Daily Pioneer",
+   "url": "https://dailypioneer.com/india/tgsrtc-electric-bus-catches-fire-on-karimnagar-hyderabad-route-all-39-passengers-safe",
+   "source2": "Asianet Newsable (ANI)",
+   "url2": "https://newsable.asianetnews.com/india/tgsrtc-electric-bus-catches-fire-in-telangana-all-39-passengers-safe-articleshow-lpfiwr0"
+  },
+  {
    "id": "f-msrtc-pune",
    "date": "2026-10-26",
    "kind": "E-bus fire",

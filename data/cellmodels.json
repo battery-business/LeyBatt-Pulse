@@ -2,6 +2,21 @@
  "about": "New cells announced, launched or bid by makers: what they are, how big, what they claim and when they reach production. Each row links to its source.",
  "rows": [
   {
+   "id": "c-eve-100c-racing",
+   "date": "2026-12-09",
+   "maker": "EVE Energy",
+   "cell": "100C racing cell",
+   "chemistry": null,
+   "format": null,
+   "size": null,
+   "spec": "Charge and discharge above 100C as claimed (full charge in about 36 seconds); electrodes 60% thinner than mainstream high-power cells; upper operating temperature raised by 40°C; not independently tested",
+   "use": "Motorsport",
+   "stage": "Products launched",
+   "when": null,
+   "source": "CarNewsChina",
+   "url": "https://carnewschina.com/2026/12/09/bmw-supplier-eve-energy-reveals-the-impossible-100c-battery-that-can-be-fully-charged-in-36-seconds/"
+  },
+  {
    "id": "c-calb-587",
    "date": "2026-05-12",
    "maker": "CALB",

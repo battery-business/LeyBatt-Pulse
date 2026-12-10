@@ -214,5 +214,14 @@
   "source": "InfoLink weekly",
   "url": "https://infolink-group.com/spot-price-energy-storage",
   "note": "314 Ah cell down about 0.7% vs 25 Nov as weak lithium adds to price pressure on storage cells; systems flat"
+ },
+ {
+  "date": "2026-12-09",
+  "usd_kwh": 44.9,
+  "lo": 41.6,
+  "hi": 48.2,
+  "source": "InfoLink weekly",
+  "url": "https://infolink-group.com/spot-price-energy-storage",
+  "note": "314 Ah cell unchanged vs 2 Dec as year-end demand weakens; no new round of broad cell price cuts; systems flat"
  }
 ]

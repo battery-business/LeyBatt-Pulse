@@ -304,5 +304,23 @@
   "url": "https://infolink-group.com/spot-price-energy-storage",
   "source2": "InfoLink weekly article",
   "url2": "https://infolink-group.com/energy-article/ess-spot-price-20261202"
+ },
+ {
+  "date": "2026-12-09",
+  "lithium_usd_t": 12840,
+  "cell314": 44.9,
+  "cell314_lo": 41.6,
+  "cell314_hi": 48.2,
+  "cell100": 50.2,
+  "cell280": 44.9,
+  "dc_2h": 63.4,
+  "ac_1h": 110.9,
+  "ac_2h": 76.6,
+  "ac_4h": 70.0,
+  "note": "Year-end demand outlook weakens; lithium stays range-bound and cell and system prices are unchanged vs 2 Dec",
+  "source": "InfoLink weekly",
+  "url": "https://infolink-group.com/spot-price-energy-storage",
+  "source2": "InfoLink weekly article",
+  "url2": "https://infolink-group.com/energy-article/ess-spot-price-20261209"
  }
 ]

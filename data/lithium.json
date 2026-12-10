@@ -670,5 +670,29 @@
   "source": "Trading Economics",
   "url": "https://tradingeconomics.com/commodity/lithium",
   "note": "Trading Economics lithium carbonate about $12,990 on 8 Dec, up 0.6% vs 7 Dec"
+ },
+ {
+  "date": "2026-12-09",
+  "series": "Spot",
+  "usd_t": 12840,
+  "source": "InfoLink weekly",
+  "url": "https://infolink-group.com/spot-price-energy-storage",
+  "note": "InfoLink battery-grade spot average about $12,840 on 9 Dec, unchanged vs 2 Dec"
+ },
+ {
+  "date": "2026-12-09",
+  "series": "Futures",
+  "usd_t": 12810,
+  "source": "SMM daily review (GFEX most-traded contract LC2701)",
+  "url": "https://news.metal.com/newscontent/VR4KNIIJ5W4RRS2FZDYPRG5QOCHA3BASZ4AX5WQ-smm-lithium-carbonate-daily-review-on-december-9-spot-lithium-carbonate-prices-held-steady-while-futures-opened-lower-moved-higher-and-closed-up-on-reduced-open-interest",
+  "note": "GFEX most-traded LC2701 closed about $12,810 on 9 Dec, up 1.27% vs the previous close; +1.0% vs 7 Dec"
+ },
+ {
+  "date": "2026-12-09",
+  "series": "Spot",
+  "usd_t": 12990,
+  "source": "SMM daily review",
+  "url": "https://news.metal.com/newscontent/VR4KNIIJ5W4RRS2FZDYPRG5QOCHA3BASZ4AX5WQ-smm-lithium-carbonate-daily-review-on-december-9-spot-lithium-carbonate-prices-held-steady-while-futures-opened-lower-moved-higher-and-closed-up-on-reduced-open-interest",
+  "note": "SMM battery-grade spot averaged about $12,990 on 9 Dec (range $12,780–$13,210), flat on the previous trading day; +0.6% vs 7 Dec"
  }
 ]

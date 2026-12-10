@@ -3,13 +3,13 @@
   "id": "lithium",
   "layer": "Raw material",
   "label": "Lithium carbonate futures",
-  "price": "$12,680",
+  "price": "$12,810",
   "unit": "per tonne",
-  "asof": "7 Dec",
-  "move": "−4.0% vs 3 Dec",
-  "direction": "down",
-  "source": "SMM via Wisevoter (GFEX most-traded contract LC2701)",
-  "url": "https://wisevoter.com/world/2026/12/07/lithium-carbonate-spot-prices-fall"
+  "asof": "9 Dec",
+  "move": "+1.0% vs 7 Dec",
+  "direction": "up",
+  "source": "SMM daily review (GFEX most-traded contract LC2701)",
+  "url": "https://news.metal.com/newscontent/VR4KNIIJ5W4RRS2FZDYPRG5QOCHA3BASZ4AX5WQ-smm-lithium-carbonate-daily-review-on-december-9-spot-lithium-carbonate-prices-held-steady-while-futures-opened-lower-moved-higher-and-closed-up-on-reduced-open-interest"
  },
  {
   "id": "cathode",
@@ -29,9 +29,9 @@
   "label": "314 Ah LFP storage cell",
   "price": "$44.9",
   "unit": "per kWh",
-  "asof": "2 Dec",
-  "move": "−0.7% vs 25 Nov",
-  "direction": "down",
+  "asof": "9 Dec",
+  "move": "0.0% vs 2 Dec",
+  "direction": "flat",
   "source": "InfoLink",
   "url": "https://infolink-group.com/spot-price-energy-storage"
  },

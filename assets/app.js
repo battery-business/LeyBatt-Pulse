@@ -622,7 +622,7 @@
       const words = String(r.short || r.title).toLowerCase().match(/[a-z]{5,}/g) || [];
       const twin = evs.find((e) => e.date === r.date && !e.affects && words.some((w) => String(e.what || '').toLowerCase().includes(w)));
       if (twin) twin.affects = r.affects; // same change already listed as a date: keep one entry
-      else rules.push({ date: r.date, what: r.short || r.title, kind: 'Rule change', source: r.source, url: r.url, affects: r.affects });
+      else rules.push({ date: r.date, precision: r.precision, what: r.short || r.title, kind: 'Rule change', source: r.source, url: r.url, affects: r.affects });
     });
     let all = [...evs, ...rules];
     if (step) {
@@ -687,11 +687,11 @@
     const ahead = (D.regulations || []).filter((r) => +parse(r.date) >= today).sort((a, b) => d3.ascending(a.date, b.date)).slice(0, 3);
     if (!ahead.length) { ul.appendChild(el('li', 'empty', 'No dated rule changes ahead.')); return; }
     ahead.forEach((r) => {
-      const d = parse(r.date); const days = Math.round((+d - today) / 864e5);
+      const d = parse(r.date); const days = Math.round((+d - today) / 864e5); const mo = r.precision === 'month';
       const li = el('li'); li.style.setProperty('--sc', css(STATUS_COL[r.status] || '--slate'));
-      const db = el('div', 'dbox'); db.append(el('b', null, d3.utcFormat('%-d %b')(d)), el('span', null, d3.utcFormat('%Y')(d)));
+      const db = el('div', 'dbox'); db.append(el('b', null, d3.utcFormat(mo ? '%b' : '%-d %b')(d)), el('span', null, d3.utcFormat('%Y')(d)));
       const body = el('div');
-      body.append(el('div', 'rn-when' + (days <= 30 ? ' soon' : ''), days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days < 60 ? `In ${days} days` : `In about ${Math.round(days / 30)} months`), el('div', 'rn-title', r.short || r.title), el('div', 'rn-meta', `${r.region} · ${r.status}`));
+      body.append(el('div', 'rn-when' + ((mo ? monthsAway(d, today) === 'This month' : days <= 30) ? ' soon' : ''), mo ? monthsAway(d, today) : days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days < 60 ? `In ${days} days` : `In about ${Math.round(days / 30)} months`), el('div', 'rn-title', r.short || r.title), el('div', 'rn-meta', `${r.region} · ${r.status}`));
       if (isNewRule(r.id)) body.firstChild.appendChild(newTag('New or changed since your last visit'));
       const b = el('button', 'rn'); b.type = 'button'; b.append(db, body);
       b.addEventListener('click', () => { RULES.all = true; go('rules'); const card = document.getElementById('rule-' + r.id); if (card) { card.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' }); card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1600); } });
@@ -2195,12 +2195,12 @@
     const ahead = all.filter((r) => +parse(r.date) >= today).sort((a, b) => d3.ascending(a.date, b.date));
     if (!ahead.length) next.appendChild(el('li', 'empty', 'No dated rule changes ahead.'));
     ahead.forEach((r) => {
-      const d = parse(r.date); const days = Math.round((+d - today) / 864e5);
+      const d = parse(r.date); const days = Math.round((+d - today) / 864e5); const mo = r.precision === 'month';
       const li = el('li'); li.style.setProperty('--sc', css(STATUS_COL[r.status] || '--slate'));
-      const db = el('div', 'dbox'); db.append(el('b', null, d3.utcFormat('%-d %b')(d)), el('span', null, d3.utcFormat('%Y')(d)));
+      const db = el('div', 'dbox'); db.append(el('b', null, d3.utcFormat(mo ? '%b' : '%-d %b')(d)), el('span', null, d3.utcFormat('%Y')(d)));
       const body = el('div', 'rn-body');
       const meta = el('div', 'rn-meta'); meta.append(document.createTextNode(r.region + ' '), el('span', 'rule-status', r.status));
-      body.append(el('div', 'rn-when' + (days <= 30 ? ' soon' : ''), days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days < 60 ? `In ${days} days` : `In about ${Math.round(days / 30)} months`), el('div', 'rn-title', r.short || r.title), meta);
+      body.append(el('div', 'rn-when' + ((mo ? monthsAway(d, today) === 'This month' : days <= 30) ? ' soon' : ''), mo ? monthsAway(d, today) : days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days < 60 ? `In ${days} days` : `In about ${Math.round(days / 30)} months`), el('div', 'rn-title', r.short || r.title), meta);
       const b = el('button', 'rn'); b.type = 'button'; b.append(db, body);
       b.addEventListener('click', () => { if (!document.getElementById('rule-' + r.id)) { RULES.all = true; renderRules(); } const card = document.getElementById('rule-' + r.id); if (card) { card.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' }); card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1600); } });
       li.appendChild(b); next.appendChild(li);
@@ -3707,7 +3707,7 @@
     rs.slice(0, 8).forEach((r) => {
       const days = Math.round((+parse(r.date) - today) / 864e5);
       const li = el('li'); const a = el('a'); a.href = '#rules?rule=' + r.id;
-      const top = el('span', 'tr-top'); top.append(el('span', 'rule-status', r.status), el('span', 'tr-when' + (days >= 0 && days <= 60 ? ' soon' : ''), days > 0 && days <= 120 ? `${r.date_label || dshort(r.date)} · in ${days} days` : (r.date_label || dshort(r.date))));
+      const top = el('span', 'tr-top'); top.append(el('span', 'rule-status', r.status), el('span', 'tr-when' + (days >= 0 && days <= 60 ? ' soon' : ''), days > 0 && days <= 120 && r.precision !== 'month' ? `${r.date_label || dshort(r.date)} · in ${days} days` : (r.date_label || dshort(r.date))));
       a.append(top, el('b', null, r.title), el('span', 'tr-so', r.so || r.impact)); li.appendChild(a); ul.appendChild(li);
     });
     return Math.min(8, rs.length);

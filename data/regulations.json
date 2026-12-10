@@ -427,7 +427,8 @@
   "area": "Export controls & tax",
   "status": "Starts later",
   "date": "2027-01-01",
-  "date_label": "From 1 Jan 2027",
+  "date_label": "From January 2027 (day not announced)",
+  "precision": "month",
   "what": "Zimbabwe plans to ban exports of lithium concentrate from January 2027 to push miners to refine locally (Bloomberg headline, 9 Oct). On 20 Nov it changed the export tax: concentrate is now taxed on the value of the lithium sulphate it could yield, sulphate exports stay tax-free, and large miners must source 15% of inputs locally; the ban date is still unconfirmed and miners want July 2027.",
   "impact": "Could tighten lithium raw-material supply to Chinese refiners for a while, supporting lithium prices.",
   "effects": [

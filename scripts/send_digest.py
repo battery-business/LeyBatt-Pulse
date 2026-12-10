@@ -442,10 +442,15 @@ def build(today):
     rules_html = ""
     for i, r in enumerate(rules_up):
         rd = d(r["date"]); n_days = (rd - today).days
-        when = "Today" if n_days == 0 else "Tomorrow" if n_days == 1 else f"In {n_days} days" if n_days < 60 else f"In about {round(n_days / 30)} months"
+        if r.get("precision") == "month":   # only the month is known: count calendar months, show the month
+            k = (rd.year - today.year) * 12 + rd.month - today.month
+            when = "This month" if k <= 0 else "Next month" if k == 1 else f"In {k} months"
+            n_days = 31 if k > 0 else 0
+        else:
+            when = "Today" if n_days == 0 else "Tomorrow" if n_days == 1 else f"In {n_days} days" if n_days < 60 else f"In about {round(n_days / 30)} months"
         c = STC.get(r.get("status"), "#5f6e86")
         bt = "" if i == 0 else f"border-top:1px solid {LINE};"
-        rlab = f"{rd.day} {rd.strftime('%b')}"
+        rlab = rd.strftime('%b') if r.get("precision") == "month" else f"{rd.day} {rd.strftime('%b')}"
         rules_html += (f'<tr><td style="padding:0 24px" class="px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
                        f'<td width="68" valign="top" style="padding:12px 0;{bt}">{datebox(rlab, str(rd.year))}</td>'
                        f'<td valign="top" style="padding:12px 0 12px 14px;{bt}">'
@@ -551,6 +556,8 @@ def build(today):
   <td valign="middle" align="right"><span style="display:inline-block;background:{SOFT};color:{INK};font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap">{E(date_label)}</span></td>
  </tr></table></td></tr>
 <tr><td style="padding:0;font-size:0;line-height:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>{strip}</tr></table></td></tr>
+<tr><td align="center" style="padding:18px 24px 2px" class="px"><a href="{SITE}" style="display:inline-block;background:{ACCENT};color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px">Open LeyBatt Pulse ›</a>
+ <div style="font-size:12px;color:{MUTED};margin-top:7px">Charts, the full value chain, all news and the cost calculator</div></td></tr>
 {section("Key prices", "Latest reading, change on about a week earlier, and the base-scenario outlook.")}
 {alert_html}
 <tr><td style="padding:0 18px" class="px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{ktile_rows}</table></td></tr>

@@ -16,7 +16,7 @@
     tab: 'overview',
     range: { lithium: 1827, cell: 0, sysweekly: 0, chain: 1827, metals: 1827, outlook: 0 },
     hidden: { lithium: new Set(), sys: new Set() },
-    news: { q: '', cat: '', effect: '' },
+    news: { q: '', cat: '', effect: '', old: false },
     sub: 'all',
     raw: { q: '', key: null, dir: 1, stage: '' },
     gapFrom: '2026-04-20',
@@ -256,7 +256,7 @@
     });
   }
   function normalizeData() {
-    if (Array.isArray(D.news)) { const cut = isoDay(new Date(Date.now() - 14 * 864e5)); D.news = D.news.filter((n) => (n.weight || 1) > 1 || n.date >= cut); }
+    if (Array.isArray(D.news)) { const cut = isoDay(new Date(Date.now() - 14 * 864e5)); D.newsHidden = D.news.filter((n) => !((n.weight || 1) > 1 || n.date >= cut)); D.news = D.news.filter((n) => (n.weight || 1) > 1 || n.date >= cut); }
     const L = D.latest || (D.latest = []); const byId = Object.fromEntries(L.map((r) => [r.id, r]));
     const apply = (r, m, price, keepSource) => { if (!r || !m) return; r.move = m.move; r.direction = m.direction; r.date = isoDay(m.last.d); r.asof = shortDay(m.last.d); if (price) r.price = price(m.last.v); if (m.last.source && !keepSource) r.source = m.last.source; if (m.last.url) r.url = m.last.url; };
     // lithium: Guangzhou futures (most-traded contract), the same basis as the forecast
@@ -1316,6 +1316,19 @@
   }
 
   const sortedNews = () => [...(D.news || [])].sort((a, b) => d3.descending(a.date, b.date) || d3.descending(a.id, b.id));
+  // older stories: the archive (stories moved out of the feed after 14 or 30 days) plus low-impact stories the feed hides
+  let ARCH_P = null;
+  function loadArchive() {
+    if (!ARCH_P) ARCH_P = fetch('data/news_archive.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((j) => {
+      const have = new Set((D.news || []).map((n) => n.url)); const seen = new Set();
+      D.newsArchive = [...(D.newsHidden || []), ...(Array.isArray(j) ? j : [])].filter((n) => n && n.url && !have.has(n.url) && !seen.has(n.url) && seen.add(n.url));
+      if (window.LBPsearch && window.LBPsearch.reset) window.LBPsearch.reset();
+      return D.newsArchive;
+    });
+    return ARCH_P;
+  }
+  const olderNews = () => [...(D.newsArchive || D.newsHidden || [])].sort((a, b) => d3.descending(a.date, b.date) || d3.descending(a.id, b.id));
+  const addedOn = (n) => n.added || n.date; // the day a story reached the site (older stories: their own date)
   // ---------- what it means, by segment ----------
   // news, dates and rules carry "seg" (EVs | Batteries | BESS), "so" (one plain line on what it means for that segment),
   // "impact" [{k: cost|demand|competition|supply|policy, s: 1 / -1 / 0}] and "weight" (3 = high, 2 = relevant, 1 = background)
@@ -1367,7 +1380,10 @@
     return li;
   }
   function renderNews() {
-    const all = sortedNews();
+    const cur = sortedNews(); const all = S.news.old ? olderNews() : cur;
+    $$('#news-span button').forEach((b) => { b.setAttribute('aria-pressed', String((b.dataset.v === 'old') === S.news.old));
+      if (!b.dataset.ready) { b.dataset.ready = '1'; b.addEventListener('click', () => { S.news.old = b.dataset.v === 'old'; S.news.cat = ''; S.news.key = null; if (S.news.old && !D.newsArchive) { $('#news-status').textContent = 'Loading older stories…'; loadArchive().then(() => renderNews()); } renderNews(); }); } });
+    const ob = $('#news-span button[data-v="old"]'); if (ob) ob.textContent = D.newsArchive ? `Older stories (${D.newsArchive.length})` : 'Older stories';
     const cats = [...new Set(all.map((n) => n.category || 'News'))].sort((a, b) => all.filter((x) => x.category === b).length - all.filter((x) => x.category === a).length);
     const chips = $('#news-cats'); chips.replaceChildren();
     [['', 'All'], ...cats.map((c) => [c, c])].forEach(([val, lab]) => {
@@ -1383,9 +1399,10 @@
     const key = [S.news.cat, S.news.effect, q].join('|'); if (S.news.key !== key) { S.news.key = key; S.news.shown = 20; }
     const ist = new Date(Date.now() + 5.5 * 36e5); const todayISO = ist.toISOString().slice(0, 10);
     const yISO = new Date(+ist - 864e5).toISOString().slice(0, 10);
-    const recent = all.filter((n) => n.date >= yISO).length;
+    const recent = cur.filter((n) => addedOn(n) >= yISO).length;
     S.news.recent = recent;
-    $('#news-status').textContent = (list.length === all.length ? `${all.length} stories, newest first; within each day, the most important first.` : `${list.length} of ${all.length} stories match.`);
+    $('#news-status').textContent = S.news.old ? (list.length === all.length ? `${all.length} older stories, moved out of the main feed after 14 days (low impact) or 30 days; newest first.` : `${list.length} of ${all.length} older stories match.`)
+      : (list.length === all.length ? `${all.length} stories, newest first; within each day, the most important first.` : `${list.length} of ${all.length} stories match.`);
     const ul = $('#news-list'); ul.replaceChildren();
     if (!list.length) ul.appendChild(el('li', 'empty', 'No stories match. Clear the search or pick another topic.'));
     let lastDay = null;
@@ -1400,13 +1417,13 @@
     const more = $('#news-more'); const left = list.length - S.news.shown;
     more.hidden = left <= 0; more.textContent = `Show ${Math.min(20, left)} more (${left} left)`;
     if (!more.dataset.ready) { more.dataset.ready = '1'; more.addEventListener('click', () => { S.news.shown += 20; renderNews(); }); }
-    newsSide(all, list);
+    newsSide(cur, list);
   }
   // sidebar: this week at a glance, alerts, topics, dates ahead (all from the stories and dates already on the site)
   function newsSide(all) {
     const box = $('#news-side'); if (!box) return; box.replaceChildren();
     const ist = new Date(Date.now() + 5.5 * 36e5); const wk = new Date(+ist - 7 * 864e5).toISOString().slice(0, 10);
-    const week = all.filter((n) => n.date >= wk);
+    const week = all.filter((n) => addedOn(n) >= wk);
     const card = (title, sub) => { const c = el('section', 'ns-card'); c.appendChild(el('h2', null, title)); if (sub) c.appendChild(el('p', 'sub', sub)); box.appendChild(c); return c; };
     // 1. this week
     const c1 = card('This week', `${week.length} stories in the last 7 days, ${week.filter((n) => n.weight >= 3).length} of them high impact`);
@@ -4113,9 +4130,11 @@
     const flash = (id) => setTimeout(() => { const t = document.getElementById(id); if (!t) return; t.scrollIntoView({ behavior: 'auto', block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1800); }, 60);
     const sid = q.get('story');
     if (sid && S.tab === 'news') {
-      Object.assign(S.news, { q: '', cat: '', effect: '' }); const ns = $('#news-search'); if (ns) ns.value = ''; const ne = $('#news-effect'); if (ne) ne.value = '';
-      renderNews(); const i = sortedNews().findIndex((n) => n.id === sid); if (i >= S.news.shown) { S.news.shown = i + 1; renderNews(); }
-      flash('story-' + sid); setTimeout(() => openBrief(document.getElementById('story-' + sid)), 80);
+      Object.assign(S.news, { q: '', cat: '', effect: '', old: false }); const ns = $('#news-search'); if (ns) ns.value = ''; const ne = $('#news-effect'); if (ne) ne.value = '';
+      const show = () => { renderNews(); if (!document.getElementById('story-' + sid)) { S.news.shown = 1e4; renderNews(); }
+        flash('story-' + sid); setTimeout(() => openBrief(document.getElementById('story-' + sid)), 80); };
+      if ((D.news || []).some((n) => n.id === sid)) show();
+      else loadArchive().then(() => { S.news.old = (D.newsArchive || []).some((n) => n.id === sid); S.news.key = null; show(); });
     }
     if (S.tab === 'stocks') renderStocks(); // #stocks?co=catl opens one company
     const rid = q.get('rule');
@@ -4176,6 +4195,7 @@
       startFresh();
       // the outlook loads next; pages that show outlook lines redraw quietly when it arrives
       pollLive();
+      setTimeout(() => loadArchive(), 2500);
     });
   // number columns: right-align the heading over a column of right-aligned numbers (all tables, whenever they are drawn)
   function alignNumHeads() {

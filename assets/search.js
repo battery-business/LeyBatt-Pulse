@@ -147,8 +147,8 @@
     (D.events || []).filter((e) => (e.end || e.date) >= today).forEach((e) => add(out, { type: 'date', when: e.date, whenLabel: dShort(e.date), title: e.short || e.what, sub: `${dShort(e.date)}${e.end && e.end !== e.date ? ' – ' + dShort(e.end) : ''}`, keys: `${e.kind || ''} date deadline`, text: e.what,
       go: () => { L.go('overview'); L.focusOn('#ov-coming'); }, src: e.url }));
     // news
-    const news = Array.isArray(D.news) ? D.news : (D.news || {}).items || [];
-    news.forEach((n) => add(out, { type: 'news', title: n.headline, sub: [n.day || dShort(n.date), n.sources || n.source, n.seg ? 'For ' + n.seg : ''].filter(Boolean).join(' · '), keys: `${n.category || ''} ${n.effect || ''}`, text: n.so || '', date: n.date,
+    const news = (Array.isArray(D.news) ? D.news : (D.news || {}).items || []).map((n) => [n, '']).concat((D.newsArchive || []).map((n) => [n, 'Older story']));
+    news.forEach(([n, older]) => add(out, { type: 'news', title: n.headline, sub: [n.day || dShort(n.date), n.sources || n.source, n.seg ? 'For ' + n.seg : '', older].filter(Boolean).join(' · '), keys: `${n.category || ''} ${n.effect || ''}`, text: n.so || '', date: n.date,
       go: () => { location.hash = 'news?story=' + n.id; } }));
     // glossary
     (L.GLOSS || []).forEach(([re, def]) => {
@@ -414,5 +414,6 @@
   });
   // rebuild the index when the data changes (live lithium, late loads)
   setInterval(() => { IDX = null; }, 5 * 60 * 1000);
+  window.LBPsearch = { reset: () => { IDX = null; } }; // the news archive arrives after the first load
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

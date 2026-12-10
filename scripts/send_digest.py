@@ -203,15 +203,17 @@ def build(today):
                 if last[0] >= fresh_from and not out_prev:
                     alerts.append(f"{lv.get('name', k)} {'rose above' if side == 'above' else 'fell below'} {f_(lvl)}{S[k][1]}: now {f_(last[1])} ({day(last[0])})")
 
-    recent = [n for n in news if n.get("date", "") >= (today - dt.timedelta(days=2)).isoformat()]
+    # new = added to the site in the last day (a story published a few days ago but added this morning is still news here)
+    new = lambda n, days: (n.get("added") or n.get("date", "")) >= (today - dt.timedelta(days=days)).isoformat()
+    recent = [n for n in news if new(n, 1) or n.get("date", "") >= (today - dt.timedelta(days=2)).isoformat()]
     cut3 = (today - dt.timedelta(days=3)).isoformat()
-    forus = sorted([n for n in news if n.get("so") and n.get("date", "") >= cut3 and (n.get("weight") or 0) >= 2],
+    forus = sorted([n for n in news if n.get("so") and (n.get("date", "") >= cut3 or new(n, 1)) and (n.get("weight") or 0) >= 2],
                    key=lambda n: (-(n.get("weight") or 0), "".join(chr(255 - ord(c)) for c in n.get("date", ""))))[:4]
     if len(forus) < 3:
         forus = sorted([n for n in news if n.get("so") and (n.get("weight") or 0) >= 2], key=lambda n: n.get("date", ""), reverse=True)[:4]
     # an e-bus or e-truck story always makes the top four when one ran in the last three days
     if forus and not any(n.get("seg") == "CVs" for n in forus):
-        cv = sorted([n for n in news if n.get("so") and n.get("seg") == "CVs" and n.get("date", "") >= cut3], key=lambda n: (-(n.get("weight") or 0), "".join(chr(255 - ord(c)) for c in n.get("date", ""))))
+        cv = sorted([n for n in news if n.get("so") and n.get("seg") == "CVs" and (n.get("date", "") >= cut3 or new(n, 1))], key=lambda n: (-(n.get("weight") or 0), "".join(chr(255 - ord(c)) for c in n.get("date", ""))))
         if cv:
             forus = forus[:3] + [cv[0]] if len(forus) >= 4 else forus + [cv[0]]
     shown_ids = {n["id"] for n in forus}

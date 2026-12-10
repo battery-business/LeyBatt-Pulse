@@ -22,7 +22,8 @@
   "direction": "up",
   "source": "Autocar Professional",
   "url": "https://www.autocarpro.in/news/ashok-leyland-partners-mobilane-network-to-expand-electric-truck-charging-infrastructure-136465",
-  "sources": "Autocar Professional"
+  "sources": "Autocar Professional",
+  "added": "2026-12-10"
  },
  {
   "id": "n366",
@@ -47,7 +48,8 @@
   "direction": "down",
   "source": "Battery Technology",
   "url": "https://www.batterytechonline.com/automotive-mobility/new-modular-ai-driven-heavy-truck-batteries-boost-fleet-uptime-and-payload-gains",
-  "sources": "Battery Technology"
+  "sources": "Battery Technology",
+  "added": "2026-12-10"
  },
  {
   "id": "n367",
@@ -68,7 +70,8 @@
   "direction": "up",
   "source": "Mercom India",
   "url": "https://www.mercomindia.com/adani-greens-battery-storage-capacity-khavda-reaches-10-14-gwh",
-  "sources": "Mercom India"
+  "sources": "Mercom India",
+  "added": "2026-12-10"
  },
  {
   "id": "n368",
@@ -89,7 +92,8 @@
   "direction": "flat",
   "source": "InfoLink",
   "url": "https://infolink-group.com/energy-article/ess-spot-price-20261209",
-  "sources": "InfoLink"
+  "sources": "InfoLink",
+  "added": "2026-12-10"
  },
  {
   "id": "n369",
@@ -110,7 +114,8 @@
   "direction": "flat",
   "source": "SMM",
   "url": "https://news.metal.com/newscontent/VR4KNIIJ5W4RRS2FZDYPRG5QOCHA3BASZ4AX5WQ-smm-lithium-carbonate-daily-review-on-december-9-spot-lithium-carbonate-prices-held-steady-while-futures-opened-lower-moved-higher-and-closed-up-on-reduced-open-interest",
-  "sources": "SMM"
+  "sources": "SMM",
+  "added": "2026-12-10"
  },
  {
   "id": "n370",
@@ -142,7 +147,8 @@
     "k": "supply",
     "s": -1
    }
-  ]
+  ],
+  "added": "2026-12-10"
  },
  {
   "id": "n371",
@@ -163,7 +169,8 @@
   "direction": "flat",
   "source": "CarNewsChina",
   "url": "https://carnewschina.com/2026/12/09/bmw-supplier-eve-energy-reveals-the-impossible-100c-battery-that-can-be-fully-charged-in-36-seconds/",
-  "sources": "CarNewsChina"
+  "sources": "CarNewsChina",
+  "added": "2026-12-10"
  },
  {
   "id": "n360",
@@ -191,7 +198,8 @@
     "k": "supply",
     "s": -1
    }
-  ]
+  ],
+  "added": "2026-12-09"
  },
  {
   "id": "n361",
@@ -216,7 +224,8 @@
   "direction": "up",
   "source": "Mercom India",
   "url": "https://www.mercomindia.com/belding-india-secures-order-for-90-mwh-battery-storage-system-project",
-  "sources": "Mercom India"
+  "sources": "Mercom India",
+  "added": "2026-12-09"
  },
  {
   "id": "n362",
@@ -237,7 +246,8 @@
   "direction": "up",
   "source": "Mercom India",
   "url": "https://www.mercomindia.com/ntpc-green-energy-invites-bids-battery-storage-projects-across-india",
-  "sources": "Mercom India"
+  "sources": "Mercom India",
+  "added": "2026-12-09"
  },
  {
   "id": "n363",
@@ -262,7 +272,8 @@
   "direction": "up",
   "source": "ESS News",
   "url": "https://www.ess-news.com/2026/12/08/philippines-adopts-first-comprehensive-energy-storage-regulations-targeting-65-gwh-by-2030/",
-  "sources": "ESS News"
+  "sources": "ESS News",
+  "added": "2026-12-09"
  },
  {
   "id": "n358",
@@ -283,7 +294,8 @@
   "direction": "up",
   "source": "ESS News",
   "url": "https://www.ess-news.com/2026/12/07/polish-utility-more-than-doubles-storage-target-scales-back-solar/",
-  "sources": "ESS News"
+  "sources": "ESS News",
+  "added": "2026-12-08"
  },
  {
   "id": "n357",
@@ -315,7 +327,8 @@
     "k": "supply",
     "s": -1
    }
-  ]
+  ],
+  "added": "2026-12-08"
  },
  {
   "id": "n355",
@@ -340,7 +353,8 @@
   "direction": "up",
   "source": "EQ Magazine",
   "url": "https://www.eqmagpro.com/himachal-pradesh-to-receive-50-electric-buses-under-pm-ebus-sewa-scheme-strengthening-sustainable-urban-mobility-eq/",
-  "sources": "EQ Magazine"
+  "sources": "EQ Magazine",
+  "added": "2026-12-08"
  },
  {
   "id": "n354",
@@ -365,7 +379,8 @@
   "direction": "down",
   "source": "Mercom India",
   "url": "https://www.mercomindia.com/godawari-secure-%E2%82%B921-75-billion-from-sbi-for-20-gwh-battery-storage-facility",
-  "sources": "Mercom India"
+  "sources": "Mercom India",
+  "added": "2026-12-08"
  },
  {
   "id": "n353",
@@ -399,7 +414,8 @@
     "k": "supply",
     "s": 1
    }
-  ]
+  ],
+  "added": "2026-12-08"
  },
  {
   "id": "n364",
@@ -420,7 +436,8 @@
   "direction": "down",
   "source": "SMM via Wisevoter",
   "url": "https://wisevoter.com/world/2026/12/07/lithium-carbonate-spot-prices-fall",
-  "sources": "SMM"
+  "sources": "SMM",
+  "added": "2026-12-09"
  },
  {
   "id": "n356",
@@ -445,7 +462,8 @@
   "direction": "flat",
   "source": "CnEVPost",
   "url": "https://cnevpost.com/2026/12/06/ev-battery-market-share-ex-china-jan-oct-2026/",
-  "sources": "CnEVPost"
+  "sources": "CnEVPost",
+  "added": "2026-12-08"
  },
  {
   "id": "n351",
@@ -473,7 +491,8 @@
   "sources": "Autocar Professional",
   "alert": true,
   "alert_reason": "Competitor e-bus/LCV push",
-  "short": "Switch plans ₹500 crore and 6–7 new e-bus and e-LCV models in 2027"
+  "short": "Switch plans ₹500 crore and 6–7 new e-bus and e-LCV models in 2027",
+  "added": "2026-12-07"
  },
  {
   "id": "n352",
@@ -496,7 +515,8 @@
   "url": "https://www.energyconnects.com/news/utilities/2026/december/brazil-s-battery-push-won-t-solve-its-excess-renewables-problem/",
   "source2": "S&P Global",
   "url2": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/120326-brazil-contracts-22-gw-in-battery-storage-in-auction-to-curb-renewable-curtailment",
-  "sources": "Bloomberg via Energy Connects · S&P Global"
+  "sources": "Bloomberg via Energy Connects · S&P Global",
+  "added": "2026-12-07"
  },
  {
   "id": "n348",
@@ -517,7 +537,8 @@
   "direction": "up",
   "source": "Business Today",
   "url": "https://www.businesstoday.in/auto/story/indias-cv-retail-sales-grow-14-in-november-as-tata-motors-electric-sales-surge-571352-2026-12-04",
-  "sources": "Business Today"
+  "sources": "Business Today",
+  "added": "2026-12-06"
  },
  {
   "id": "n340",
@@ -542,7 +563,8 @@
   "direction": "up",
   "source": "The Hans India",
   "url": "https://www.thehansindia.com/auto/montra-electric-becomes-the-first-and-fastest-indian-brand-to-roll-out-1000-electric-heavy-duty-trucks-1148480",
-  "sources": "The Hans India"
+  "sources": "The Hans India",
+  "added": "2026-12-05"
  },
  {
   "id": "n341",
@@ -567,7 +589,8 @@
   "direction": "up",
   "source": "ThePrint (PTI)",
   "url": "https://theprint.in/india/delhi-govt-exempts-electric-trucks-from-no-entry-restrictions-for-10-years/3118114/",
-  "sources": "ThePrint (PTI)"
+  "sources": "ThePrint (PTI)",
+  "added": "2026-12-05"
  },
  {
   "id": "n343",
@@ -588,7 +611,8 @@
   "direction": "flat",
   "source": "Mercom India",
   "url": "https://www.mercomindia.com/zetwerk-to-acquire-100-stake-in-battery-storage-manufacturer-ogo-energy",
-  "sources": "Mercom India"
+  "sources": "Mercom India",
+  "added": "2026-12-05"
  },
  {
   "id": "n344",
@@ -613,7 +637,8 @@
   "direction": "up",
   "source": "CnEVPost",
   "url": "https://cnevpost.com/2026/12/04/catl-10-gwh-energy-storage-deal-dutch-return/",
-  "sources": "CnEVPost"
+  "sources": "CnEVPost",
+  "added": "2026-12-05"
  },
  {
   "id": "n346",
@@ -638,7 +663,8 @@
   "direction": "flat",
   "source": "CnEVPost",
   "url": "https://cnevpost.com/2026/12/04/byd-sodium-ion-energy-storage-fire-test/",
-  "sources": "CnEVPost"
+  "sources": "CnEVPost",
+  "added": "2026-12-05"
  },
  {
   "id": "n349",
@@ -663,7 +689,8 @@
   "direction": "down",
   "source": "CnEVPost",
   "url": "https://cnevpost.com/2026/12/03/china-nov-2026-nev-retail-preliminary-cpca/",
-  "sources": "CnEVPost"
+  "sources": "CnEVPost",
+  "added": "2026-12-06"
  },
  {
   "id": "n342",
@@ -688,7 +715,8 @@
   "direction": "up",
   "source": "Mercom India",
   "url": "https://www.mercomindia.com/centers-proposed-rules-aim-to-close-payment-security-gap-for-standalone-bess",
-  "sources": "Mercom India"
+  "sources": "Mercom India",
+  "added": "2026-12-05"
  },
  {
   "id": "n332",
@@ -713,7 +741,8 @@
   "direction": "up",
   "source": "ThePrint (PTI)",
   "url": "https://theprint.in/india/750-electric-buses-to-run-across-8-cities-in-gujarat-under-pm-ebus-sewa-scheme/3116936/",
-  "sources": "ThePrint (PTI)"
+  "sources": "ThePrint (PTI)",
+  "added": "2026-12-04"
  },
  {
   "id": "n337",
@@ -738,7 +767,8 @@
   "direction": "up",
   "source": "EnergyTrend",
   "url": "https://www.energytrend.com/news/20261203-52674.html",
-  "sources": "EnergyTrend"
+  "sources": "EnergyTrend",
+  "added": "2026-12-04"
  },
  {
   "id": "n338",
@@ -767,7 +797,8 @@
   "direction": "flat",
   "source": "Caixin Global",
   "url": "https://www.caixinglobal.com/2026-12-03/in-depth-chinas-battery-expansion-boom-tests-beijings-push-to-curb-overcapacity-102511337.html",
-  "sources": "Caixin Global"
+  "sources": "Caixin Global",
+  "added": "2026-12-04"
  },
  {
   "id": "n339",
@@ -788,7 +819,8 @@
   "direction": "up",
   "source": "SMM",
   "url": "https://news.metal.com/newscontent/5LULQHWQ2WE7VNYHPHO7QPEEPVM56GEHDTWBE4I-lithium-carbonate-prices-surge-47-weekly-driven-by-short-covering-and-stable-production",
-  "sources": "SMM"
+  "sources": "SMM",
+  "added": "2026-12-04"
  },
  {
   "id": "n350",
@@ -813,7 +845,8 @@
   "direction": "flat",
   "source": "Mercom India",
   "url": "https://www.mercomindia.com/kabra-commissions-15-mwh-battery-storage-project-in-rajasthan",
-  "sources": "Mercom India"
+  "sources": "Mercom India",
+  "added": "2026-12-06"
  },
  {
   "id": "n345",
@@ -838,7 +871,8 @@
   "direction": "flat",
   "source": "CnEVPost",
   "url": "https://cnevpost.com/2026/12/02/global-ev-battery-market-share-jan-oct-2026/",
-  "sources": "CnEVPost"
+  "sources": "CnEVPost",
+  "added": "2026-12-05"
  },
  {
   "id": "n347",
@@ -859,7 +893,8 @@
   "direction": "flat",
   "source": "electrive",
   "url": "https://www.electrive.com/2026/12/02/factorial-secures-another-major-partner-for-solid-state-batteries/",
-  "sources": "electrive"
+  "sources": "electrive",
+  "added": "2026-12-05"
  },
  {
   "id": "n334",
@@ -886,7 +921,8 @@
   "url": "https://cnevpost.com/2026/12/02/catl-saic-gm-wuling-battery-swap-deal-1-million-vehicle-ecosystem/",
   "sources": "CnEVPost · electrive",
   "source2": "electrive",
-  "url2": "https://www.electrive.com/2026/12/03/catl-and-saic-gm-wuling-form-battery-swap-partnership/"
+  "url2": "https://www.electrive.com/2026/12/03/catl-and-saic-gm-wuling-form-battery-swap-partnership/",
+  "added": "2026-12-04"
  },
  {
   "id": "n325",
@@ -907,7 +943,8 @@
   "direction": "flat",
   "source": "Sustainable Bus",
   "url": "https://www.sustainable-bus.com/news/battery-cycle-data-battery-ownership/",
-  "sources": "Sustainable Bus"
+  "sources": "Sustainable Bus",
+  "added": "2026-12-03"
  },
  {
   "id": "n331",
@@ -930,7 +967,8 @@
   "url": "https://news.europawire.eu/acea-urges-eu-and-uk-to-resolve-battery-origin-rules-before-electric-vehicle-tariffs-take-effect/2026/12/01/14/22/12/190774/",
   "sources": "EuropaWire · Bloomberg (Bloomberg summary only)",
   "source2": "Bloomberg (Bloomberg summary only)",
-  "url2": "https://www.bloomberg.com/news/articles/2026-12-02/battery-suppliers-warn-against-delay-to-post-brexit-ev-rules"
+  "url2": "https://www.bloomberg.com/news/articles/2026-12-02/battery-suppliers-warn-against-delay-to-post-brexit-ev-rules",
+  "added": "2026-12-03"
  },
  {
   "id": "n359",
@@ -955,7 +993,8 @@
   "direction": "up",
   "source": "Jain Finds (Vahan data)",
   "url": "https://jainfinds.substack.com/p/ev-scoreboard-1-in-diwali-month-indias",
-  "sources": "Jain Finds"
+  "sources": "Jain Finds",
+  "added": "2026-12-09"
  },
  {
   "id": "n333",
@@ -980,7 +1019,8 @@
   "direction": "down",
   "source": "Navarashtra",
   "url": "https://navarashtra.com/maharashtra/wardha-st-department-electric-buses-11-crore-loss-pf-dues-59-employees-sz",
-  "sources": "Navarashtra"
+  "sources": "Navarashtra",
+  "added": "2026-12-04"
  },
  {
   "id": "n335",
@@ -1001,7 +1041,8 @@
   "direction": "flat",
   "source": "Electrek",
   "url": "https://electrek.co/2026/12/01/coming-to-america-first-janus-electric-semi-gets-to-work-in-the-us/",
-  "sources": "Electrek"
+  "sources": "Electrek",
+  "added": "2026-12-04"
  },
  {
   "id": "n336",
@@ -1024,7 +1065,8 @@
   "url": "https://www.mercomindia.com/delhi-regulator-approves-bses-rajdhanis-1400-mwh-peak-power-procurement",
   "sources": "Mercom India · PSU Watch",
   "source2": "PSU Watch",
-  "url2": "https://psuwatch.com/newsupdates/derc-approves-bses-rajdhanis-350-mw-storage-backed-peak-power-deal-with-sjvn-at-rs-674kwh"
+  "url2": "https://psuwatch.com/newsupdates/derc-approves-bses-rajdhanis-350-mw-storage-backed-peak-power-deal-with-sjvn-at-rs-674kwh",
+  "added": "2026-12-04"
  },
  {
   "id": "n324",
@@ -1047,7 +1089,8 @@
   "url": "https://blacklitt.com/insights/ashok-leyland-sales-up-3-domestically-in-november-buses-down-47",
   "sources": "Blacklitt · HDFC Sky · Autocar Professional",
   "source2": "HDFC Sky",
-  "url2": "https://hdfcsky.com/news/tata-motors-reports-18percent-yoy-growth-in-november-2026-commercial-vehicle-sales-to-42028-units"
+  "url2": "https://hdfcsky.com/news/tata-motors-reports-18percent-yoy-growth-in-november-2026-commercial-vehicle-sales-to-42028-units",
+  "added": "2026-12-03"
  },
  {
   "id": "n326",
@@ -1068,7 +1111,8 @@
   "direction": "up",
   "source": "electrive",
   "url": "https://www.electrive.com/2026/12/01/prevost-unveils-battery-electric-coach-for-north-america/",
-  "sources": "electrive"
+  "sources": "electrive",
+  "added": "2026-12-03"
  },
  {
   "id": "n327",
@@ -1089,7 +1133,8 @@
   "direction": "flat",
   "source": "Focus Taiwan",
   "url": "https://focustaiwan.tw/society/202612010021",
-  "sources": "Focus Taiwan"
+  "sources": "Focus Taiwan",
+  "added": "2026-12-03"
  },
  {
   "id": "n329",
@@ -1110,7 +1155,8 @@
   "direction": "flat",
   "source": "ESS News",
   "url": "https://www.ess-news.com/2026/12/01/first-acquisition-by-an-indian-battery-storage-maker-in-downstream-push/",
-  "sources": "ESS News"
+  "sources": "ESS News",
+  "added": "2026-12-03"
  },
  {
   "id": "n330",
@@ -1135,7 +1181,8 @@
   "direction": "up",
   "source": "FinScans",
   "url": "https://finscans.com/news/2026/12/01/panasonic-energy-sues-eve-energy-in-us-itc-and-texas-court",
-  "sources": "FinScans"
+  "sources": "FinScans",
+  "added": "2026-12-03"
  },
  {
   "id": "n313",
@@ -1162,7 +1209,8 @@
   "url": "https://en.sedaily.com/business/2026/12/01/lg-energy-solution-sets-up-china-unit-to-enter-local-ess",
   "sources": "Seoul Economic Daily",
   "source2": "Seoul Economic Daily",
-  "url2": "https://en.sedaily.com/business/2026/11/30/lg-energy-solution-builds-first-ess-battery-base-in-china"
+  "url2": "https://en.sedaily.com/business/2026/11/30/lg-energy-solution-builds-first-ess-battery-base-in-china",
+  "added": "2026-12-01"
  },
  {
   "id": "n316",
@@ -1187,7 +1235,8 @@
   "direction": "up",
   "source": "BloombergNEF",
   "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/",
-  "sources": "BloombergNEF"
+  "sources": "BloombergNEF",
+  "added": "2026-12-02"
  },
  {
   "id": "n317",
@@ -1221,7 +1270,8 @@
   "url2": "https://smestreet.in/sectors/replus-engitech-eka-mobility-mou-3-gwh-battery-supply-12856615",
   "alert": true,
   "alert_reason": "3 GWh e-bus pack deal",
-  "short": "EKA lines up 3 GWh of packs from Replus for 9,000 e-buses and trucks"
+  "short": "EKA lines up 3 GWh of packs from Replus for 9,000 e-buses and trucks",
+  "added": "2026-12-02"
  },
  {
   "id": "n318",
@@ -1244,7 +1294,8 @@
   "url": "https://electricvehicletalks.com/india-ev-sales-november-2026/",
   "sources": "EV Talks · VehicleStats",
   "source2": "VehicleStats",
-  "url2": "https://vehiclestats.in/electric/trucks-and-buses/"
+  "url2": "https://vehiclestats.in/electric/trucks-and-buses/",
+  "added": "2026-12-02"
  },
  {
   "id": "n319",
@@ -1265,7 +1316,8 @@
   "direction": "flat",
   "source": "Amar Ujala",
   "url": "https://www.amarujala.com/delhi/fire-breaks-out-in-an-electric-bus-parked-in-a-parking-area-brought-under-control-in-four-and-a-half-hours-ashram-news-c-503-1-del1005-3999-2026-12-01",
-  "sources": "Amar Ujala"
+  "sources": "Amar Ujala",
+  "added": "2026-12-02"
  },
  {
   "id": "n320",
@@ -1302,7 +1354,8 @@
     "k": "price",
     "s": 1
    }
-  ]
+  ],
+  "added": "2026-12-02"
  },
  {
   "id": "n321",
@@ -1325,7 +1378,8 @@
   "url": "https://www.ess-news.com/2026/12/01/indias-acme-solar-reaches-3-34-gw-of-renewables-6-98-gwh-of-bess/",
   "sources": "ESS News · Saur Energy",
   "source2": "Saur Energy",
-  "url2": "https://www.saurenergy.com/solar-energy-news/acmes-operational-bess-capacity-reaches-698-gwh-12855213"
+  "url2": "https://www.saurenergy.com/solar-energy-news/acmes-operational-bess-capacity-reaches-698-gwh-12855213",
+  "added": "2026-12-02"
  },
  {
   "id": "n322",
@@ -1346,7 +1400,8 @@
   "direction": "up",
   "source": "ESS News",
   "url": "https://www.ess-news.com/2026/12/01/germany-awards-12-4-gw-of-grid-connections-to-large-scale-batteries/",
-  "sources": "ESS News"
+  "sources": "ESS News",
+  "added": "2026-12-02"
  },
  {
   "id": "n323",
@@ -1371,7 +1426,8 @@
   "direction": "down",
   "source": "EnergyTrend",
   "url": "https://www.energytrend.com/news/20261201-52654.html",
-  "sources": "EnergyTrend"
+  "sources": "EnergyTrend",
+  "added": "2026-12-02"
  },
  {
   "id": "n309",
@@ -1396,7 +1452,8 @@
   "direction": "up",
   "source": "Power Peak Digest",
   "url": "https://powerpeakdigest.com/power-sector-rs-200-lakh-crore-investment/",
-  "sources": "Power Peak Digest"
+  "sources": "Power Peak Digest",
+  "added": "2026-12-01"
  },
  {
   "id": "n310",
@@ -1417,7 +1474,8 @@
   "direction": "up",
   "source": "Power Peak Digest",
   "url": "https://powerpeakdigest.com/adani-green-psa-10258-mwh-battery-storage/",
-  "sources": "Power Peak Digest"
+  "sources": "Power Peak Digest",
+  "added": "2026-12-01"
  },
  {
   "id": "n315",
@@ -1444,7 +1502,8 @@
   "url": "https://www.bnnbloomberg.ca/business/international/2026/11/30/worlds-biggest-producer-congo-suspends-export-of-cobalt-critical-for-rechargeable-batteries/",
   "sources": "AP via BNN Bloomberg · Skillings",
   "source2": "Skillings Mining Review",
-  "url2": "https://www.skillings.net/congos-cobalt-export-halt-starts-monday/"
+  "url2": "https://www.skillings.net/congos-cobalt-export-halt-starts-monday/",
+  "added": "2026-12-01"
  },
  {
   "id": "n308",
@@ -1469,7 +1528,8 @@
   "direction": "up",
   "source": "DT Next",
   "url": "https://www.dtnext.in/news/chennai/chennai-6-companies-enter-bid-for-1000-ac-e-buses-for-mtc",
-  "sources": "DT Next"
+  "sources": "DT Next",
+  "added": "2026-12-01"
  },
  {
   "id": "n314",
@@ -1490,7 +1550,8 @@
   "direction": "flat",
   "source": "Sina Tech",
   "url": "https://finance.sina.com.cn/tech/roll/2026-11-28/doc-inkahkve7338168.shtml",
-  "sources": "Sina Tech"
+  "sources": "Sina Tech",
+  "added": "2026-12-01"
  },
  {
   "id": "n300",
@@ -1517,7 +1578,8 @@
   "url": "https://www.tribuneindia.com/news/haryana/haryana-cm-flags-off-100-e-buses-in-gurugram",
   "sources": "The Tribune · NationPress",
   "source2": "NationPress",
-  "url2": "https://www.nationpress.com/all/gurugram-gets-100-e-buses-fleet-hits-250"
+  "url2": "https://www.nationpress.com/all/gurugram-gets-100-e-buses-fleet-hits-250",
+  "added": "2026-11-29"
  },
  {
   "id": "n328",
@@ -1540,7 +1602,8 @@
   "url": "https://www.energetica-india.net/news/rajasthan-sets-commissioning-deadlines-for-6000-mwh-bess-projects",
   "sources": "Energetica India · Mercom India",
   "source2": "Mercom India",
-  "url2": "https://www.mercomindia.com/rajasthan-directs-developers-to-complete-6-gwh-battery-storage-projects-on-time"
+  "url2": "https://www.mercomindia.com/rajasthan-directs-developers-to-complete-6-gwh-battery-storage-projects-on-time",
+  "added": "2026-12-03"
  },
  {
   "id": "n311",
@@ -1563,7 +1626,8 @@
   "url": "https://www.electrive.com/2026/11/27/jula-logistics-orders-20-more-battery-electric-trucks-from-scania/",
   "sources": "electrive · Electrek",
   "source2": "Electrek",
-  "url2": "https://electrek.co/2026/11/30/802-kwh-battery-447-mile-range-and-20-more-on-order-scania-r45-rolls-on/"
+  "url2": "https://electrek.co/2026/11/30/802-kwh-battery-447-mile-range-and-20-more-on-order-scania-r45-rolls-on/",
+  "added": "2026-12-01"
  },
  {
   "id": "n302",
@@ -1584,7 +1648,8 @@
   "direction": "flat",
   "source": "Sustainable Bus",
   "url": "https://www.sustainable-bus.com/electric-bus/man-vag-nuremberg-delivery-electric-buses/",
-  "sources": "Sustainable Bus"
+  "sources": "Sustainable Bus",
+  "added": "2026-11-29"
  },
  {
   "id": "n303",
@@ -1605,7 +1670,8 @@
   "direction": "flat",
   "source": "Saur Energy",
   "url": "https://www.saurenergy.com/solar-energy-news/seci-extends-bidding-deadline-for-800-mw3200-mwh-standalone-bess-tender-12844723",
-  "sources": "Saur Energy"
+  "sources": "Saur Energy",
+  "added": "2026-11-29"
  },
  {
   "id": "n305",
@@ -1626,7 +1692,8 @@
   "direction": "down",
   "source": "SMM",
   "url": "https://news.metal.com/newscontent/DNMCUSGXJTGTH5HYFT2IXJ4V7FTBPFHPOBLLDAY-lithium-hydroxide-futures-debut-on-gfex-june-2027-contract-falls-72-lithium-carbonate-hits-yearly-low",
-  "sources": "SMM"
+  "sources": "SMM",
+  "added": "2026-11-29"
  },
  {
   "id": "n306",
@@ -1653,7 +1720,8 @@
   "url": "https://www.electrive.com/2026/11/27/catl-introduces-100kwh-30-swappable-battery-for-passenger-cars/",
   "sources": "electrive · CarNewsChina",
   "source2": "CarNewsChina",
-  "url2": "https://carnewschina.com/2026/11/27/catl-unveils-30-chocolate-battery-with-a-100-kwh-capacity"
+  "url2": "https://carnewschina.com/2026/11/27/catl-unveils-30-chocolate-battery-with-a-100-kwh-capacity",
+  "added": "2026-11-29"
  },
  {
   "id": "n307",
@@ -1678,7 +1746,8 @@
   "direction": "up",
   "source": "SMM",
   "url": "https://news.metal.com/newscontent/TGEO6YXCA6CQNNV4J2W4OALXNX2OQN7JJ7PFN2A-battery-china-lithium-ion-battery-exports-hit-usd-8973-billion-in-jan-oct-up-439",
-  "sources": "SMM"
+  "sources": "SMM",
+  "added": "2026-11-29"
  },
  {
   "id": "n312",
@@ -1699,7 +1768,8 @@
   "direction": "up",
   "source": "electrive",
   "url": "https://www.electrive.com/2026/11/26/kim-long-motor-delivers-100-electric-sleeper-buses-in-vietnam/",
-  "sources": "electrive"
+  "sources": "electrive",
+  "added": "2026-12-01"
  },
  {
   "id": "n301",
@@ -1722,7 +1792,8 @@
   "url": "https://ommcomnews.com/odisha-news/odisha-to-add-400-more-e-buses-under-pm-e-bus-sewa-scheme/",
   "sources": "OmmCom News · NationPress",
   "source2": "NationPress",
-  "url2": "https://www.nationpress.com/national/majhi-400-e-buses-for-odisha-cities"
+  "url2": "https://www.nationpress.com/national/majhi-400-e-buses-for-odisha-cities",
+  "added": "2026-11-29"
  },
  {
   "id": "n304",
@@ -1749,7 +1820,8 @@
   "url": "https://www.energytrend.com/news/20261126-52620.html",
   "sources": "EnergyTrend · OFweek",
   "source2": "OFweek",
-  "url2": "https://mp.ofweek.com/libattery/a556714728697"
+  "url2": "https://mp.ofweek.com/libattery/a556714728697",
+  "added": "2026-11-29"
  },
  {
   "id": "n292",
@@ -1774,7 +1846,8 @@
   "direction": "flat",
   "source": "Autocar Professional",
   "url": "https://www.autocarpro.in/news/delhi-ev-policy-sees-weak-response-to-commercial-vehicle-subsidies-136125",
-  "sources": "Autocar Professional"
+  "sources": "Autocar Professional",
+  "added": "2026-11-26"
  },
  {
   "id": "n293",
@@ -1799,7 +1872,8 @@
   "direction": "flat",
   "source": "electrive",
   "url": "https://www.electrive.com/2026/11/25/iveco-bus-introduces-new-battery-generation/",
-  "sources": "electrive"
+  "sources": "electrive",
+  "added": "2026-11-26"
  },
  {
   "id": "n294",
@@ -1838,7 +1912,8 @@
     "k": "price",
     "s": -1
    }
-  ]
+  ],
+  "added": "2026-11-26"
  },
  {
   "id": "n295",
@@ -1859,7 +1934,8 @@
   "direction": "flat",
   "source": "electrive",
   "url": "https://www.electrive.com/2026/11/25/tata-groups-british-battery-cell-factory-faces-delays/",
-  "sources": "electrive"
+  "sources": "electrive",
+  "added": "2026-11-26"
  },
  {
   "id": "n296",
@@ -1886,7 +1962,8 @@
   "url": "https://www.saurenergy.com/solar-energy-news/khavda-lt-verticals-win-300-mw900-mwh-bess-project-with-three-hr-storage-12839592",
   "sources": "Saur Energy · Electrical Mirror",
   "source2": "Electrical Mirror",
-  "url2": "https://electricalmirror.net/lt-wins-%E2%82%B91000-2500-crore-order-for-300-mw-900-mwh-battery-energy-storage-project-in-gujarat/"
+  "url2": "https://electricalmirror.net/lt-wins-%E2%82%B91000-2500-crore-order-for-300-mw-900-mwh-battery-energy-storage-project-in-gujarat/",
+  "added": "2026-11-26"
  },
  {
   "id": "n298",
@@ -1918,7 +1995,8 @@
     "k": "supply",
     "s": -1
    }
-  ]
+  ],
+  "added": "2026-11-26"
  },
  {
   "id": "n278",
@@ -1946,7 +2024,8 @@
   "sources": "SolarQuarter",
   "alert": true,
   "alert_reason": "4 GWh tariffs approved",
-  "short": "Maharashtra regulator approves 4 GWh battery storage tariffs"
+  "short": "Maharashtra regulator approves 4 GWh battery storage tariffs",
+  "added": "2026-11-25"
  },
  {
   "id": "n279",
@@ -1969,7 +2048,8 @@
   "url": "https://indianmasterminds.com/news/psu-news/ntpc-nvvn-187-5-mw-750-mwh-battery-energy-storage-bess-tender-253130/",
   "sources": "Indian Masterminds",
   "source2": "Mercom India",
-  "url2": "https://www.mercomindia.com/nvvn-invites-bids-for-battery-energy-storage-projects"
+  "url2": "https://www.mercomindia.com/nvvn-invites-bids-for-battery-energy-storage-projects",
+  "added": "2026-11-25"
  },
  {
   "id": "n280",
@@ -1994,7 +2074,8 @@
   "direction": "up",
   "source": "ESS News",
   "url": "https://www.ess-news.com/2026/11/24/sterling-and-wilson-secures-600-mwh-battery-storage-project-in-india/",
-  "sources": "ESS News"
+  "sources": "ESS News",
+  "added": "2026-11-25"
  },
  {
   "id": "n270",
@@ -2022,7 +2103,8 @@
   "sources": "Autocar Professional",
   "alert": true,
   "alert_reason": "200+ e-truck order",
-  "short": "OHM Mobility to deploy 200+ electric trucks for cement haulage"
+  "short": "OHM Mobility to deploy 200+ electric trucks for cement haulage",
+  "added": "2026-11-24"
  },
  {
   "id": "n272",
@@ -2043,7 +2125,8 @@
   "direction": "up",
   "source": "Autocar Professional",
   "url": "https://www.autocarpro.in/news/pepsico-india-uses-long-term-contracts-to-de-risk-e-trucks-for-transporters-136099",
-  "sources": "Autocar Professional"
+  "sources": "Autocar Professional",
+  "added": "2026-11-24"
  },
  {
   "id": "n273",
@@ -2075,7 +2158,8 @@
     "k": "price",
     "s": 1
    }
-  ]
+  ],
+  "added": "2026-11-24"
  },
  {
   "id": "n274",
@@ -2101,7 +2185,8 @@
   "url2": "https://powerpeakdigest.com/aptransco-bid-1000-mw-4000-mwh-standalone-bess/",
   "alert": true,
   "alert_reason": "4 GWh India tender",
-  "short": "APTRANSCO tenders 1 GW / 4 GWh of standalone battery storage"
+  "short": "APTRANSCO tenders 1 GW / 4 GWh of standalone battery storage",
+  "added": "2026-11-24"
  },
  {
   "id": "n275",
@@ -2126,7 +2211,8 @@
   "direction": "flat",
   "source": "SolarQuarter",
   "url": "https://solarquarter.com/2026/11/23/rajasthan-high-court-rejects-retrospective-20-local-content-rule-for-renewable-energy-projects/",
-  "sources": "SolarQuarter"
+  "sources": "SolarQuarter",
+  "added": "2026-11-24"
  },
  {
   "id": "n276",
@@ -2151,7 +2237,8 @@
   "direction": "flat",
   "source": "Saur Energy",
   "url": "https://www.saurenergy.com/solar-energy-news/228-gw-solar-1358-gwh-bess-pipeline-raise-credit-execution-risks-study-12833476",
-  "sources": "Saur Energy"
+  "sources": "Saur Energy",
+  "added": "2026-11-24"
  },
  {
   "id": "n277",
@@ -2183,7 +2270,8 @@
     "k": "supply",
     "s": 1
    }
-  ]
+  ],
+  "added": "2026-11-24"
  },
  {
   "id": "n267",
@@ -2208,7 +2296,8 @@
   "direction": "flat",
   "source": "Autocar Professional",
   "url": "https://www.autocarpro.in/news/vinfast-puts-india-electric-bus-plans-on-hold-prioritises-cars-and-scooters-136072",
-  "sources": "Autocar Professional"
+  "sources": "Autocar Professional",
+  "added": "2026-11-23"
  },
  {
   "id": "n269",
@@ -2233,7 +2322,8 @@
   "direction": "flat",
   "source": "Business Standard",
   "url": "https://business-standard.com/amp/industry/news/battery-procurement-key-to-project-viability-amid-grid-congestion-icra-126112200519_1.html",
-  "sources": "Business Standard"
+  "sources": "Business Standard",
+  "added": "2026-11-23"
  },
  {
   "id": "n260",
@@ -2261,7 +2351,8 @@
   "sources": "CMV360",
   "alert": true,
   "alert_reason": "Olectra 13.5 m e-bus",
-  "short": "Olectra readies a 13.5 m e-bus for private fleets; record 401 deliveries"
+  "short": "Olectra readies a 13.5 m e-bus for private fleets; record 401 deliveries",
+  "added": "2026-11-22"
  },
  {
   "id": "n261",
@@ -2286,7 +2377,8 @@
   "direction": "up",
   "source": "Indian Masterminds",
   "url": "https://indianmasterminds.com/news/bihar-100-electric-buses-pm-e-bus-sewa-scheme-252161/",
-  "sources": "Indian Masterminds"
+  "sources": "Indian Masterminds",
+  "added": "2026-11-22"
  },
  {
   "id": "n262",
@@ -2310,7 +2402,8 @@
   "sources": "SolarQuarter",
   "alert": true,
   "alert_reason": "2.8 GWh India storage PPA",
-  "short": "Waaree signs SECI PPA for 700 MW solar with 2.8 GWh of storage"
+  "short": "Waaree signs SECI PPA for 700 MW solar with 2.8 GWh of storage",
+  "added": "2026-11-22"
  },
  {
   "id": "n271",
@@ -2335,7 +2428,8 @@
   "direction": "up",
   "source": "Business Upturn",
   "url": "https://businessupturn.com/nation/government-launches-pm-e-bus-sewa-payment-security-portal-under-rs3-435-33-crore-scheme-to-back-38-000-electric-buses/",
-  "sources": "Business Upturn"
+  "sources": "Business Upturn",
+  "added": "2026-11-24"
  },
  {
   "id": "n268",
@@ -2356,7 +2450,8 @@
   "direction": "up",
   "source": "WebIndia123 (ANI)",
   "url": "https://news.webindia123.com/news/Articles/India/20261120/4522474.html",
-  "sources": "WebIndia123 · ANI"
+  "sources": "WebIndia123 · ANI",
+  "added": "2026-11-23"
  },
  {
   "id": "n263",
@@ -2381,7 +2476,8 @@
   "direction": "flat",
   "source": "SMM",
   "url": "https://news.metal.com/newscontent/VRY334H7LZBQ4PPDR4CAEG2YGI3KQ5IRVSU3VGY-us-energy-storage-demand-boosts-korean-battery-makers-factory-utilization",
-  "sources": "SMM"
+  "sources": "SMM",
+  "added": "2026-11-22"
  },
  {
   "id": "n265",
@@ -2413,7 +2509,8 @@
     "k": "price",
     "s": 1
    }
-  ]
+  ],
+  "added": "2026-11-22"
  },
  {
   "date": "2026-11-20",
@@ -2438,7 +2535,8 @@
   "source": "Autocar Professional",
   "url": "https://www.autocarpro.in/news/ashok-leyland-to-weigh-ev-cell-investment-next-fiscal-plans-new-lcv-platforms-136056",
   "sources": "Autocar Professional",
-  "id": "n251"
+  "id": "n251",
+  "added": "2026-11-21"
  },
  {
   "date": "2026-11-20",
@@ -2463,7 +2561,8 @@
   "source": "Autocar Professional",
   "url": "https://www.autocarpro.in/news/montra-electric-rolls-out-1000th-rhino-electric-truck-136059",
   "sources": "Autocar Professional",
-  "id": "n252"
+  "id": "n252",
+  "added": "2026-11-21"
  },
  {
   "date": "2026-11-20",
@@ -2484,7 +2583,8 @@
   "source": "electrive",
   "url": "https://www.electrive.com/2026/11/20/ford-trucks-partners-with-circulor-for-battery-passport/",
   "sources": "electrive",
-  "id": "n253"
+  "id": "n253",
+  "added": "2026-11-21"
  },
  {
   "date": "2026-11-20",
@@ -2505,7 +2605,8 @@
   "source": "SolarQuarter",
   "url": "https://solarquarter.com/2026/11/20/acme-solar-commissions-57-69-mw-fdre-capacity-with-265-38-mwh-bess-in-rajasthan/",
   "sources": "SolarQuarter",
-  "id": "n256"
+  "id": "n256",
+  "added": "2026-11-21"
  },
  {
   "id": "n259",
@@ -2533,7 +2634,8 @@
   "sources": "CMV360",
   "alert": true,
   "alert_reason": "Olectra e-truck platform",
-  "short": "Olectra builds 12 e-truck prototypes for an early FY28 launch"
+  "short": "Olectra builds 12 e-truck prototypes for an early FY28 launch",
+  "added": "2026-11-22"
  },
  {
   "date": "2026-11-19",
@@ -2558,7 +2660,8 @@
   "source": "Börse Express",
   "url": "https://boerse-express.com/news/articles/samsung-sdi-aktie-ki-fruehwarnsoftware-fuer-batteriespeicher-geplant-964561",
   "sources": "Börse Express",
-  "id": "n254"
+  "id": "n254",
+  "added": "2026-11-21"
  },
  {
   "date": "2026-11-19",
@@ -2583,7 +2686,8 @@
   "source": "PR Newswire via Manila Times",
   "url": "https://www.manilatimes.net/2026/11/19/tmt-newswire/pr-newswire/from-2-to-8-hours-hithium-showcases-full-duration-portfolio-and-sodium-ion-solution-at-re-2026/2473717",
   "sources": "PR Newswire",
-  "id": "n255"
+  "id": "n255",
+  "added": "2026-11-21"
  },
  {
   "date": "2026-11-19",
@@ -2608,7 +2712,8 @@
   "source": "electrive",
   "url": "https://www.electrive.com/2026/11/19/ford-delivers-first-lfp-batteries-for-test-fitting-in-fathom-prototypes/",
   "sources": "electrive",
-  "id": "n257"
+  "id": "n257",
+  "added": "2026-11-21"
  },
  {
   "date": "2026-11-19",
@@ -2629,7 +2734,8 @@
   "source": "IANS via Social News XYZ",
   "url": "https://www.socialnews.xyz/2026/11/19/dtc-preparing-to-induct-100-e-buses-delhi-minister/",
   "sources": "IANS",
-  "id": "n245"
+  "id": "n245",
+  "added": "2026-11-20"
  },
  {
   "date": "2026-11-19",
@@ -2663,7 +2769,8 @@
     "s": 1
    }
   ],
-  "id": "n248"
+  "id": "n248",
+  "added": "2026-11-20"
  },
  {
   "date": "2026-11-19",
@@ -2690,7 +2797,8 @@
   "sources": "CnEVPost",
   "source2": "CnEVPost (maker shares)",
   "url2": "https://cnevpost.com/2026/11/19/top-battery-makers-share-china-oct-2026/",
-  "id": "n249"
+  "id": "n249",
+  "added": "2026-11-20"
  },
  {
   "date": "2026-11-18",
@@ -2713,7 +2821,8 @@
   "sources": "India Blooms · IANS",
   "source2": "IANS via Social News XYZ",
   "url2": "https://www.socialnews.xyz/2026/11/18/adani-cement-deploys-heavy-duty-electric-trucks-at-gujarats-sanghi-plant/",
-  "id": "n243"
+  "id": "n243",
+  "added": "2026-11-20"
  },
  {
   "date": "2026-11-18",
@@ -2739,7 +2848,8 @@
   "alert": true,
   "alert_reason": "5 GWh Andhra tender",
   "short": "POWERGRID tenders Andhra storage packages in a 5 GWh programme",
-  "id": "n246"
+  "id": "n246",
+  "added": "2026-11-20"
  },
  {
   "date": "2026-11-18",
@@ -2764,7 +2874,8 @@
   "source": "SolarQuarter",
   "url": "https://solarquarter.com/2026/11/18/seci-launches-rolling-empanelment-tender-for-grid-scale-bess-suppliers-across-india/",
   "sources": "SolarQuarter",
-  "id": "n247"
+  "id": "n247",
+  "added": "2026-11-20"
  },
  {
   "date": "2026-11-18",
@@ -2789,7 +2900,8 @@
   "source": "Business Today",
   "url": "https://www.businesstoday.in/auto/story/ola-electric-expects-20-cost-advantage-from-in-house-battery-cells-bhavish-aggarwal-568232-2026-11-18",
   "sources": "Business Today",
-  "id": "n250"
+  "id": "n250",
+  "added": "2026-11-20"
  },
  {
   "date": "2026-11-17",
@@ -2810,7 +2922,8 @@
   "source": "EMobility+",
   "url": "https://emobilityplus.com/2026/11/17/atria-mobility-commissions-worlds-first-megawatt-scale-ev-charging-corridor-for-600-km-intercity-bus-travel/",
   "sources": "EMobility+",
-  "id": "n244"
+  "id": "n244",
+  "added": "2026-11-20"
  },
  {
   "id": "n240",
@@ -2837,7 +2950,8 @@
   "url": "https://www.indexbox.io/blog/havells-india-unveils-battery-energy-storage-systems-at-rei-expo-2026/",
   "sources": "IndexBox · pv magazine India",
   "source2": "pv magazine India",
-  "url2": "https://www.pv-magazine-india.com/2026/11/17/havells-unveils-battery-energy-storage-systems/"
+  "url2": "https://www.pv-magazine-india.com/2026/11/17/havells-unveils-battery-energy-storage-systems/",
+  "added": "2026-11-18"
  },
  {
   "id": "n241",
@@ -2862,7 +2976,8 @@
   "direction": "up",
   "source": "Mercom India",
   "url": "https://www.mercomindia.com/daily-news-wrap-up-guvnl-names-winner-of-1-gw-4-gwh-battery-storage-auction",
-  "sources": "Mercom India"
+  "sources": "Mercom India",
+  "added": "2026-11-18"
  },
  {
   "id": "n238",
@@ -2886,7 +3001,8 @@
   "sources": "Mercom India",
   "alert": true,
   "alert_reason": "4 GWh Gujarat award",
-  "short": "GUVNL names winner of its 1 GW / 4 GWh Gujarat storage auction"
+  "short": "GUVNL names winner of its 1 GW / 4 GWh Gujarat storage auction",
+  "added": "2026-11-18"
  },
  {
   "id": "n239",
@@ -2916,7 +3032,8 @@
   "url2": "https://powerpeakdigest.com/pace-digitek-wins-ntpc-2691-crore-bess-order/",
   "alert": true,
   "alert_reason": "1.8 GWh EPC award",
-  "short": "Pace Digitek wins ₹2,691 crore NTPC Green 1.8 GWh storage EPC order"
+  "short": "Pace Digitek wins ₹2,691 crore NTPC Green 1.8 GWh storage EPC order",
+  "added": "2026-11-18"
  },
  {
   "id": "n231",
@@ -2943,7 +3060,8 @@
   "url": "https://www.fx168news.com/article/1116203",
   "sources": "FX168 · SMM",
   "source2": "SMM",
-  "url2": "https://news.metal.com/newscontent/HSTCWRK6G2IXCYI4F4FFYLVUPQS2NEGA3RMOHJQ-smm-lithium-carbonate-daily-review-spot-lithium-carbonate-prices-pulled-back-on-november-16-while-futures-opened-lower-moved-lower-and-closed-down-with-increased-open-interest"
+  "url2": "https://news.metal.com/newscontent/HSTCWRK6G2IXCYI4F4FFYLVUPQS2NEGA3RMOHJQ-smm-lithium-carbonate-daily-review-spot-lithium-carbonate-prices-pulled-back-on-november-16-while-futures-opened-lower-moved-lower-and-closed-down-with-increased-open-interest",
+  "added": "2026-11-17"
  },
  {
   "id": "n232",
@@ -2968,7 +3086,8 @@
   "direction": "flat",
   "source": "Business Upturn",
   "url": "https://businessupturn.com/business/waaree-energies-subsidiary-commissions-new-5-15-gwh-battery-manufacturing-line/",
-  "sources": "Business Upturn"
+  "sources": "Business Upturn",
+  "added": "2026-11-17"
  },
  {
   "id": "n220",
@@ -2993,7 +3112,8 @@
   "direction": "up",
   "source": "Autocar Professional",
   "url": "https://www.autocarpro.in/news/delhivery-to-deploy-up-to-2000-electric-commercial-vehicles-with-tata-motors-euler-motors-montra-electric-135894",
-  "sources": "Autocar Professional"
+  "sources": "Autocar Professional",
+  "added": "2026-11-14"
  },
  {
   "id": "n223",
@@ -3018,7 +3138,8 @@
   "direction": "flat",
   "source": "ESS News",
   "url": "https://www.ess-news.com/2026/11/13/clarifying-the-catl-tener-sodium-with-new-specifications-and-availability/",
-  "sources": "ESS News"
+  "sources": "ESS News",
+  "added": "2026-11-14"
  },
  {
   "id": "n229",
@@ -3043,7 +3164,8 @@
   "direction": "flat",
   "source": "TradingView (Moody's news)",
   "url": "https://www.tradingview.com/news/moodys:029e2f684cf55:0-exide-amara-raja-rush-to-monetize-1-billion-li-ion-cell-lines-as-investor-questions-mount/",
-  "sources": "TradingView"
+  "sources": "TradingView",
+  "added": "2026-11-15"
  },
  {
   "id": "n211",
@@ -3082,7 +3204,8 @@
     "k": "supply",
     "s": -1
    }
-  ]
+  ],
+  "added": "2026-11-13"
  },
  {
   "id": "n212",
@@ -3116,7 +3239,8 @@
   "url2": "https://www.mercomindia.com/government-proposes-domestic-content-rules-for-battery-storage-projects",
   "alert": true,
   "alert_reason": "India BESS rule draft",
-  "short": "India drafts local-content rules for all storage tenders"
+  "short": "India drafts local-content rules for all storage tenders",
+  "added": "2026-11-13"
  },
  {
   "id": "n213",
@@ -3142,7 +3266,8 @@
   "url2": "https://www.mercomindia.com/karnataka-power-corporation-tenders-solar-plus-storage-project",
   "alert": true,
   "alert_reason": "2 GWh India tender",
-  "short": "Karnataka tenders 1 GW solar with 2 GWh of battery storage"
+  "short": "Karnataka tenders 1 GW solar with 2 GWh of battery storage",
+  "added": "2026-11-13"
  },
  {
   "id": "n214",
@@ -3170,7 +3295,8 @@
   "sources": "Free Press Journal",
   "alert": true,
   "alert_reason": "1,500 e-bus order",
-  "short": "Mumbai's BEST orders 1,500 e-midi buses from EKA and Switch"
+  "short": "Mumbai's BEST orders 1,500 e-midi buses from EKA and Switch",
+  "added": "2026-11-13"
  },
  {
   "id": "n215",
@@ -3195,7 +3321,8 @@
   "direction": "down",
   "source": "Powerpeak Digest",
   "url": "https://powerpeakdigest.com/pai-kane-energy-gooree-5gw-bess-partnership/",
-  "sources": "Powerpeak Digest"
+  "sources": "Powerpeak Digest",
+  "added": "2026-11-13"
  },
  {
   "id": "n227",
@@ -3223,7 +3350,8 @@
   "sources": "Indian PSU",
   "alert": true,
   "alert_reason": "40.6 GWh NTPC tender",
-  "short": "NTPC Green opens bids for 40.6 GWh of battery containers, due 8 Dec"
+  "short": "NTPC Green opens bids for 40.6 GWh of battery containers, due 8 Dec",
+  "added": "2026-11-15"
  },
  {
   "id": "n228",
@@ -3248,7 +3376,8 @@
   "direction": "up",
   "source": "Mercom India",
   "url": "https://www.mercomindia.com/government-drafts-late-payment-fee-rules-for-standalone-battery-storage",
-  "sources": "Mercom India"
+  "sources": "Mercom India",
+  "added": "2026-11-15"
  },
  {
   "id": "n203",
@@ -3272,7 +3401,8 @@
   "sources": "SolarQuarter",
   "alert": true,
   "alert_reason": "1 GWh India tender",
-  "short": "NTPC Green tenders works for a 1 GWh battery project in Kerala"
+  "short": "NTPC Green tenders works for a 1 GWh battery project in Kerala",
+  "added": "2026-11-12"
  },
  {
   "id": "n204",
@@ -3297,7 +3427,8 @@
   "direction": "up",
   "source": "TrendForce via EnergyTrend",
   "url": "https://www.energytrend.com/research/20261109-52475.html",
-  "sources": "EnergyTrend"
+  "sources": "EnergyTrend",
+  "added": "2026-11-12"
  },
  {
   "id": "n219",
@@ -3327,7 +3458,8 @@
   "sources": "World Trade Scanner · SMM",
   "alert": true,
   "alert_reason": "India battery-waste rule",
-  "short": "India bans exports of lithium-ion battery black mass"
+  "short": "India bans exports of lithium-ion battery black mass",
+  "added": "2026-11-14"
  },
  {
   "id": "n201",
@@ -3352,7 +3484,8 @@
   "direction": "up",
   "source": "Powerpeak Digest",
   "url": "https://powerpeakdigest.com/ravindra-energy-solar-assets-fund-ehcv/",
-  "sources": "Powerpeak Digest"
+  "sources": "Powerpeak Digest",
+  "added": "2026-11-11"
  },
  {
   "id": "n198",
@@ -3377,7 +3510,8 @@
   "direction": "down",
   "source": "CnEVPost (Bloomberg report)",
   "url": "https://cnevpost.com/2026/11/10/catl-swap-network-help-sodium-ion-adoption",
-  "sources": "CnEVPost · Bloomberg"
+  "sources": "CnEVPost · Bloomberg",
+  "added": "2026-11-11"
  },
  {
   "id": "n176",
@@ -3398,7 +3532,8 @@
   "direction": "up",
   "source": "BioEnergy Times (FADA data)",
   "url": "https://bioenergytimes.com/indias-ev-retail-sales-hit-all-time-high-of-3-55-lakh-units-in-october-up-44-88-fada/",
-  "sources": "BioEnergy Times · FADA"
+  "sources": "BioEnergy Times · FADA",
+  "added": "2026-11-07"
  },
  {
   "id": "n46",
@@ -3428,7 +3563,8 @@
    }
   ],
   "seg": "Batteries",
-  "so": "Long cathode supply deals in China: cathode makers locking in demand."
+  "so": "Long cathode supply deals in China: cathode makers locking in demand.",
+  "added": "2026-10-22"
  },
  {
   "id": "n81",
@@ -3458,7 +3594,8 @@
    }
   ],
   "seg": "Batteries",
-  "so": "China's storage chain is profitable again: cell makers have less need to cut prices."
+  "so": "China's storage chain is profitable again: cell makers have less need to cut prices.",
+  "added": "2026-10-23"
  },
  {
   "id": "n15",
@@ -3488,7 +3625,8 @@
    }
   ],
   "seg": "Batteries",
-  "so": "Lithium edging down: no change yet."
+  "so": "Lithium edging down: no change yet.",
+  "added": "2026-10-21"
  },
  {
   "id": "n13",
@@ -3518,7 +3656,8 @@
    }
   ],
   "seg": "Batteries",
-  "so": "CATL's profit miss (headline only): competition among cell makers stays strong."
+  "so": "CATL's profit miss (headline only): competition among cell makers stays strong.",
+  "added": "2026-10-21"
  },
  {
   "id": "n38",
@@ -3553,7 +3692,8 @@
    }
   ],
   "seg": "Batteries",
-  "so": "Gotion's LFP cell plant in Morocco: a non-China source of LFP cells for the future."
+  "so": "Gotion's LFP cell plant in Morocco: a non-China source of LFP cells for the future.",
+  "added": "2026-10-21"
  },
  {
   "id": "n16",
@@ -3583,7 +3723,8 @@
    }
   ],
   "seg": "Batteries",
-  "so": "LFP is 85% of China's EV cells and CATL holds 41%: supply stays concentrated."
+  "so": "LFP is 85% of China's EV cells and CATL holds 41%: supply stays concentrated.",
+  "added": "2026-10-21"
  },
  {
   "id": "n05",
@@ -3613,7 +3754,8 @@
    }
   ],
   "seg": "Batteries",
-  "so": "Lithium slumped 14% in a week (headline only): cell costs easing."
+  "so": "Lithium slumped 14% in a week (headline only): cell costs easing.",
+  "added": "2026-10-21"
  },
  {
   "id": "n83",
@@ -3643,7 +3785,8 @@
    }
   ],
   "seg": "Batteries",
-  "so": "CATL deepens ties with a carmaker: long supply deals keep its capacity committed."
+  "so": "CATL deepens ties with a carmaker: long supply deals keep its capacity committed.",
+  "added": "2026-10-23"
  },
  {
   "id": "n84",
@@ -3673,6 +3816,7 @@
    }
   ],
   "seg": "Batteries",
-  "so": "A long lithium supply deal from Chile and Texas: more non-China lithium for the market."
+  "so": "A long lithium supply deal from Chile and Texas: more non-China lithium for the market.",
+  "added": "2026-10-23"
  }
 ]

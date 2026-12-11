@@ -1,5 +1,13 @@
 [
  {
+  "who": "CITIC Securities",
+  "period": "2027 range (forecast lowered)",
+  "low": 10450,
+  "high": 14930,
+  "source": "Zhitong via Longbridge, 3 Dec 2026",
+  "url": "https://longbridge.com/en/news/307542110"
+ },
+ {
   "who": "Mysteel",
   "period": "2027 average (battery-grade spot)",
   "low": 11940,
@@ -14,14 +22,6 @@
   "high": 18500,
   "source": "Discovery Alert, 12 Nov 2026 (citing Cochilco)",
   "url": "https://discoveryalert.com/analysis/lithium-price-outlook-cochilco-soft-landing-november-2026/"
- },
- {
-  "who": "CITIC Securities",
-  "period": "Q4 2026",
-  "low": 14930,
-  "high": 22390,
-  "source": "BigGo Finance",
-  "url": "https://finance.biggo.com/news/f7cf11d0-f978-4dda-8015-7d9217dabd65"
  },
  {
   "who": "Goldman Sachs",

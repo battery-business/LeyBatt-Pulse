@@ -329,6 +329,17 @@
   "so": "A 750 MWh central tender closes: another round of Indian four-hour storage prices and container demand."
  },
  {
+  "date": "2026-12-31",
+  "what": "Punjab e-Bus Mission: first e-bus depots due at Amritsar, Jalandhar, Ludhiana (Ghora Road) and Patiala for 447 AC e-buses",
+  "kind": "India tender",
+  "source": "Living India News",
+  "url": "https://livingindianews.co.in/bhagwant-mann-govts-biggest-ever-urban-mobility-revolution-447-zero-emission-ac-e-buses-for-5-cities-%E2%82%B92500-jobs-to-be-created-harjot-singh-bains-4/",
+  "short": "Punjab's first e-bus depots due",
+  "weight": 2,
+  "seg": "CVs",
+  "so": "Depots for Punjab's 447 city e-buses are due: deliveries of the 9-metre and 12-metre buses follow."
+ },
+ {
   "date": "2027-01-01",
   "what": "China ends its 6% export VAT rebate on batteries",
   "kind": "Rule change",
@@ -391,6 +402,17 @@
   "weight": 2,
   "seg": "BESS",
   "so": "Another NTPC Green storage EPC round closes: more Indian BESS build-out and cell demand in 2027."
+ },
+ {
+  "date": "2027-01-07",
+  "what": "SECI 6 GW solar with 24 GWh of co-located four-hour battery storage (assured peak power): online bids due; paper documents 11 Jan, technical bids open 12 Jan",
+  "kind": "India tender",
+  "source": "Energetica India",
+  "url": "https://www.energetica-india.net/news/seci-invites-bids-for-6-gw-24-gwh-assured-peak-power-supply",
+  "short": "SECI 24 GWh solar-storage bids due",
+  "weight": 3,
+  "seg": "BESS",
+  "so": "A 24 GWh storage tender that scores Indian-made cells: bids show what local-cell storage will cost."
  },
  {
   "date": "2027-01-10",

@@ -296,6 +296,20 @@
    "note": "SBI approved about $234 million of loans; a separate 3 GWh line for 261 kWh and 418 kWh C&I systems is due by March 2028; 40–50% of output meant for the group's own storage bids",
    "source": "Mercom India",
    "url": "https://www.mercomindia.com/godawari-secure-%E2%82%B921-75-billion-from-sbi-for-20-gwh-battery-storage-facility"
+  },
+  {
+   "id": "p-prostarm-c4v",
+   "date": "2026-12-10",
+   "company": "Prostarm Info Systems (C4V cell technology)",
+   "kind": "Cells",
+   "location": "Not stated",
+   "capacity": "Initial 2 GWh a year of LFP storage cells (C4V V-Series technology), with a turnkey gigafactory delivery slot",
+   "gwh": 2,
+   "stage": "Announced",
+   "start": null,
+   "note": "Board approved a $2 million technology reservation fee to C4V (US); the definitive licence is still to be negotiated. Separate deal to build packs in India for Near Prime Technologies, starting with a 16 kWh pack",
+   "source": "Electrical Mirror",
+   "url": "https://electricalmirror.net/prostarm-info-systems-bags-cell-technology-reservation-battery-pack-supply-pact-with-us-based-c4v-and-npt-for-india-bess-push/"
   }
  ]
 }

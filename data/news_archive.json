@@ -1,5 +1,57 @@
 [
  {
+  "id": "n306",
+  "date": "2026-11-27",
+  "day": "27 Nov",
+  "headline": "CATL unveils its 100 kWh '30#' Choco-swap pack for cars: about 700 km of CLTC range, 600 kW peak charging and a 99-second swap, with 6,000 swap stations planned by 2027",
+  "seg": "EVs",
+  "so": "Standard swappable packs grow to 100 kWh: block-type swapping is scaling up in China's car market.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Packs & BMS",
+  "effect": "100 kWh swap pack",
+  "direction": "flat",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/11/27/catl-introduces-100kwh-30-swappable-battery-for-passenger-cars/",
+  "sources": "electrive · CarNewsChina",
+  "source2": "CarNewsChina",
+  "url2": "https://carnewschina.com/2026/11/27/catl-unveils-30-chocolate-battery-with-a-100-kwh-capacity",
+  "added": "2026-11-29",
+  "archived": "2026-12-12"
+ },
+ {
+  "id": "n302",
+  "date": "2026-11-27",
+  "day": "27 Nov",
+  "headline": "MAN delivers 21 Lion's City 18 E articulated electric buses to Nuremberg operator VAG, each carrying 712 kWh in eight packs built at MAN's Nuremberg plant, for up to 480 km of range",
+  "seg": "CVs",
+  "so": "Articulated city e-buses now carry about 700 kWh for some 480 km: a reference point for pack size on long city-bus duty cycles.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "712 kWh bus packs",
+  "direction": "flat",
+  "source": "Sustainable Bus",
+  "url": "https://www.sustainable-bus.com/electric-bus/man-vag-nuremberg-delivery-electric-buses/",
+  "sources": "Sustainable Bus",
+  "added": "2026-11-29",
+  "archived": "2026-12-12"
+ },
+ {
   "id": "n312",
   "date": "2026-11-26",
   "day": "26 Nov",
@@ -501,6 +553,63 @@
   "archived": "2026-11-29"
  },
  {
+  "id": "n228",
+  "date": "2026-11-11",
+  "day": "11 Nov",
+  "headline": "India's power ministry drafts changes to its late-payment surcharge rules so that standalone battery storage providers are covered when distribution companies pay late",
+  "seg": "BESS",
+  "so": "Payment protection for standalone storage owners would lower the risk of selling capacity to state distribution companies.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": 1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Regulation & trade",
+  "effect": "Payment security",
+  "direction": "up",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/government-drafts-late-payment-fee-rules-for-standalone-battery-storage",
+  "sources": "Mercom India",
+  "added": "2026-11-15",
+  "archived": "2026-12-12"
+ },
+ {
+  "id": "n227",
+  "date": "2026-11-11",
+  "day": "11 Nov",
+  "headline": "NTPC Green Energy issues its international tender for about 40.58 GWh of LFP battery containers with grid-forming PCS in seven blocks over three phases (4.6–6.8 GWh each), with a 15-year service agreement; bidders must take at least one full block and bids are due on 8 Dec",
+  "seg": "BESS",
+  "so": "The 40 GWh equipment buy now has dates and block sizes: bids due 8 Dec, open to foreign suppliers, each block several GWh.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 3,
+  "category": "India BESS",
+  "effect": "40 GWh tender issued",
+  "direction": "up",
+  "source": "Indian PSU",
+  "url": "https://indianpsu.com/ntpc-green-energy-10-gw-40-gwh-battery-storage-tender/",
+  "sources": "Indian PSU",
+  "alert": true,
+  "alert_reason": "40.6 GWh NTPC tender",
+  "short": "NTPC Green opens bids for 40.6 GWh of battery containers, due 8 Dec",
+  "added": "2026-11-15",
+  "archived": "2026-12-12"
+ },
+ {
   "id": "n224",
   "date": "2026-11-11",
   "day": "11 Nov",
@@ -601,6 +710,59 @@
   "sources": "InfoLink",
   "added": "2026-11-12",
   "archived": "2026-11-26"
+ },
+ {
+  "id": "n204",
+  "date": "2026-11-11",
+  "day": "11 Nov",
+  "headline": "China awarded 53.6 GWh of energy storage in October, 7% less than in September, mostly EPC contracts; the average 4-hour system award rose 17% to about $81.9/kWh while 2-hour systems slipped 2%",
+  "seg": "BESS",
+  "so": "Chinese 4-hour system award prices jumped in October: the long fall in storage system prices may be bottoming out.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Energy storage",
+  "effect": "4h prices up",
+  "direction": "up",
+  "source": "TrendForce via EnergyTrend",
+  "url": "https://www.energytrend.com/research/20261109-52475.html",
+  "sources": "EnergyTrend",
+  "added": "2026-11-12",
+  "archived": "2026-12-12"
+ },
+ {
+  "id": "n203",
+  "date": "2026-11-11",
+  "day": "11 Nov",
+  "headline": "NTPC Green Energy seeks bidders for the balance of system of a 250 MW / 1,000 MWh battery storage project at Kayamkulam, Kerala; NTPC supplies the battery containers, BMS and grid-forming inverters itself, and bids close on 11 Dec",
+  "seg": "BESS",
+  "so": "A 1 GWh grid-forming storage build in Kerala with batteries bought separately by NTPC: another large cell and container order to come in India.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "India BESS",
+  "effect": "1 GWh tender",
+  "direction": "up",
+  "source": "SolarQuarter",
+  "url": "https://solarquarter.com/2026/11/11/ntpc-green-energy-invites-bids-for-250-mw-1000-mwh-battery-storage-project-at-kayamkulam/",
+  "sources": "SolarQuarter",
+  "alert": true,
+  "alert_reason": "1 GWh India tender",
+  "short": "NTPC Green tenders works for a 1 GWh battery project in Kerala",
+  "added": "2026-11-12",
+  "archived": "2026-12-12"
  },
  {
   "id": "n233",

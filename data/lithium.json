@@ -710,5 +710,21 @@
   "source": "SMM weekly analysis",
   "url": "https://news.metal.com/newscontent/MGWK5XT7TGHXYZ4PUKA2HDYSUUIJS5DB543EZAI-smm-analysis-spot-lithium-carbonate-prices-moved-sideways-this-week-with-production-pulling-back-notably-and-inventory-continuing-to-destock",
   "note": "SMM battery-grade spot about $12,930 on 10 Dec, down about $80 from 4 Dec (−0.6% on the week); −0.5% vs 9 Dec"
+ },
+ {
+  "date": "2026-12-11",
+  "series": "Futures",
+  "usd_t": 12830,
+  "source": "SMM daily review (GFEX most-traded contract LC2701)",
+  "url": "https://news.metal.com/newscontent/AW4VCVW5NGN4GWB6LCL7CU4OJJ3IRLGLCHJWVPY-smm-lithium-carbonate-daily-review-on-december-11-the-average-spot-price-of-lithium-carbonate-fell-by-1050-yuanmt-while-the-most-traded-futures-contract-bottomed-out-and-closed-higher-on-reduced-positions",
+  "note": "GFEX most-traded LC2701 fell to a low, rebounded and closed about $12,830 on 11 Dec, +0.6% vs 10 Dec, as positions were cut"
+ },
+ {
+  "date": "2026-12-11",
+  "series": "Spot",
+  "usd_t": 12780,
+  "source": "SMM daily review",
+  "url": "https://news.metal.com/newscontent/AW4VCVW5NGN4GWB6LCL7CU4OJJ3IRLGLCHJWVPY-smm-lithium-carbonate-daily-review-on-december-11-the-average-spot-price-of-lithium-carbonate-fell-by-1050-yuanmt-while-the-most-traded-futures-contract-bottomed-out-and-closed-higher-on-reduced-positions",
+  "note": "SMM battery-grade spot averaged about $12,780 on 11 Dec (range $12,540–$13,010), −1.2% vs 10 Dec; long-contract buyers hold back on restocking"
  }
 ]

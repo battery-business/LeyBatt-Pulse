@@ -108,6 +108,18 @@
    "applies": "Heavy trucks",
    "source": "Autocar Professional",
    "url": "https://www.autocarpro.in/news/blue-energy-motors-and-hpcl-open-heavy-duty-truck-battery-swapping-station-in-bhiwandi-135479"
+  },
+  {
+   "id": "s-cn-solidstate-safety",
+   "name": "China: safety technical specifications for solid-state lithium batteries and packs",
+   "kind": "Standard",
+   "scope": "National safety standard for solid-state cells and packs, including how to define 'solid-state' and a nail-penetration test with no fire or heat rise",
+   "status": "Drafting started 10 Dec 2026 (15-month cycle)",
+   "body": "MIIT / China Electronics Standardization Institute",
+   "date": "2026-12-10",
+   "applies": "Solid-state cells and packs (China)",
+   "source": "STAR Market Daily via Longbridge",
+   "url": "https://longbridge.com/en/news/308419982"
   }
  ]
 }

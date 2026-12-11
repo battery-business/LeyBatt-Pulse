@@ -226,6 +226,42 @@
    "bidder": "EVE Energy",
    "source": "SMM morning meeting summary, 13 Nov 2026",
    "url": "https://news.metal.com/newscontent/VKOMWTK3JW46E3PFJXTLASBIFAFJVGMCULDL62I-smm-cobalt-lithium-morning-meeting-summary-lithium-prices-stabilize-at-low-levels-cobalt-prices-retreat-after-rapid-rise-new-energy-demand-remains-under-pressure"
+  },
+  {
+   "date": "2026-12-08",
+   "when": "Dec 2026",
+   "buyer": "CATL online store (list price, not a tender)",
+   "size": "314 Ah",
+   "kind": "list",
+   "yuan_wh": 0.396,
+   "usd_kwh": 52.3,
+   "bidder": "CATL",
+   "source": "CarNewsChina, 8 Dec 2026",
+   "url": "https://carnewschina.com/2026/12/08/catl-slashes-online-store-prices-for-chinas-black-friday-314-ah-lfp-cells-now-59-usd-kwh/"
+  },
+  {
+   "date": "2026-12-08",
+   "when": "Dec 2026",
+   "buyer": "CATL online store (list price, not a tender)",
+   "size": "280 Ah",
+   "kind": "list",
+   "yuan_wh": 0.485,
+   "usd_kwh": 64.1,
+   "bidder": "CATL",
+   "source": "CarNewsChina, 8 Dec 2026",
+   "url": "https://carnewschina.com/2026/12/08/catl-slashes-online-store-prices-for-chinas-black-friday-314-ah-lfp-cells-now-59-usd-kwh/"
+  },
+  {
+   "date": "2026-12-08",
+   "when": "Dec 2026",
+   "buyer": "CATL online store (list price, not a tender)",
+   "size": "587 Ah",
+   "kind": "list",
+   "yuan_wh": 0.435,
+   "usd_kwh": 57.5,
+   "bidder": "CATL",
+   "source": "CarNewsChina, 8 Dec 2026",
+   "url": "https://carnewschina.com/2026/12/08/catl-slashes-online-store-prices-for-chinas-black-friday-314-ah-lfp-cells-now-59-usd-kwh/"
   }
  ]
 }

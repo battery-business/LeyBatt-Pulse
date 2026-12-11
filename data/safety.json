@@ -119,6 +119,19 @@
    "lesson": null,
    "source": "Focus Taiwan",
    "url": "https://focustaiwan.tw/society/202612010021"
+  },
+  {
+   "id": "r-icbus-evsb-2026",
+   "date": "2026-11-25",
+   "kind": "Recall",
+   "place": "United States",
+   "country": "USA",
+   "operator": "IC Bus (International)",
+   "what": "Recall of 2,286 CE-series electric school buses (model years 2022–2027, NHTSA campaign 26V786): high-voltage battery cables can loosen and cut drive power; dealers will fit new fasteners and replace cables or the battery if needed, free of charge",
+   "cause": "High-voltage battery cables can loosen",
+   "lesson": null,
+   "source": "GSM Global News",
+   "url": "https://gsmglobalnews.com/article/d20261209-ncw0312-icbus1.html"
   }
  ]
 }

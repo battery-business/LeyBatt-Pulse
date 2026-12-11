@@ -64,7 +64,11 @@
 
   const fail = (box, msg = 'Failed to load') => box.replaceChildren(el('div', 'fail', msg));
   const measure = (svg, texts, size = 12) => { const g = svg.append('g').attr('font-size', size); const w = d3.max(texts, (s) => g.append('text').text(s).node().getComputedTextLength()) || 0; g.remove(); return w; };
-  const axisStyle = (g) => { g.attr('font-size', null).attr('font-family', null); g.selectAll('text').attr('fill', css('--muted')).attr('font-size', 12); g.selectAll('line').attr('stroke', css('--grid')); g.select('.domain').remove(); };
+  const axisStyle = (g) => { g.attr('font-size', null).attr('font-family', null); g.selectAll('text').attr('fill', css('--muted')).attr('font-size', 12); g.selectAll('line').attr('stroke', css('--grid')); g.select('.domain').remove();
+    // a date label at either edge of the chart is drawn inward, so it is not cut off
+    const sv = g.node() && g.node().ownerSVGElement; const vw = sv && sv.viewBox && sv.viewBox.baseVal ? sv.viewBox.baseVal.width : 0;
+    if (vw) g.selectAll('.tick').each(function () { const m = /translate\(([\d.-]+),\s*0\)/.exec(this.getAttribute('transform') || ''); if (!m) return; const t = d3.select(this).select('text'); const w = t.node() ? t.node().getComputedTextLength() : 0;
+      const x = +m[1]; if (x + w / 2 > vw - 2) t.attr('text-anchor', 'end').attr('dx', '0.4em'); else if (x - w / 2 < 2) t.attr('text-anchor', 'start').attr('dx', '-0.4em'); }); };
   const srcLinks = (p, rows) => {
     if (!p) return;
     p.replaceChildren(document.createTextNode('Sources: '));
@@ -91,13 +95,16 @@
     const padY = (hi - lo) * 0.12 || hi * 0.05;
     const yS = d3.scaleLinear([Math.max(0, lo - padY), hi + padY], [H - 30, 14]).nice();
     const ticks = yS.ticks(5);
-    const left = measure(svg, ticks.map(fmt)) + 12;
-    const right = measure(svg, vis.map((s) => s.name + ' ' + fmt(s.points[s.points.length - 1].v))) + 16;
+    const tfmt = ticks.every(Number.isInteger) ? (v) => fmt(v).replace(/\.0+(?!\d)/, '') : fmt;
+    const left = measure(svg, ticks.map(tfmt)) + 12;
+    const labW = measure(svg, vis.map((s) => s.name + ' ' + fmt(s.points[s.points.length - 1].v))) + 16;
+    const inside = labW > (W - left) * 0.3; // narrow screens: the line names and latest values go in a legend under the chart
+    const right = inside ? 10 : labW;
     let [x0, x1] = d3.extent(pts, (p) => p.d);
     if (+x0 === +x1) { x0 = new Date(+x0 - 3 * 864e5); x1 = new Date(+x1 + 3 * 864e5); }
     const xS = d3.scaleUtc([x0, x1], [left, W - right]);
     const span = (x1 - x0) / 864e5;
-    svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(yS).tickValues(ticks).tickFormat(fmt).tickSize(-(W - left - right))).call(axisStyle);
+    svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(yS).tickValues(ticks).tickFormat(tfmt).tickSize(-(W - left - right))).call(axisStyle);
     svg.append('g').attr('transform', `translate(0,${H - 30})`).call(d3.axisBottom(xS).ticks(timeTicks(xS, 80).t).tickFormat(timeTicks(xS, 80).f).tickSize(0).tickPadding(10)).call(axisStyle);
     svg.append('line').attr('x1', left).attr('x2', W - right).attr('y1', H - 30).attr('y2', H - 30).attr('stroke', css('--axis'));
     const r = pts.length > 60 ? 2.5 : 3.5;
@@ -111,13 +118,14 @@
       const withGaps = s.points.flatMap((p, i) => (i && (p.d - s.points[i - 1].d) / 864e5 > 75 ? [null, p] : [p])); // no line across months with no readings
       s.points.forEach((p, i) => { if (i && (p.d - s.points[i - 1].d) / 864e5 > 75) { gaps = true; svg.append('line').attr('x1', xS(s.points[i - 1].d)).attr('y1', yS(s.points[i - 1].v)).attr('x2', xS(p.d)).attr('y2', yS(p.v)).attr('stroke', s.color).attr('stroke-width', 1.5).attr('stroke-dasharray', '2 5').attr('stroke-linecap', 'round').attr('opacity', 0.7); } }); // dashed: no readings in between
       svg.append('path').datum(withGaps).attr('class', 'drawline').attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('d', d3.line().defined((p) => p != null).x((p) => xS(p.d)).y((p) => yS(p.v)));
-      if (!dense(s)) svg.append('g').selectAll('circle').data(s.points).join('circle').attr('class', 'dot').attr('cx', (p) => xS(p.d)).attr('cy', (p) => yS(p.v)).attr('r', r).attr('fill', s.color).attr('stroke', css('--panel')).attr('stroke-width', 1.2);
+      if (!dense(s)) svg.append('g').selectAll('circle').data(s.points.length <= 12 ? s.points : s.points.filter((p, i, a) => i === a.length - 1 || (i > 0 ? (p.d - a[i - 1].d) / 864e5 : 99) > 14 || (i < a.length - 1 ? (a[i + 1].d - p.d) / 864e5 : 99) > 14)).join('circle').attr('class', 'dot').attr('cx', (p) => xS(p.d)).attr('cy', (p) => yS(p.v)).attr('r', r).attr('fill', s.color).attr('stroke', css('--panel')).attr('stroke-width', 1.2);
       const last = s.points[s.points.length - 1];
-      labels.push({ x: xS(last.d) + 8, y: yS(last.v) + 4, text: s.name + ' ' + fmt(last.v), color: s.color });
+      labels.push(inside ? { x: xS(last.d), y: yS(last.v) - 7, text: s.name + ' ' + fmt(last.v), color: s.color } : { x: xS(last.d) + 8, y: yS(last.v) + 4, text: s.name + ' ' + fmt(last.v), color: s.color });
     });
     labels.sort((a, b) => a.y - b.y);
     for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 15) labels[i].y = labels[i - 1].y + 15;
-    labels.forEach((l) => svg.append('text').attr('x', l.x).attr('y', l.y).attr('font-size', 12).attr('font-weight', 600).attr('fill', l.color).text(l.text));
+    if (inside) { const lg = el('div', 'tlegend chart-key'); [...labels].sort((a, b) => a.y - b.y).forEach((l) => { const x = el('span'); const i = el('i', 'dt'); i.style.background = l.color; x.append(i, document.createTextNode(l.text)); lg.appendChild(x); }); box.appendChild(lg); }
+    else labels.forEach((l) => svg.append('text').attr('x', l.x).attr('y', l.y).attr('font-size', 12).attr('font-weight', 600).attr('fill', l.color).text(l.text));
     // crosshair
     const rule = svg.append('line').attr('y1', 14).attr('y2', H - 30).attr('stroke', css('--axis')).attr('stroke-dasharray', '3 3').attr('opacity', 0);
     const hl = svg.append('g');
@@ -142,7 +150,9 @@
     if (gaps) box.appendChild(el('p', 'chart-note', 'Dotted line: no published readings between those dates.'));
     if (rangeDays) { // say so when a line has less history than the period chosen
       const late = vis.filter((s) => +s.points[0].d > +cutoff + 45 * 864e5);
-      if (late.length) box.appendChild(el('p', 'chart-note', late.map((s) => `${s.name}: readings start ${d3.utcFormat('%b %Y')(s.points[0].d)}${s.since ? ` (${s.since})` : ''}`).join(' · ') + '.'));
+      const mon = (s) => d3.utcFormat('%b %Y')(s.points[0].d);
+      if (late.length && late.length === vis.length && new Set(late.map(mon)).size === 1 && !late.some((s) => s.since)) box.appendChild(el('p', 'chart-note', `Readings start ${mon(late[0])}.`));
+      else if (late.length) box.appendChild(el('p', 'chart-note', late.map((s) => `${s.name}: readings start ${mon(s)}${s.since ? ` (${s.since})` : ''}`).join(' · ') + '.'));
     }
     drawIn(box);
   }
@@ -699,10 +709,12 @@
     });
   }
 
-  function rangeSeg(key, onChange) {
+  // span: days of data in the chart. Periods as long as the data or longer would all draw the same chart, so only "All" stands for them.
+  const effRange = (key, span) => (span && S.range[key] && S.range[key] >= span ? 0 : S.range[key]);
+  function rangeSeg(key, onChange, span = 0) {
     const seg = $(`[data-range-for="${key}"]`); if (!seg || seg.childElementCount) return;
-    RANGES.forEach(([lab, days]) => {
-      const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', String(S.range[key] === days));
+    RANGES.filter(([, days]) => !span || !days || days < span).forEach(([lab, days]) => {
+      const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', String(effRange(key, span) === days));
       b.addEventListener('click', () => { S.range[key] = days; $$('button', seg).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); onChange(); });
       seg.appendChild(b);
     });
@@ -3920,13 +3932,15 @@
       const s = section(CT[0], CT[1]);
       const cb = el('div', 'chart');
       const pts = (rows, key) => rows.map((r) => ({ d: parse(r.date), v: +r[key], source: r.source || 'InfoLink' })).filter((p) => p.v > 0);
+      const spanOf = (dates) => { const ds = dates.filter(Boolean).map((x) => +parse(x)); return ds.length ? (d3.max(ds) - d3.min(ds)) / 864e5 : 0; };
+      const chainSpan = c.chart === 'systems' ? spanOf(weekly().map((r) => r.date)) : c.chart === 'cells' ? spanOf([...(D.cell314 || []), ...((D.evcells || {}).series || [])].map((r) => r.date)) : 0;
       const draw = () => {
-        const o = { rangeDays: S.range.chain };
+        const o = { rangeDays: effRange('chain', chainSpan) };
         if (c.chart === 'lithium') timeChart(cb, [{ name: 'Li₂CO₃ futures', color: css('--l1'), points: futHist(), since: FUT_SINCE() }, { name: 'Li₂CO₃ spot', color: css('--l4'), points: spotAll() }], { fmt: fmtUsd0, ...o });
         else if (c.chart === 'cells') timeChart(cb, [{ name: '314 Ah storage', color: css('--l2'), points: pts([...(D.cell314 || [])].sort((x, y) => d3.ascending(x.date, y.date)), 'usd_kwh') }, { name: 'EV cell', color: css('--l5'), points: pts((D.evcells || {}).series || [], 'usd_kwh') }], { fmt: fmtUsd1, ...o });
         else if (c.chart === 'systems') timeChart(cb, [{ name: '2-hour AC', color: css('--l1'), points: pts(weekly(), 'ac_2h') }, { name: '4-hour AC', color: css('--l3'), points: pts(weekly(), 'ac_4h') }, { name: '2-hour DC block', color: css('--l5'), points: pts(weekly(), 'dc_2h') }], { fmt: fmtUsd1, ...o });
       };
-      if (c.chart !== 'tenders') { const sg = el('div', 'seg chp-range'); sg.dataset.rangeFor = 'chain'; sg.setAttribute('role', 'group'); sg.setAttribute('aria-label', 'Time range'); s.appendChild(sg); rangeSeg('chain', draw); }
+      if (c.chart !== 'tenders') { const sg = el('div', 'seg chp-range'); sg.dataset.rangeFor = 'chain'; sg.setAttribute('role', 'group'); sg.setAttribute('aria-label', 'Time range'); s.appendChild(sg); rangeSeg('chain', draw, chainSpan); }
       s.appendChild(cb); draw();
       const FK = { lithium: ['lithium'], cells: ['cell_ess', 'cell_ev'], systems: ['sys4', 'sys2', 'dc2'] }[c.chart];
       if (FK) {

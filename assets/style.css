@@ -1928,3 +1928,4 @@ table th.numh { text-align: right; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 :root[data-theme="dark"] .ch-switch button .n { color: #0b1220; }
 .cm-p.avg .cm-pk { white-space: normal; }
+.chart-key { margin-top: 6px; }

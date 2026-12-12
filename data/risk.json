@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-12",
- "generated": "2026-12-12T12:22:05+00:00",
+ "asof": "2026-12-13",
+ "generated": "2026-12-12T22:40:25+00:00",
  "horizons": {
   "h3": {
    "label": "Next 3 months",
@@ -111,39 +111,39 @@
    },
    "h3": {
     "price": {
-     "score": 4.4,
+     "score": 4.5,
      "level": "Elevated",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 0.0,
-       "detail": "1 month −8.1% · 3 months −37.6% (rising prices push the score up)",
+       "score": 0.2,
+       "detail": "1 month −7.7% · 3 months −36.5% (rising prices push the score up)",
        "key": "momentum",
        "weight": 35,
        "prev": 0.0,
-       "prev_detail": "1 month −6.8% · 3 months −39.5% (rising prices push the score up)",
-       "moved": 0.0
+       "prev_detail": "1 month −8.1% · 3 months −39.6% (rising prices push the score up)",
+       "moved": 0.07
       },
       {
        "label": "How much the price swings",
        "score": 8.7,
-       "detail": "About 53% a year, from 122 price moves in the last 6 months",
+       "detail": "About 53% a year, from 121 price moves in the last 6 months",
        "key": "volatility",
        "weight": 24,
        "prev": 8.9,
-       "prev_detail": "About 54% a year, from 122 price moves in the last 6 months",
+       "prev_detail": "About 54% a year, from 121 price moves in the last 6 months",
        "moved": -0.05
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 12,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.08
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.16
       },
       {
        "label": "What forecasters expect",
@@ -176,7 +176,7 @@
       },
       {
        "label": "Price news",
-       "score": 5.9,
+       "score": 5.8,
        "detail": "4 recent stories (pushing prices up)",
        "items": [
         {
@@ -211,7 +211,7 @@
        "key": "price_news",
        "weight": 12,
        "prev": 6.1,
-       "moved": -0.02
+       "moved": -0.04
       },
       {
        "label": "Known cost changes ahead",
@@ -224,7 +224,7 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": -0.1
     },
     "supply": {
@@ -315,11 +315,11 @@
        "moved": 0.06
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.2
     },
     "confidence": "High",
-    "obs180": 123
+    "obs180": 122
    },
    "h12": {
     "price": {
@@ -328,34 +328,34 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 0.0,
-       "detail": "1 month −8.1% · 3 months −37.6% (rising prices push the score up)",
+       "score": 0.2,
+       "detail": "1 month −7.7% · 3 months −36.5% (rising prices push the score up)",
        "key": "momentum",
        "weight": 17,
        "prev": 0.0,
-       "prev_detail": "1 month −6.8% · 3 months −39.5% (rising prices push the score up)",
-       "moved": 0.0
+       "prev_detail": "1 month −8.1% · 3 months −39.6% (rising prices push the score up)",
+       "moved": 0.03
       },
       {
        "label": "How much the price swings",
        "score": 8.7,
-       "detail": "About 53% a year, from 122 price moves in the last 6 months",
+       "detail": "About 53% a year, from 121 price moves in the last 6 months",
        "key": "volatility",
        "weight": 25,
        "prev": 8.9,
-       "prev_detail": "About 54% a year, from 122 price moves in the last 6 months",
+       "prev_detail": "About 54% a year, from 121 price moves in the last 6 months",
        "moved": -0.05
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 8,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.06
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.1
       },
       {
        "label": "What forecasters expect",
@@ -388,7 +388,7 @@
       },
       {
        "label": "Price news",
-       "score": 5.9,
+       "score": 5.8,
        "detail": "4 recent stories (pushing prices up)",
        "items": [
         {
@@ -436,7 +436,7 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.1
     },
     "supply": {
@@ -511,7 +511,7 @@
       },
       {
        "label": "Rule changes and deadlines ahead",
-       "score": 5.8,
+       "score": 5.9,
        "detail": "1 dated change(s) within the horizon",
        "items": [
         {
@@ -524,21 +524,16 @@
        "key": "supply_dates",
        "weight": 30,
        "prev": 5.8,
-       "moved": 0.0
+       "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "confidence": "High",
-    "obs180": 123
+    "obs180": 122
    },
    "trend": [
-    [
-     "2026-11-17",
-     4.0,
-     4.3
-    ],
     [
      "2026-11-18",
      3.8,
@@ -663,6 +658,11 @@
      "2026-12-12",
      4.4,
      4.7
+    ],
+    [
+     "2026-12-13",
+     4.5,
+     4.7
     ]
    ]
   },
@@ -689,33 +689,33 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 2.1,
-       "detail": "1 month −4.1% · 3 months −22.6% (rising prices push the score up)",
+       "score": 2.2,
+       "detail": "1 month −3.9% · 3 months −21.7% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
-       "prev": 2.1,
-       "prev_detail": "1 month −3.5% · 3 months −24.2% (rising prices push the score up)",
-       "moved": 0.0
+       "prev": 2.0,
+       "prev_detail": "1 month −4.1% · 3 months −24.3% (rising prices push the score up)",
+       "moved": 0.07
       },
       {
        "label": "How much the price swings",
        "score": 4.6,
-       "detail": "About 31% a year, from 122 price moves in the last 6 months",
+       "detail": "About 31% a year, from 121 price moves in the last 6 months",
        "key": "volatility",
        "weight": 22,
-       "prev": 4.8,
-       "moved": -0.04
+       "prev": 4.7,
+       "moved": -0.02
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 11,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.08
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.14
       },
       {
        "label": "What forecasters expect",
@@ -737,12 +737,12 @@
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 4.4,
-       "detail": "Lithium price risk 4.4/10 feeds into this material's cost",
+       "score": 4.5,
+       "detail": "Lithium price risk 4.5/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 11,
-       "prev": 4.5,
-       "prev_detail": "Lithium price risk 4.5/10 feeds into this material's cost",
+       "prev": 4.6,
+       "prev_detail": "Lithium price risk 4.6/10 feeds into this material's cost",
        "moved": -0.01
       },
       {
@@ -781,7 +781,7 @@
        "moved": 0.01
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": -0.1
     },
     "supply": {
@@ -826,11 +826,11 @@
        "moved": 0.06
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 123
+    "obs180": 122
    },
    "h12": {
     "price": {
@@ -839,33 +839,33 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 2.1,
-       "detail": "1 month −4.1% · 3 months −22.6% (rising prices push the score up)",
+       "score": 2.2,
+       "detail": "1 month −3.9% · 3 months −21.7% (rising prices push the score up)",
        "key": "momentum",
        "weight": 17,
-       "prev": 2.1,
-       "prev_detail": "1 month −3.5% · 3 months −24.2% (rising prices push the score up)",
-       "moved": 0.0
+       "prev": 2.0,
+       "prev_detail": "1 month −4.1% · 3 months −24.3% (rising prices push the score up)",
+       "moved": 0.03
       },
       {
        "label": "How much the price swings",
        "score": 4.6,
-       "detail": "About 31% a year, from 122 price moves in the last 6 months",
+       "detail": "About 31% a year, from 121 price moves in the last 6 months",
        "key": "volatility",
        "weight": 25,
-       "prev": 4.8,
-       "moved": -0.05
+       "prev": 4.7,
+       "moved": -0.03
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 8,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.06
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.1
       },
       {
        "label": "What forecasters expect",
@@ -931,7 +931,7 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": -0.1
     },
     "supply": {
@@ -976,18 +976,13 @@
        "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 123
+    "obs180": 122
    },
    "trend": [
-    [
-     "2026-11-17",
-     3.8,
-     4.9
-    ],
     [
      "2026-11-18",
      3.8,
@@ -1112,6 +1107,11 @@
      "2026-12-12",
      3.8,
      6.0
+    ],
+    [
+     "2026-12-13",
+     3.8,
+     6.0
     ]
    ]
   },
@@ -1133,7 +1133,7 @@
    },
    "h3": {
     "price": {
-     "score": 4.1,
+     "score": 4.0,
      "level": "Elevated",
      "drivers": [
       {
@@ -1159,14 +1159,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 14,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.1
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.18
       },
       {
        "label": "What forecasters expect",
@@ -1223,8 +1223,8 @@
        "moved": 0.01
       }
      ],
-     "prev_date": "2026-12-05",
-     "change": -0.1
+     "prev_date": "2026-12-06",
+     "change": -0.2
     },
     "supply": {
      "score": 6.4,
@@ -1252,7 +1252,7 @@
       },
       {
        "label": "Rule changes and deadlines ahead",
-       "score": 6.6,
+       "score": 6.7,
        "detail": "1 dated change(s) within the horizon",
        "items": [
         {
@@ -1264,11 +1264,11 @@
        ],
        "key": "supply_dates",
        "weight": 30,
-       "prev": 6.3,
+       "prev": 6.4,
        "moved": 0.09
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.1
     },
     "confidence": "Low",
@@ -1302,14 +1302,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 10,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.07
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.13
       },
       {
        "label": "What forecasters expect",
@@ -1366,7 +1366,7 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": -0.1
     },
     "supply": {
@@ -1411,18 +1411,13 @@
        "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "confidence": "Low",
     "obs180": 0
    },
    "trend": [
-    [
-     "2026-11-17",
-     4.1,
-     5.5
-    ],
     [
      "2026-11-18",
      4.1,
@@ -1547,6 +1542,11 @@
      "2026-12-12",
      4.1,
      6.4
+    ],
+    [
+     "2026-12-13",
+     4.0,
+     6.4
     ]
    ]
   },
@@ -1568,7 +1568,7 @@
    },
    "h3": {
     "price": {
-     "score": 4.1,
+     "score": 4.0,
      "level": "Elevated",
      "drivers": [
       {
@@ -1593,14 +1593,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 10,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.07
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.13
       },
       {
        "label": "What forecasters expect",
@@ -1623,17 +1623,17 @@
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 4.4,
-       "detail": "Lithium price risk 4.4/10 feeds into this material's cost",
+       "score": 4.5,
+       "detail": "Lithium price risk 4.5/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 10,
-       "prev": 4.5,
-       "prev_detail": "Lithium price risk 4.5/10 feeds into this material's cost",
+       "prev": 4.6,
+       "prev_detail": "Lithium price risk 4.6/10 feeds into this material's cost",
        "moved": -0.01
       },
       {
        "label": "Price news",
-       "score": 6.0,
+       "score": 5.9,
        "detail": "4 recent stories (pushing prices up)",
        "items": [
         {
@@ -1668,11 +1668,11 @@
        "key": "price_news",
        "weight": 10,
        "prev": 6.2,
-       "moved": -0.02
+       "moved": -0.03
       },
       {
        "label": "Known cost changes ahead",
-       "score": 7.5,
+       "score": 7.6,
        "detail": "1 dated change(s) within the horizon",
        "items": [
         {
@@ -1685,14 +1685,14 @@
        "key": "price_dates",
        "weight": 10,
        "prev": 7.4,
-       "moved": 0.01
+       "moved": 0.02
       }
      ],
-     "prev_date": "2026-12-05",
-     "change": 0.0
+     "prev_date": "2026-12-06",
+     "change": -0.1
     },
     "supply": {
-     "score": 4.8,
+     "score": 5.1,
      "level": "Elevated",
      "drivers": [
       {
@@ -1707,8 +1707,8 @@
       },
       {
        "label": "Supply news",
-       "score": 1.8,
-       "detail": "3 recent stories (easing)",
+       "score": 2.6,
+       "detail": "2 recent stories (tightening)",
        "items": [
         {
          "id": "n277",
@@ -1716,13 +1716,6 @@
          "text": "EVE Energy's chairman says demand for its 702 Ah large storage cell is strong and supply is short, and expects large-cylindrical cell deliveries to exceed 100 GWh in 2027–2028",
          "url": "https://news.metal.com/newscontent/4EO5O4QTZYQPHMVS4DLNJRJQ2VVZ7I6VGKVZM4I-battery-eve-projects-large-cylindrical-deliveries-to-exceed-100-gwh-in-2027-2028",
          "s": 1
-        },
-        {
-         "id": "n211",
-         "date": "2026-11-12",
-         "text": "22 firms bid for India's 10 GWh storage-cell PLI round",
-         "url": "https://www.millenniumpost.in/business/ril-vikram-solar-among-22-bidders-for-10-gwh-acc-mfg-capacity-under-pli-683007",
-         "s": -1
         },
         {
          "id": "n38",
@@ -1734,12 +1727,12 @@
        ],
        "key": "supply_news",
        "weight": 30,
-       "prev": 1.8,
-       "moved": 0.0
+       "prev": 2.7,
+       "moved": -0.03
       },
       {
        "label": "Rule changes and deadlines ahead",
-       "score": 3.5,
+       "score": 3.6,
        "detail": "1 dated change(s) within the horizon",
        "items": [
         {
@@ -1751,11 +1744,11 @@
        ],
        "key": "supply_dates",
        "weight": 30,
-       "prev": 3.4,
+       "prev": 3.5,
        "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "confidence": "High",
@@ -1763,7 +1756,7 @@
    },
    "h12": {
     "price": {
-     "score": 5.2,
+     "score": 5.1,
      "level": "Elevated",
      "drivers": [
       {
@@ -1788,14 +1781,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 6,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.04
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.08
       },
       {
        "label": "What forecasters expect",
@@ -1828,7 +1821,7 @@
       },
       {
        "label": "Price news",
-       "score": 6.0,
+       "score": 5.9,
        "detail": "4 recent stories (pushing prices up)",
        "items": [
         {
@@ -1879,15 +1872,15 @@
        ],
        "key": "price_dates",
        "weight": 24,
-       "prev": 7.8,
-       "moved": 0.02
+       "prev": 7.9,
+       "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
-     "change": 0.0
+     "prev_date": "2026-12-06",
+     "change": -0.1
     },
     "supply": {
-     "score": 5.8,
+     "score": 6.0,
      "level": "Elevated",
      "drivers": [
       {
@@ -1902,8 +1895,8 @@
       },
       {
        "label": "Supply news",
-       "score": 1.8,
-       "detail": "3 recent stories (easing)",
+       "score": 2.6,
+       "detail": "2 recent stories (tightening)",
        "items": [
         {
          "id": "n277",
@@ -1911,13 +1904,6 @@
          "text": "EVE Energy's chairman says demand for its 702 Ah large storage cell is strong and supply is short, and expects large-cylindrical cell deliveries to exceed 100 GWh in 2027–2028",
          "url": "https://news.metal.com/newscontent/4EO5O4QTZYQPHMVS4DLNJRJQ2VVZ7I6VGKVZM4I-battery-eve-projects-large-cylindrical-deliveries-to-exceed-100-gwh-in-2027-2028",
          "s": 1
-        },
-        {
-         "id": "n211",
-         "date": "2026-11-12",
-         "text": "22 firms bid for India's 10 GWh storage-cell PLI round",
-         "url": "https://www.millenniumpost.in/business/ril-vikram-solar-among-22-bidders-for-10-gwh-acc-mfg-capacity-under-pli-683007",
-         "s": -1
         },
         {
          "id": "n38",
@@ -1929,8 +1915,8 @@
        ],
        "key": "supply_news",
        "weight": 15,
-       "prev": 1.8,
-       "moved": 0.0
+       "prev": 2.7,
+       "moved": -0.02
       },
       {
        "label": "Rule changes and deadlines ahead",
@@ -1950,18 +1936,13 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "confidence": "High",
     "obs180": 22
    },
    "trend": [
-    [
-     "2026-11-17",
-     4.2,
-     4.7
-    ],
     [
      "2026-11-18",
      4.2,
@@ -2086,6 +2067,11 @@
      "2026-12-12",
      4.1,
      4.8
+    ],
+    [
+     "2026-12-13",
+     4.0,
+     5.1
     ]
    ]
   },
@@ -2133,14 +2119,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 10,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.07
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.13
       },
       {
        "label": "What forecasters expect",
@@ -2163,12 +2149,12 @@
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 4.4,
-       "detail": "Lithium price risk 4.4/10 feeds into this material's cost",
+       "score": 4.5,
+       "detail": "Lithium price risk 4.5/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 10,
-       "prev": 4.5,
-       "prev_detail": "Lithium price risk 4.5/10 feeds into this material's cost",
+       "prev": 4.6,
+       "prev_detail": "Lithium price risk 4.6/10 feeds into this material's cost",
        "moved": -0.01
       },
       {
@@ -2212,7 +2198,7 @@
       },
       {
        "label": "Known cost changes ahead",
-       "score": 7.5,
+       "score": 7.6,
        "detail": "1 dated change(s) within the horizon",
        "items": [
         {
@@ -2225,14 +2211,14 @@
        "key": "price_dates",
        "weight": 10,
        "prev": 7.4,
-       "moved": 0.01
+       "moved": 0.02
       }
      ],
-     "prev_date": "2026-12-05",
-     "change": 0.1
+     "prev_date": "2026-12-06",
+     "change": 0.0
     },
     "supply": {
-     "score": 4.2,
+     "score": 4.3,
      "level": "Elevated",
      "drivers": [
       {
@@ -2317,7 +2303,7 @@
       },
       {
        "label": "Rule changes and deadlines ahead",
-       "score": 3.5,
+       "score": 3.6,
        "detail": "1 dated change(s) within the horizon",
        "items": [
         {
@@ -2329,11 +2315,11 @@
        ],
        "key": "supply_dates",
        "weight": 30,
-       "prev": 3.4,
+       "prev": 3.5,
        "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": -0.3
     },
     "confidence": "Low",
@@ -2367,14 +2353,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 6,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.04
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.08
       },
       {
        "label": "What forecasters expect",
@@ -2458,12 +2444,12 @@
        ],
        "key": "price_dates",
        "weight": 24,
-       "prev": 7.8,
-       "moved": 0.02
+       "prev": 7.9,
+       "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
-     "change": 0.1
+     "prev_date": "2026-12-06",
+     "change": 0.0
     },
     "supply": {
      "score": 5.6,
@@ -2567,18 +2553,13 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": -0.1
     },
     "confidence": "Low",
     "obs180": 2
    },
    "trend": [
-    [
-     "2026-11-17",
-     3.6,
-     4.6
-    ],
     [
      "2026-11-18",
      3.5,
@@ -2703,6 +2684,11 @@
      "2026-12-12",
      3.6,
      4.2
+    ],
+    [
+     "2026-12-13",
+     3.6,
+     4.3
     ]
    ]
   },
@@ -2723,23 +2709,23 @@
    },
    "h3": {
     "price": {
-     "score": 2.2,
+     "score": 2.3,
      "level": "Low",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 1.6,
-       "detail": "1 month −12.4% · 3 months −15.7% (rising prices push the score up)",
+       "score": 1.8,
+       "detail": "1 month −11.8% · 3 months −14.5% (rising prices push the score up)",
        "key": "momentum",
        "weight": 50,
        "prev": 1.3,
-       "prev_detail": "1 month −14.2% · 3 months −15.8% (rising prices push the score up)",
-       "moved": 0.15
+       "prev_detail": "1 month −13.2% · 3 months −16.7% (rising prices push the score up)",
+       "moved": 0.25
       },
       {
        "label": "How much the price swings",
        "score": 2.9,
-       "detail": "About 21% a year, from 128 price moves in the last 6 months",
+       "detail": "About 21% a year, from 127 price moves in the last 6 months",
        "key": "volatility",
        "weight": 33,
        "prev": 3.0,
@@ -2747,14 +2733,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 17,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.12
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.22
       },
       {
        "label": "What forecasters expect",
@@ -2804,7 +2790,7 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "supply": {
@@ -2842,31 +2828,31 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 129
+    "obs180": 128
    },
    "h12": {
     "price": {
-     "score": 2.4,
+     "score": 2.5,
      "level": "Low",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 1.6,
-       "detail": "1 month −12.4% · 3 months −15.7% (rising prices push the score up)",
+       "score": 1.8,
+       "detail": "1 month −11.8% · 3 months −14.5% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
        "prev": 1.3,
-       "prev_detail": "1 month −14.2% · 3 months −15.8% (rising prices push the score up)",
-       "moved": 0.1
+       "prev_detail": "1 month −13.2% · 3 months −16.7% (rising prices push the score up)",
+       "moved": 0.16
       },
       {
        "label": "How much the price swings",
        "score": 2.9,
-       "detail": "About 21% a year, from 128 price moves in the last 6 months",
+       "detail": "About 21% a year, from 127 price moves in the last 6 months",
        "key": "volatility",
        "weight": 50,
        "prev": 3.0,
@@ -2874,14 +2860,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 17,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.12
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.22
       },
       {
        "label": "What forecasters expect",
@@ -2931,7 +2917,7 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": -0.1
     },
     "supply": {
@@ -2969,18 +2955,13 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 129
+    "obs180": 128
    },
    "trend": [
-    [
-     "2026-11-17",
-     3.2,
-     1.6
-    ],
     [
      "2026-11-18",
      2.8,
@@ -3105,6 +3086,11 @@
      "2026-12-12",
      2.2,
      1.6
+    ],
+    [
+     "2026-12-13",
+     2.3,
+     1.6
     ]
    ]
   },
@@ -3126,23 +3112,23 @@
    },
    "h3": {
     "price": {
-     "score": 3.7,
+     "score": 3.6,
      "level": "Low",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 3.2,
-       "detail": "1 month −5.7% · 3 months −9.1% (rising prices push the score up)",
+       "score": 3.1,
+       "detail": "1 month −5.6% · 3 months −10.1% (rising prices push the score up)",
        "key": "momentum",
        "weight": 50,
-       "prev": 3.3,
-       "prev_detail": "1 month −5.1% · 3 months −9.0% (rising prices push the score up)",
-       "moved": -0.05
+       "prev": 3.5,
+       "prev_detail": "1 month −3.8% · 3 months −9.4% (rising prices push the score up)",
+       "moved": -0.2
       },
       {
        "label": "How much the price swings",
        "score": 5.0,
-       "detail": "About 32% a year, from 128 price moves in the last 6 months",
+       "detail": "About 32% a year, from 127 price moves in the last 6 months",
        "key": "volatility",
        "weight": 33,
        "prev": 4.9,
@@ -3150,14 +3136,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 17,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.12
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.22
       },
       {
        "label": "What forecasters expect",
@@ -3207,8 +3193,8 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
-     "change": -0.2
+     "prev_date": "2026-12-06",
+     "change": -0.4
     },
     "supply": {
      "score": 2.4,
@@ -3245,11 +3231,11 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "confidence": "Low",
-    "obs180": 129
+    "obs180": 128
    },
    "h12": {
     "price": {
@@ -3258,18 +3244,18 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 3.2,
-       "detail": "1 month −5.7% · 3 months −9.1% (rising prices push the score up)",
+       "score": 3.1,
+       "detail": "1 month −5.6% · 3 months −10.1% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
-       "prev": 3.3,
-       "prev_detail": "1 month −5.1% · 3 months −9.0% (rising prices push the score up)",
-       "moved": -0.03
+       "prev": 3.5,
+       "prev_detail": "1 month −3.8% · 3 months −9.4% (rising prices push the score up)",
+       "moved": -0.13
       },
       {
        "label": "How much the price swings",
        "score": 5.0,
-       "detail": "About 32% a year, from 128 price moves in the last 6 months",
+       "detail": "About 32% a year, from 127 price moves in the last 6 months",
        "key": "volatility",
        "weight": 50,
        "prev": 4.9,
@@ -3277,14 +3263,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.7,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.7% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.5,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 17,
-       "prev": 3.4,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.6% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.12
+       "prev": 3.8,
+       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.22
       },
       {
        "label": "What forecasters expect",
@@ -3334,8 +3320,8 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
-     "change": -0.1
+     "prev_date": "2026-12-06",
+     "change": -0.2
     },
     "supply": {
      "score": 2.5,
@@ -3372,18 +3358,13 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-05",
+     "prev_date": "2026-12-06",
      "change": 0.0
     },
     "confidence": "Low",
-    "obs180": 129
+    "obs180": 128
    },
    "trend": [
-    [
-     "2026-11-17",
-     4.4,
-     2.4
-    ],
     [
      "2026-11-18",
      4.2,
@@ -3507,6 +3488,11 @@
     [
      "2026-12-12",
      3.7,
+     2.4
+    ],
+    [
+     "2026-12-13",
+     3.6,
      2.4
     ]
    ]
@@ -3651,381 +3637,381 @@
    "date": "2026-12-11",
    "usd_inr": 92.4251,
    "usd_cny": 6.6806,
-   "m1": -0.017229957839556387,
-   "m3": -0.03275597011567144,
+   "m1": -0.0192905369199442,
+   "m3": -0.03275394563753409,
    "y1": 0.020984142589657084,
    "series": [
     [
-     "2025-11-07",
-     88.6757
+     "2025-11-10",
+     88.6795
     ],
     [
-     "2025-11-12",
-     88.6036
+     "2025-11-13",
+     88.6888
     ],
     [
-     "2025-11-17",
-     88.6048
+     "2025-11-18",
+     88.5626
     ],
     [
-     "2025-11-20",
-     88.7129
+     "2025-11-21",
+     89.6378
     ],
     [
-     "2025-11-25",
-     89.1995
+     "2025-11-26",
+     89.1997
     ],
     [
-     "2025-11-28",
-     89.4782
+     "2025-12-01",
+     89.5434
     ],
     [
-     "2025-12-03",
-     90.1676
+     "2025-12-04",
+     89.8706
     ],
     [
-     "2025-12-08",
-     90.0429
+     "2025-12-09",
+     89.8427
     ],
     [
-     "2025-12-11",
-     90.3197
+     "2025-12-12",
+     90.5255
     ],
     [
-     "2025-12-16",
-     90.9214
+     "2025-12-17",
+     90.3664
     ],
     [
-     "2025-12-19",
-     89.6977
+     "2025-12-22",
+     89.6467
     ],
     [
-     "2025-12-24",
-     89.7391
+     "2025-12-29",
+     89.8997
     ],
     [
-     "2025-12-31",
-     89.8694
+     "2026-01-02",
+     90.1962
     ],
     [
-     "2026-01-06",
-     90.1516
+     "2026-01-07",
+     89.8524
     ],
     [
-     "2026-01-09",
-     90.2195
+     "2026-01-12",
+     90.1634
     ],
     [
-     "2026-01-14",
-     90.3028
+     "2026-01-15",
+     90.3
     ],
     [
-     "2026-01-19",
-     90.8748
+     "2026-01-20",
+     90.9592
     ],
     [
-     "2026-01-22",
-     91.5906
+     "2026-01-23",
+     91.8617
     ],
     [
-     "2026-01-27",
-     91.6154
+     "2026-01-28",
+     91.9434
     ],
     [
-     "2026-01-30",
-     91.9393
+     "2026-02-02",
+     91.5684
     ],
     [
-     "2026-02-04",
-     90.4144
+     "2026-02-05",
+     90.3085
     ],
     [
-     "2026-02-09",
-     90.7265
+     "2026-02-10",
+     90.5396
     ],
     [
-     "2026-02-12",
-     90.5887
+     "2026-02-13",
+     90.6095
     ],
     [
-     "2026-02-17",
-     90.6955
+     "2026-02-18",
+     90.6923
     ],
     [
-     "2026-02-20",
-     90.9454
+     "2026-02-23",
+     90.8987
     ],
     [
-     "2026-02-25",
-     90.9428
+     "2026-02-26",
+     90.9269
     ],
     [
-     "2026-03-02",
-     91.7396
+     "2026-03-03",
+     92.1528
     ],
     [
-     "2026-03-05",
-     91.6486
+     "2026-03-06",
+     91.8385
     ],
     [
-     "2026-03-10",
-     91.9595
+     "2026-03-11",
+     92.0724
     ],
     [
-     "2026-03-13",
-     92.3845
+     "2026-03-16",
+     92.2476
     ],
     [
-     "2026-03-18",
-     92.8957
+     "2026-03-19",
+     93.2483
     ],
     [
-     "2026-03-23",
-     93.2209
+     "2026-03-24",
+     93.8446
     ],
     [
-     "2026-03-26",
-     94.1195
+     "2026-03-27",
+     94.8116
     ],
     [
-     "2026-03-31",
-     93.824
+     "2026-04-01",
+     93.4287
     ],
     [
-     "2026-04-07",
-     93.0081
+     "2026-04-08",
+     92.2205
     ],
     [
-     "2026-04-10",
-     92.8866
+     "2026-04-13",
+     93.3302
     ],
     [
-     "2026-04-15",
-     93.4376
+     "2026-04-16",
+     93.2435
     ],
     [
-     "2026-04-20",
-     93.0719
+     "2026-04-21",
+     93.5051
     ],
     [
-     "2026-04-23",
-     94.1098
+     "2026-04-24",
+     94.2525
     ],
     [
-     "2026-04-28",
-     94.5428
+     "2026-04-29",
+     94.8501
     ],
     [
-     "2026-05-04",
-     95.0927
+     "2026-05-05",
+     95.285
     ],
     [
-     "2026-05-07",
-     94.2549
+     "2026-05-08",
+     94.489
     ],
     [
-     "2026-05-12",
-     95.6368
+     "2026-05-13",
+     95.6716
     ],
     [
-     "2026-05-15",
-     95.9701
+     "2026-05-18",
+     96.35
     ],
     [
-     "2026-05-20",
-     96.825
+     "2026-05-21",
+     96.2053
     ],
     [
-     "2026-05-25",
-     95.2392
+     "2026-05-26",
+     95.6851
     ],
     [
-     "2026-05-28",
-     95.6964
+     "2026-05-29",
+     95.0013
     ],
     [
-     "2026-06-02",
-     95.2738
+     "2026-06-03",
+     95.7099
     ],
     [
-     "2026-06-05",
-     94.9497
+     "2026-06-08",
+     95.7084
     ],
     [
-     "2026-06-10",
-     95.2661
+     "2026-06-11",
+     95.7649
     ],
     [
-     "2026-06-15",
-     94.7148
+     "2026-06-16",
+     94.5605
     ],
     [
-     "2026-06-18",
-     94.3334
+     "2026-06-19",
+     94.3294
     ],
     [
-     "2026-06-23",
-     94.7402
+     "2026-06-24",
+     94.6742
     ],
     [
-     "2026-06-26",
-     94.4044
+     "2026-06-29",
+     94.545
     ],
     [
-     "2026-07-01",
-     95.2486
+     "2026-07-02",
+     95.3974
     ],
     [
-     "2026-07-06",
-     95.4039
+     "2026-07-07",
+     94.9724
     ],
     [
-     "2026-07-09",
-     95.3883
+     "2026-07-10",
+     95.3338
     ],
     [
-     "2026-07-14",
-     96.2047
+     "2026-07-15",
+     96.2599
     ],
     [
-     "2026-07-17",
-     96.2851
+     "2026-07-20",
+     96.4454
     ],
     [
-     "2026-07-22",
-     96.57
+     "2026-07-23",
+     96.5814
     ],
     [
-     "2026-07-27",
-     95.9193
+     "2026-07-28",
+     95.8573
     ],
     [
-     "2026-07-30",
-     95.6849
+     "2026-07-31",
+     95.3848
     ],
     [
-     "2026-08-04",
-     95.3786
+     "2026-08-05",
+     95.1225
     ],
     [
-     "2026-08-07",
-     95.2124
+     "2026-08-10",
+     95.3032
     ],
     [
-     "2026-08-12",
-     95.3391
+     "2026-08-13",
+     95.4409
     ],
     [
-     "2026-08-17",
-     95.6073
+     "2026-08-18",
+     95.687
     ],
     [
-     "2026-08-20",
-     95.7097
+     "2026-08-21",
+     95.7001
     ],
     [
-     "2026-08-25",
-     95.4176
+     "2026-08-26",
+     95.4216
     ],
     [
-     "2026-08-28",
-     95.3865
+     "2026-08-31",
+     95.1716
     ],
     [
-     "2026-09-02",
-     94.975
+     "2026-09-03",
+     94.4899
     ],
     [
-     "2026-09-07",
-     94.4941
+     "2026-09-08",
+     94.8265
     ],
     [
-     "2026-09-10",
-     95.4412
+     "2026-09-11",
+     95.5551
     ],
     [
-     "2026-09-15",
-     95.9602
+     "2026-09-16",
+     95.9643
     ],
     [
-     "2026-09-18",
-     95.8774
+     "2026-09-21",
+     95.8203
     ],
     [
-     "2026-09-23",
-     95.741
+     "2026-09-24",
+     95.9598
     ],
     [
-     "2026-09-28",
-     95.983
+     "2026-09-29",
+     95.985
     ],
     [
-     "2026-10-01",
-     96.3286
+     "2026-10-02",
+     96.3247
     ],
     [
-     "2026-10-06",
-     96.4251
+     "2026-10-07",
+     96.7312
     ],
     [
-     "2026-10-09",
-     96.7308
+     "2026-10-12",
+     95.775
     ],
     [
-     "2026-10-14",
-     95.157
+     "2026-10-15",
+     95.0578
     ],
     [
-     "2026-10-19",
-     94.9301
+     "2026-10-20",
+     94.9255
     ],
     [
-     "2026-10-22",
-     94.8228
+     "2026-10-23",
+     94.9451
     ],
     [
-     "2026-10-27",
-     95.1242
+     "2026-10-28",
+     95.221
     ],
     [
-     "2026-10-30",
-     94.9552
+     "2026-11-02",
+     94.9095
     ],
     [
-     "2026-11-04",
-     94.6408
+     "2026-11-05",
+     94.4757
     ],
     [
-     "2026-11-09",
-     93.9368
+     "2026-11-10",
+     93.9286
     ],
     [
-     "2026-11-12",
-     94.0455
+     "2026-11-13",
+     94.2431
     ],
     [
-     "2026-11-17",
-     93.4753
+     "2026-11-18",
+     93.445
     ],
     [
-     "2026-11-20",
-     92.6752
+     "2026-11-23",
+     92.9148
     ],
     [
-     "2026-11-25",
-     92.235
+     "2026-11-26",
+     92.4501
     ],
     [
-     "2026-11-30",
-     92.3072
+     "2026-12-01",
+     92.5033
     ],
     [
-     "2026-12-03",
-     92.9736
+     "2026-12-04",
+     92.9794
     ],
     [
-     "2026-12-08",
-     92.5401
+     "2026-12-09",
+     92.4986
     ],
     [
      "2026-12-11",

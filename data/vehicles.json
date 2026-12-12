@@ -407,6 +407,24 @@
    "note": "Reference for coaches: uses the same 90 kWh packs as the Volvo group",
    "source": "electrive",
    "url": "https://www.electrive.com/2026/12/01/prevost-unveils-battery-electric-coach-for-north-america/"
+  },
+  {
+   "id": "v-iveco-seway-603",
+   "date": "2026-12-11",
+   "group": "Reference",
+   "maker": "Iveco",
+   "model": "S-eWay Artic",
+   "type": "Heavy tractor (Europe)",
+   "pack_kwh": "603 (97% usable)",
+   "kwh": 603,
+   "km": 600,
+   "chemistry": "LFP",
+   "cell_supplier": null,
+   "charging": "DC 20–80% in about 1 hour at up to 350 kW",
+   "range_km": "Up to 600 (maker, depending on payload and route)",
+   "note": "Reference for heavy tractors: 30 ordered by Spain's Ferquiastur",
+   "source": "electrive",
+   "url": "https://www.electrive.com/2026/12/11/iveco-delivers-30-new-battery-electric-trucks-to-spanish-logistics-firm-ferquiastur/"
   }
  ]
 }

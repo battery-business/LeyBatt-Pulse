@@ -705,5 +705,34 @@
   "changed": "2026-12-05",
   "seg": "BESS",
   "so": "Storage owners would get protection against late discom payments, easing finance for standalone BESS."
+ },
+ {
+  "id": "us-232-batteries",
+  "title": "US Section 232 investigation into battery and energy storage imports",
+  "short": "US battery and storage tariff probe",
+  "region": "Other",
+  "area": "Trade & duty",
+  "status": "Proposed",
+  "date": "2027-01-06",
+  "date_label": "Comments due about 6 Jan 2027 (notice published 16 Dec)",
+  "what": "The US Commerce Department opened a national-security investigation (started 3 Nov, announced 11 Dec) into imports of batteries, high-performance storage systems and parts: cells, cathodes, anodes, electrolytes, inverters and battery management systems. Comments are taken for 21 days after the Federal Register notice of 16 Dec. Findings then go to the President, who can impose tariffs; nothing is imposed yet.",
+  "impact": "No direct cost for an Indian buyer; if US tariffs follow, Chinese cell and storage makers would push more volume into other markets, including India.",
+  "effects": [
+   "Supply easier (long term)",
+   "Compliance"
+  ],
+  "affects": [
+   "Cells",
+   "Storage cells",
+   "BESS"
+  ],
+  "source": "Reuters via CP24, 11 Dec 2026",
+  "url": "https://cp24.com/news/world/2026/12/11/us-opens-tariff-probes-into-imported-batteries-storage-systems",
+  "source2": "Aju Press, 12 Dec 2026",
+  "url2": "https://www.ajupress.com/view/20261212141423942",
+  "checked": "2026-12-13",
+  "changed": "2026-12-13",
+  "seg": "BESS",
+  "so": "Tariff risk on Chinese batteries and storage in the United States: more Chinese supply could look to India."
  }
 ]

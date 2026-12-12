@@ -404,6 +404,17 @@
   "so": "Another NTPC Green storage EPC round closes: more Indian BESS build-out and cell demand in 2027."
  },
  {
+  "date": "2027-01-06",
+  "what": "Comments due on the US Section 232 investigation into imported batteries, storage systems and parts (21 days after the 16 Dec Federal Register notice)",
+  "kind": "Rule change",
+  "source": "Aju Press",
+  "url": "https://www.ajupress.com/view/20261212141423942",
+  "short": "US battery tariff probe comments due",
+  "weight": 2,
+  "seg": "Batteries",
+  "so": "A step toward possible American tariffs on batteries: watch for Chinese cell supply turning to other markets."
+ },
+ {
   "date": "2027-01-07",
   "what": "SECI 6 GW solar with 24 GWh of co-located four-hour battery storage (assured peak power): online bids due; paper documents 11 Jan, technical bids open 12 Jan",
   "kind": "India tender",

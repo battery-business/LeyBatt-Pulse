@@ -1,5 +1,158 @@
 [
  {
+  "id": "n391",
+  "date": "2026-12-11",
+  "day": "11 Dec",
+  "headline": "US Commerce opens a Section 232 national-security investigation into imported batteries, energy storage systems and their parts (cells, cathodes, anodes, electrolytes, inverters, BMS), which could lead to new tariffs; the notice is due in the Federal Register on 16 Dec with comments due about 6 Jan 2027",
+  "seg": "Batteries",
+  "so": "Possible new American tariffs on batteries and storage: Chinese cells shut out of that market would add to supply seeking buyers elsewhere, including India.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Regulation & trade",
+  "effect": "US tariff risk",
+  "direction": "down",
+  "source": "Reuters via CP24",
+  "url": "https://cp24.com/news/world/2026/12/11/us-opens-tariff-probes-into-imported-batteries-storage-systems",
+  "sources": "Reuters via CP24 · Aju Press",
+  "source2": "Aju Press",
+  "url2": "https://www.ajupress.com/view/20261212141423942",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "n392",
+  "date": "2026-12-11",
+  "day": "11 Dec",
+  "headline": "Rajasthan's RSDCL awards solar-plus-storage at Pugal Solar Park, Bikaner: Coal India wins 975 MW of solar with 2,540 MWh of batteries (₹3.54 and ₹3.42 per unit, about ₹8,000 crore), and NLC India Renewables 1,000 MW with 660 MW / 2,640 MWh; commissioning within 24 months of the PPAs",
+  "seg": "BESS",
+  "so": "About 5.2 GWh of four-hour storage awarded in one Rajasthan park: firm demand for storage containers and cells into 2028.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "India BESS",
+  "effect": "Storage demand",
+  "direction": "up",
+  "source": "Indian Infrastructure",
+  "url": "https://indianinfrastructure.com/news/coal-india-secures-975-mw-solar-project-with-2540-mwh-bess-in-rajasthan-12898321",
+  "sources": "Indian Infrastructure · CNBC TV18",
+  "source2": "CNBC TV18 via TradingView",
+  "url2": "https://www.tradingview.com/news/cnbctv:e88d20786094b:0/",
+  "alert": true,
+  "alert_reason": "5.2 GWh Rajasthan awards",
+  "short": "Rajasthan awards 5.2 GWh of storage at Pugal to Coal India and NLC",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "n393",
+  "date": "2026-12-08",
+  "day": "8 Dec",
+  "headline": "Albemarle drops plans to restart its Kemerton lithium hydroxide plant in Western Australia (idle since February) and expects $2.3–2.6 billion of mostly non-cash charges in Q4; it says 2027 hydroxide volumes and its Greenbushes and Wodgina stakes are unaffected",
+  "seg": "Batteries",
+  "so": "Western lithium refining shrinks further after low prices: more of the world's lithium chemicals stay concentrated in China.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "Lithium & materials",
+  "effect": "Refining exits",
+  "direction": "flat",
+  "source": "Mining Technology",
+  "url": "https://www.mining-technology.com/news/albemarle-abandons-kemerton-restart-lithium-prices/",
+  "sources": "Mining Technology · Indian Chemical News",
+  "source2": "Indian Chemical News",
+  "url2": "https://www.indianchemicalnews.com/battery/albemarle-abandons-plans-to-restart-kemerton-lithium-plant-but-faces-26-billion-restructuring-charges-32966",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "n394",
+  "date": "2026-12-11",
+  "day": "11 Dec",
+  "headline": "Spanish hauler Ferquiastur takes 30 Iveco S-eWay electric tractors (10 delivered); the model carries a 603 kWh LFP pack (97% usable), claims up to 600 km and charges 20–80% in about an hour at up to 350 kW",
+  "seg": "CVs",
+  "so": "Another European heavy truck on a 600 kWh-class LFP pack: LFP is becoming the default chemistry for long-haul e-trucks.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "LFP truck packs",
+  "direction": "up",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/12/11/iveco-delivers-30-new-battery-electric-trucks-to-spanish-logistics-firm-ferquiastur/",
+  "sources": "electrive",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "n395",
+  "date": "2026-12-09",
+  "day": "9 Dec",
+  "headline": "Norway's 2027 budget gives NOK 3 billion (about €280 million, up from NOK 1.6 billion) through Enova for electric trucks and construction machinery; all new trucks are to be zero-emission or biogas from 2030",
+  "seg": "CVs",
+  "so": "Larger subsidies keep Norway the leading test market for heavy e-trucks and their large packs.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": 1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "E-truck subsidy",
+  "direction": "up",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/12/09/norway-supports-electric-heavy-duty-transport-with-three-billion-kroner/",
+  "sources": "electrive",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "n396",
+  "date": "2026-12-10",
+  "day": "10 Dec",
+  "headline": "Hyderabad's Xbattery launches BharatBMS, an Indian-designed 48 V battery management system for telecom-tower lithium packs (16 cells, about 5 kWh each, up to 80 kWh a site); it says over 95% of BMS units used in India are imported",
+  "seg": "Batteries",
+  "so": "A local BMS for telecom backup packs: a small step toward Indian battery electronics where imports dominate.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Packs & BMS",
+  "effect": "Local BMS",
+  "direction": "flat",
+  "source": "Business Upturn",
+  "url": "https://businessupturn.com/technology/hardware/xbattery-launches-bharatbms-telecom-battery-system-to-cut-imports/",
+  "sources": "Business Upturn",
+  "added": "2026-12-13"
+ },
+ {
   "id": "n378",
   "date": "2026-12-09",
   "day": "9 Dec",
@@ -1854,28 +2007,6 @@
   "added": "2026-12-01"
  },
  {
-  "id": "n314",
-  "date": "2026-11-28",
-  "day": "28 Nov",
-  "headline": "Tailan New Energy starts trial production on its first solid-state battery line in Qianjiang, Hubei: 500 MWh for hybrid solid-liquid and all-solid-state cells, up to 1.2 GWh at peak",
-  "seg": "Batteries",
-  "so": "A first solid-state pilot line moves into trial output: still far below LFP volumes and costs, but a step towards commercial cells.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": 0
-   }
-  ],
-  "weight": 1,
-  "category": "R&D & new products",
-  "effect": "Solid-state line",
-  "direction": "flat",
-  "source": "Sina Tech",
-  "url": "https://finance.sina.com.cn/tech/roll/2026-11-28/doc-inkahkve7338168.shtml",
-  "sources": "Sina Tech",
-  "added": "2026-12-01"
- },
- {
   "id": "n300",
   "date": "2026-11-28",
   "day": "28 Nov",
@@ -3390,189 +3521,6 @@
   "url": "https://www.ess-news.com/2026/11/13/clarifying-the-catl-tener-sodium-with-new-specifications-and-availability/",
   "sources": "ESS News",
   "added": "2026-11-14"
- },
- {
-  "id": "n229",
-  "date": "2026-11-12",
-  "day": "12 Nov",
-  "headline": "Exide and Amara Raja race to fill their new lithium-ion lines: Exide's 6 GWh Bengaluru cell plant sells LFP cells mainly into its own e-rickshaw packs, while Amara Raja plans BESS pack output from Jan–Feb and its first 2 GWh cell line by Q2 FY28; neither has a final carmaker supply order yet",
-  "seg": "Batteries",
-  "so": "India's first local cell lines are running below capacity and still lack firm vehicle-maker orders; storage is the first market they target.",
-  "impact": [
-   {
-    "k": "supply",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 2,
-  "category": "Indian cell & pack makers",
-  "effect": "Slow cell ramp",
-  "direction": "flat",
-  "source": "TradingView (Moody's news)",
-  "url": "https://www.tradingview.com/news/moodys:029e2f684cf55:0-exide-amara-raja-rush-to-monetize-1-billion-li-ion-cell-lines-as-investor-questions-mount/",
-  "sources": "TradingView",
-  "added": "2026-11-15"
- },
- {
-  "id": "n211",
-  "date": "2026-11-12",
-  "day": "12 Nov",
-  "headline": "22 companies bid in India's ACC PLI round for 10 GWh of grid-storage cell making, including Reliance, Amara Raja, Exide, Waaree, JSW Neo, ACME, Avaada and MEIL; technical bids opened on 11 Nov, financial bids follow under a two-stage selection",
-  "seg": "Batteries",
-  "so": "Strong interest in India's 10 GWh storage-cell round: a wider field of future local storage-cell makers, though output is years away.",
-  "impact": [
-   {
-    "k": "supply",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "policy",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "Regulation & trade",
-  "effect": "22 PLI bids",
-  "direction": "flat",
-  "source": "Millennium Post (PTI)",
-  "url": "https://www.millenniumpost.in/business/ril-vikram-solar-among-22-bidders-for-10-gwh-acc-mfg-capacity-under-pli-683007",
-  "sources": "Millennium Post (PTI)",
-  "alert": true,
-  "alert_reason": "ACC PLI bids opened",
-  "short": "22 firms bid for India's 10 GWh storage-cell PLI round",
-  "risk": [
-   {
-    "m": "cell_ess",
-    "k": "supply",
-    "s": -1
-   }
-  ],
-  "added": "2026-11-13"
- },
- {
-  "id": "n212",
-  "date": "2026-11-12",
-  "day": "12 Nov",
-  "headline": "India's power ministry circulates draft changes to its bidding guidelines: storage tenders must carry domestic content requirements, storage becomes compulsory in wind-solar hybrid tenders, and the ₹5 lakh/MWh payment-security levy on BESS developers becomes optional; comments due 25 Nov",
-  "seg": "BESS",
-  "so": "Local-content clauses would enter every Indian storage tender: higher compliance needs for imported cells and containers, more storage in hybrid projects.",
-  "impact": [
-   {
-    "k": "policy",
-    "s": -1
-   },
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "cost",
-    "s": -1
-   }
-  ],
-  "weight": 3,
-  "category": "Regulation & trade",
-  "effect": "Local content rule",
-  "direction": "up",
-  "source": "Powerpeak Digest",
-  "url": "https://powerpeakdigest.com/power-ministry-solar-bess-bidding-amendments/",
-  "sources": "Powerpeak Digest · Mercom India",
-  "source2": "Mercom India",
-  "url2": "https://www.mercomindia.com/government-proposes-domestic-content-rules-for-battery-storage-projects",
-  "alert": true,
-  "alert_reason": "India BESS rule draft",
-  "short": "India drafts local-content rules for all storage tenders",
-  "added": "2026-11-13"
- },
- {
-  "id": "n213",
-  "date": "2026-11-12",
-  "day": "12 Nov",
-  "headline": "Karnataka Power Corporation tenders 1 GW of solar with 2 GWh of two-hour LFP battery storage, built and owned by developers on 25-year contracts and awarded by e-reverse auction; Mercom gives 23 Nov as the bid deadline",
-  "seg": "BESS",
-  "so": "A 2 GWh solar-plus-storage tender in Karnataka: another large LFP storage order for India, with a short bidding window.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "India BESS",
-  "effect": "2 GWh tender",
-  "direction": "up",
-  "source": "Powerpeak Digest",
-  "url": "https://powerpeakdigest.com/kpcl-tenders-1gw-solar-2gwh-bess-karnataka/",
-  "sources": "Powerpeak Digest · Mercom India",
-  "source2": "Mercom India",
-  "url2": "https://www.mercomindia.com/karnataka-power-corporation-tenders-solar-plus-storage-project",
-  "alert": true,
-  "alert_reason": "2 GWh India tender",
-  "short": "Karnataka tenders 1 GW solar with 2 GWh of battery storage",
-  "added": "2026-11-13"
- },
- {
-  "id": "n214",
-  "date": "2026-11-12",
-  "day": "12 Nov",
-  "headline": "Mumbai's BEST signs for 1,500 nine-metre air-conditioned electric midi buses under PM E-DRIVE: 1,050 from EKA and 450 from Switch, on 12-year wet leases tendered by CESL; about 225 by March 2027 and the rest by March 2028",
-  "seg": "CVs",
-  "so": "One of India's largest single e-bus orders goes to EKA and Switch: steady demand for nine-metre bus packs over the next two years.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 3,
-  "category": "E-buses & e-trucks",
-  "effect": "1,500 e-buses",
-  "direction": "up",
-  "source": "Free Press Journal",
-  "url": "https://www.freepressjournal.in/mumbai/mumbai-best-to-induct-1500-electric-midi-buses-under-pm-e-drive-scheme-first-225-by-march-2027-to-improve-last-mile-connectivity",
-  "sources": "Free Press Journal",
-  "alert": true,
-  "alert_reason": "1,500 e-bus order",
-  "short": "Mumbai's BEST orders 1,500 e-midi buses from EKA and Switch",
-  "added": "2026-11-13"
- },
- {
-  "id": "n215",
-  "date": "2026-11-12",
-  "day": "12 Nov",
-  "headline": "Pai Kane Energy signs an MoU with Shenzhen Gooree (part of BTR New Material Group) for 5 GW of battery storage systems for India by 2030: assembly in India first, a possible joint factory later",
-  "seg": "BESS",
-  "so": "Another Chinese storage maker enters India with a local partner: more competition among BESS integrators, starting with Indian assembly.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "India BESS",
-  "effect": "New BESS entrant",
-  "direction": "down",
-  "source": "Powerpeak Digest",
-  "url": "https://powerpeakdigest.com/pai-kane-energy-gooree-5gw-bess-partnership/",
-  "sources": "Powerpeak Digest",
-  "added": "2026-11-13"
  },
  {
   "id": "n176",

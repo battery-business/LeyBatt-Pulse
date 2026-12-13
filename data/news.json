@@ -1,5 +1,326 @@
 [
  {
+  "id": "n397",
+  "date": "2026-12-11",
+  "day": "11 Dec",
+  "headline": "Maharashtra's MSEDCL tenders 1,000 MW / 4,000 MWh of standalone four-hour battery storage (Phase 4, build-own-operate, 15-year storage purchase agreement, full capacity within 18 months); minimum bid 50 MW / 200 MWh, bids due 6 Jan 2027",
+  "seg": "BESS",
+  "so": "Another 4 GWh four-hour storage tender from Maharashtra: more Indian demand for storage containers and cells in 2027–28.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "India BESS",
+  "effect": "Storage demand",
+  "direction": "up",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/msedcl-invites-bids-for-battery-energy-storage-projects",
+  "sources": "Mercom India · Vyqon",
+  "source2": "Vyqon",
+  "url2": "https://vyqon.in/msedcl-battery-storage-tender-1000-mw-4000-mwh-phase-4/",
+  "alert": true,
+  "alert_reason": "4 GWh Maharashtra tender",
+  "short": "Maharashtra's MSEDCL tenders 1 GW / 4 GWh of four-hour storage",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n398",
+  "date": "2026-12-12",
+  "day": "12 Dec",
+  "headline": "NLC India Renewables signs a 12-year storage purchase agreement with SJVN for a 265 MW / 530 MWh two-hour battery at Panipat Thermal Power Station, Haryana; commissioning due 15 months after the agreement takes effect, tariff not disclosed",
+  "seg": "BESS",
+  "so": "A Haryana storage award moves to a signed contract: firm demand for about 0.5 GWh of storage by early 2028.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "Contract signed",
+  "direction": "up",
+  "source": "Indian Masterminds",
+  "url": "https://indianmasterminds.com/news/nlc-india-renewables-sjvn-265-mw-battery-storage-project-haryana-257799",
+  "sources": "Indian Masterminds · Vyqon",
+  "source2": "Vyqon",
+  "url2": "https://vyqon.in/nlc-india-renewables-sjvn-bespa-265-mw-530-mwh-bess-panipat/",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n399",
+  "date": "2026-12-11",
+  "day": "11 Dec",
+  "headline": "TrendForce: China awarded 47.08 GWh of energy storage in November (−11% vs October) while tenders more than doubled to 71.04 GWh; four-hour systems averaged about $70/kWh (−14%) and two-hour about $82/kWh (+7%)",
+  "seg": "BESS",
+  "so": "Chinese four-hour storage system prices fall back after October's jump: cheaper reference prices for storage bids in India.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Energy storage",
+  "effect": "System prices fall",
+  "direction": "down",
+  "source": "EnergyTrend (TrendForce)",
+  "url": "https://www.energytrend.cn/research/20261211-149520.html",
+  "sources": "EnergyTrend (TrendForce)",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n400",
+  "date": "2026-12-13",
+  "day": "13 Dec",
+  "headline": "India's road transport ministry drafts 'Battery Aadhaar' rules: every electric-vehicle traction pack, made in India or imported, would carry a unique Battery Pack Aadhaar Number under AIS-227 from 1 Apr 2028, with cell material data from April 2029 and carbon footprint from April 2030",
+  "seg": "Batteries",
+  "so": "A battery passport for Indian EV packs: pack makers and importers face new labelling, data and carbon-footprint reporting from 2028.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": -1
+   }
+  ],
+  "weight": 3,
+  "category": "Regulation & trade",
+  "effect": "New compliance",
+  "direction": "flat",
+  "source": "Autocar Professional",
+  "url": "https://www.autocarpro.in/news/centre-proposes-unique-digital-id-for-electric-vehicle-batteries-to-be-phased-in-from-april-2028-136551",
+  "sources": "Autocar Professional",
+  "alert": true,
+  "alert_reason": "India battery ID rules",
+  "short": "India drafts unique ID numbers for every EV battery pack from 2028",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n401",
+  "date": "2026-12-11",
+  "day": "11 Dec",
+  "headline": "European e-bus makers Hess, Solaris, VDL and K-Bus ask that 'Made in Europe' battery rules in the EU Industrial Accelerator Act apply only once European suppliers can deliver at competitive cost; a Council compromise would delay battery-origin rules to 30 months, and operators want a lower price-gap exemption",
+  "seg": "CVs",
+  "so": "European e-bus battery local-content rules may slip: Chinese cells stay in European buses for longer.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": 0
+   },
+   {
+    "k": "competition",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "EU local content",
+  "direction": "flat",
+  "source": "Sustainable Bus",
+  "url": "https://www.sustainable-bus.com/news/hess-solaris-vdl-kbus-call-made-in-europe-iaa-letter/",
+  "sources": "Sustainable Bus",
+  "source2": "Sustainable Bus (operators' letter)",
+  "url2": "https://www.sustainable-bus.com/news/iru-uitp-emta-polis-concerns-made-europe-buses-requirements/",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n402",
+  "date": "2026-12-10",
+  "day": "10 Dec",
+  "headline": "Solaris wins an order from Los Angeles Metro for 26 Urbino 40 electric buses (12.4 m) with 528 kWh roof-mounted batteries, to be built in Elmira, New York, with deliveries from 2028",
+  "seg": "CVs",
+  "so": "Another large-pack 12 m city bus order: over 500 kWh is becoming normal for full-day North American routes.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Bus order",
+  "direction": "up",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/12/10/solaris-secures-order-for-26-electric-buses-from-los-angeles/",
+  "sources": "electrive",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n403",
+  "date": "2026-12-12",
+  "day": "12 Dec",
+  "headline": "SANY launches an electric mining tipper (7540E), an electric wide-body mining truck (SKT115E) and an electric wheel loader at the IMME 2026 mining show in Kolkata; no battery size, chemistry or price given",
+  "seg": "CVs",
+  "so": "Electric heavy mining trucks reach the Indian market: a new, high-energy segment for heavy-vehicle packs.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "New e-trucks",
+  "direction": "up",
+  "source": "CMV360",
+  "url": "https://www.cmv360.com/news/sany-unveils-four-new-electric-mining-machines-at-imme-2026",
+  "sources": "CMV360",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n404",
+  "date": "2026-12-12",
+  "day": "12 Dec",
+  "headline": "GM is reported to be testing 60 Ah sodium-ion sample cells from Korea's PNT Materials, with tests due to end by year-end; PNT plans 160–170 Ah sodium cells for customer evaluation in the first half of 2027 (not confirmed by either company)",
+  "seg": "Batteries",
+  "so": "Sodium-ion cells widen beyond Chinese makers: more future options alongside LFP for low-cost packs.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "R&D & new products",
+  "effect": "Sodium-ion tests",
+  "direction": "flat",
+  "source": "Battery-Tech Network",
+  "url": "https://battery-tech.net/battery-markets-news/gm-tests-pnt-sodium-ion-cells/",
+  "sources": "Battery-Tech Network",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n405",
+  "date": "2026-12-11",
+  "day": "11 Dec",
+  "headline": "KGM's Rexton plug-in hybrid gets a 32.4 kWh CATL cell-to-pack battery with no modules (launch January 2027), and KGM and Samsung SDI finish the A-sample stage of 46 mm cylindrical cells for future electric models",
+  "seg": "Batteries",
+  "so": "Cell-to-pack designs keep spreading into mid-size vehicles: fewer parts and lower pack cost per kWh.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Packs & BMS",
+  "effect": "Cell-to-pack",
+  "direction": "flat",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/XKJ5UJJFEML6SNTZB6HKMUSE2GQRBBLHA5PICZY-kgm-to-use-catl-batteries-in-rexton-phev-and-expand-adoption-of-samsung-sdis-46-series-cells",
+  "sources": "SMM",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n406",
+  "date": "2026-12-12",
+  "day": "12 Dec",
+  "headline": "Gotion commissions its LFP cell production line at its $2 billion campus in Manteno, Illinois, after starting module output for Rivian and Slate in September; about 700 staff now, 1,300 expected by mid-2027",
+  "seg": "Batteries",
+  "so": "A Chinese-owned LFP cell line now runs in the United States: more LFP supply inside the American market, less pull on exports from China.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Cell makers & competitors",
+  "effect": "US LFP cells",
+  "direction": "flat",
+  "source": "Daily Journal (Shaw Local)",
+  "url": "https://shawlocal.com/daily-journal/2026/12/12/mantenos-gotion-announces-battery-cell-production-line",
+  "sources": "Daily Journal (Shaw Local)",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n407",
+  "date": "2026-12-11",
+  "day": "11 Dec",
+  "headline": "MinRes receives $765 million from POSCO for 30% of its lithium holding company (15% of the Wodgina and Mt Marion mines) and will repay $750 million of notes on 15 Dec",
+  "seg": "Batteries",
+  "so": "A Korean cell-materials group buys into Australian spodumene: more non-Chinese lithium supply tied to Korean cathode makers.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Lithium & materials",
+  "effect": "Lithium stake",
+  "direction": "flat",
+  "source": "Mining.com.au",
+  "url": "https://mining.com.au/minres-closes-1-16-billion-posco-lithium-deal",
+  "sources": "Mining.com.au",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n408",
+  "date": "2026-12-11",
+  "day": "11 Dec",
+  "headline": "UBS cuts its 2027 lithium carbonate forecast by 31% to about $11,900/t (CIF China), near today's prices; other banks' 2027 views range from Goldman Sachs at $13,700/t to Morgan Stanley at $18,250/t",
+  "seg": "Batteries",
+  "so": "A major bank now sees lithium staying near current lows through 2027: cell prices have little cost push from lithium.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Lithium & materials",
+  "effect": "Forecast cut",
+  "direction": "down",
+  "source": "Market Index",
+  "url": "https://www.marketindex.com.au/news/time-to-buy-the-dip-in-asx-lithium-stocks-what-2027-could-hold-for-lithium-prices",
+  "sources": "Market Index",
+  "risk": [
+   {
+    "m": "lithium",
+    "k": "price",
+    "s": -1
+   }
+  ],
+  "added": "2026-12-14"
+ },
+ {
+  "id": "n409",
+  "date": "2026-12-09",
+  "day": "9 Dec",
+  "headline": "JSW is in early talks with Japanese and Korean firms for LFP cell technology, avoiding Chinese partners; Parth Jindal says JSW Neo Energy bid for 10 GWh in the ACC PLI round, and India's cell imports doubled to about ₹36,000 crore in April–September",
+  "seg": "Batteries",
+  "so": "An Indian group seeks non-Chinese LFP cell know-how: more future local cell supply, but on a slower, costlier path.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "Indian cell & pack makers",
+  "effect": "Local cells",
+  "direction": "flat",
+  "source": "Business Today",
+  "url": "https://businesstoday.in/auto/story/jsw-charts-non-china-route-in-race-to-secure-lfp-battery-tech-572209-2026-12-09",
+  "sources": "Business Today",
+  "added": "2026-12-14"
+ },
+ {
   "id": "n391",
   "date": "2026-12-11",
   "day": "11 Dec",
@@ -3469,58 +3790,6 @@
   "url": "https://businessupturn.com/business/waaree-energies-subsidiary-commissions-new-5-15-gwh-battery-manufacturing-line/",
   "sources": "Business Upturn",
   "added": "2026-11-17"
- },
- {
-  "id": "n220",
-  "date": "2026-11-13",
-  "day": "13 Nov",
-  "headline": "Delhivery signs MoUs with Tata Motors, Euler Motors and Montra Electric for 1,500–2,000 electric four-wheel cargo vehicles over 12–18 months, starting in Delhi-NCR; it aims for over half its intra-city fleet to be electric within 2–3 years",
-  "seg": "CVs",
-  "so": "Up to 2,000 small electric cargo vehicles for one logistics fleet: steady volume for India's light e-truck makers and their battery suppliers.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": 0
-   }
-  ],
-  "weight": 2,
-  "category": "E-buses & e-trucks",
-  "effect": "Fleet e-CV order",
-  "direction": "up",
-  "source": "Autocar Professional",
-  "url": "https://www.autocarpro.in/news/delhivery-to-deploy-up-to-2000-electric-commercial-vehicles-with-tata-motors-euler-motors-montra-electric-135894",
-  "sources": "Autocar Professional",
-  "added": "2026-11-14"
- },
- {
-  "id": "n223",
-  "date": "2026-11-13",
-  "day": "13 Nov",
-  "headline": "CATL details its Tener Sodium storage system: 15,000 cycles at 25°C, runs from −35°C to 55°C, 0.197 MWh per m² of site vs 0.125 for its LFP EnerX; already delivered in China, overseas deliveries expected mid-2027",
-  "seg": "BESS",
-  "so": "Sodium-ion grid storage from the largest cell maker reaches export markets in 2027: a second chemistry option for hot-climate storage.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "R&D & new products",
-  "effect": "Sodium-ion BESS",
-  "direction": "flat",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/11/13/clarifying-the-catl-tener-sodium-with-new-specifications-and-availability/",
-  "sources": "ESS News",
-  "added": "2026-11-14"
  },
  {
   "id": "n176",

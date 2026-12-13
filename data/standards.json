@@ -120,6 +120,18 @@
    "applies": "Solid-state cells and packs (China)",
    "source": "STAR Market Daily via Longbridge",
    "url": "https://longbridge.com/en/news/308419982"
+  },
+  {
+   "id": "s-ais227-bpan",
+   "name": "India: Battery Pack Aadhaar Number (BPAN) under AIS-227",
+   "kind": "Standard",
+   "scope": "Unique ID, QR code and data record for every EV and hybrid traction pack, made in India or imported; material data and carbon footprint added later",
+   "status": "Draft rules notified 9 Dec 2026 (G.S.R. 1055(E)); stages from 1 Apr 2028, 2029 and 2030",
+   "body": "Ministry of Road Transport and Highways",
+   "date": "2026-12-09",
+   "applies": "EV and hybrid traction packs (India)",
+   "source": "Autocar Professional",
+   "url": "https://www.autocarpro.in/news/centre-proposes-unique-digital-id-for-electric-vehicle-batteries-to-be-phased-in-from-april-2028-136551"
   }
  ]
 }

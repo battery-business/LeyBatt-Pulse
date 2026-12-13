@@ -33,5 +33,12 @@
   "source": "TrendForce via EnergyTrend",
   "url": "https://www.energytrend.com/research/20261109-52475.html",
   "note": "Range $67.4–$109.6; 4-hour award average up 17% vs Sep, 2-hour down 2%"
+ },
+ {
+  "period": "Nov 2026",
+  "usd_kwh": 70.0,
+  "source": "TrendForce via EnergyTrend",
+  "url": "https://www.energytrend.cn/research/20261211-149520.html",
+  "note": "Range $64.7–$81.9; 4-hour award average down 14% vs Oct, 2-hour (about $81.9) up 7%; 47.08 GWh awarded"
  }
 ]

@@ -478,6 +478,33 @@
   "archived": "2026-11-29"
  },
  {
+  "id": "n223",
+  "date": "2026-11-13",
+  "day": "13 Nov",
+  "headline": "CATL details its Tener Sodium storage system: 15,000 cycles at 25°C, runs from −35°C to 55°C, 0.197 MWh per m² of site vs 0.125 for its LFP EnerX; already delivered in China, overseas deliveries expected mid-2027",
+  "seg": "BESS",
+  "so": "Sodium-ion grid storage from the largest cell maker reaches export markets in 2027: a second chemistry option for hot-climate storage.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "R&D & new products",
+  "effect": "Sodium-ion BESS",
+  "direction": "flat",
+  "source": "ESS News",
+  "url": "https://www.ess-news.com/2026/11/13/clarifying-the-catl-tener-sodium-with-new-specifications-and-availability/",
+  "sources": "ESS News",
+  "added": "2026-11-14",
+  "archived": "2026-12-14"
+ },
+ {
   "id": "n221",
   "date": "2026-11-13",
   "day": "13 Nov",
@@ -503,6 +530,33 @@
   "sources": "CnEVPost",
   "added": "2026-11-14",
   "archived": "2026-11-29"
+ },
+ {
+  "id": "n220",
+  "date": "2026-11-13",
+  "day": "13 Nov",
+  "headline": "Delhivery signs MoUs with Tata Motors, Euler Motors and Montra Electric for 1,500–2,000 electric four-wheel cargo vehicles over 12–18 months, starting in Delhi-NCR; it aims for over half its intra-city fleet to be electric within 2–3 years",
+  "seg": "CVs",
+  "so": "Up to 2,000 small electric cargo vehicles for one logistics fleet: steady volume for India's light e-truck makers and their battery suppliers.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": 0
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "Fleet e-CV order",
+  "direction": "up",
+  "source": "Autocar Professional",
+  "url": "https://www.autocarpro.in/news/delhivery-to-deploy-up-to-2000-electric-commercial-vehicles-with-tata-motors-euler-motors-montra-electric-135894",
+  "sources": "Autocar Professional",
+  "added": "2026-11-14",
+  "archived": "2026-12-14"
  },
  {
   "id": "n229",

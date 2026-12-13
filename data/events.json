@@ -394,14 +394,14 @@
  },
  {
   "date": "2027-01-04",
-  "what": "NTPC Green Energy: bids due for its EPC package to build battery storage projects across India (Tranche I)",
+  "what": "NTPC Green Energy: bids due for its Tranche I battery storage EPC tender, 3,705 MW / 14,820 MWh of four-hour storage in three blocks (with 15 years' O&M)",
   "kind": "India tender",
-  "source": "Mercom India",
-  "url": "https://www.mercomindia.com/ntpc-green-energy-invites-bids-battery-storage-projects-across-india",
-  "short": "NTPC Green BESS EPC (Tranche I) bids due",
-  "weight": 2,
+  "source": "Energetica India",
+  "url": "https://energetica-india.net/news/ntpc-green-energy-invites-bids-for-1482-gwh-bess-projects",
+  "short": "NTPC Green 14.8 GWh BESS EPC bids due",
+  "weight": 3,
   "seg": "BESS",
-  "so": "Another NTPC Green storage EPC round closes: more Indian BESS build-out and cell demand in 2027."
+  "so": "A 14.8 GWh storage EPC round closes: one of India's largest single blocks of BESS and cell demand for 2027–28."
  },
  {
   "date": "2027-01-06",
@@ -413,6 +413,17 @@
   "weight": 2,
   "seg": "Batteries",
   "so": "A step toward possible American tariffs on batteries: watch for Chinese cell supply turning to other markets."
+ },
+ {
+  "date": "2027-01-06",
+  "what": "MSEDCL 1,000 MW / 4,000 MWh standalone four-hour battery storage tender (Phase 4): bids due at 17:00, technical bids open 7 Jan",
+  "kind": "India tender",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/msedcl-invites-bids-for-battery-energy-storage-projects",
+  "short": "MSEDCL 4 GWh storage bids due",
+  "weight": 3,
+  "seg": "BESS",
+  "so": "Maharashtra's 4 GWh four-hour storage tender closes: another large block of Indian storage demand."
  },
  {
   "date": "2027-01-07",
@@ -647,5 +658,16 @@
   "weight": 2,
   "seg": "BESS",
   "so": "6 GWh of storage must be running by this date: container and cell deliveries for it fall through 2027."
+ },
+ {
+  "date": "2028-04-01",
+  "what": "Draft 'Battery Aadhaar' rules: every EV traction pack must carry a unique Battery Pack Aadhaar Number and QR code under AIS-227 (material data from April 2029, carbon footprint from April 2030)",
+  "kind": "Rule change",
+  "source": "Autocar Professional",
+  "url": "https://www.autocarpro.in/news/centre-proposes-unique-digital-id-for-electric-vehicle-batteries-to-be-phased-in-from-april-2028-136551",
+  "short": "Battery Aadhaar ID for EV packs starts (draft)",
+  "weight": 2,
+  "seg": "Batteries",
+  "so": "Pack makers and importers need unique pack IDs and data records for every EV battery sold in India."
  }
 ]

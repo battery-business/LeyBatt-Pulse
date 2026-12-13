@@ -75,12 +75,12 @@
   "id": "system",
   "layer": "Container",
   "label": "4-hour system, China awards",
-  "price": "$81.9",
+  "price": "$70.0",
   "unit": "per kWh",
-  "asof": "Oct",
-  "move": "+17.0% vs Sep",
-  "direction": "up",
+  "asof": "Nov",
+  "move": "−14.5% vs Oct",
+  "direction": "down",
   "source": "TrendForce via EnergyTrend",
-  "url": "https://www.energytrend.com/research/20261109-52475.html"
+  "url": "https://www.energytrend.cn/research/20261211-149520.html"
  }
 ]

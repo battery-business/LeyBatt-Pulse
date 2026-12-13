@@ -15,15 +15,15 @@
  {
   "material": "Lithium hydroxide",
   "role": "Lithium salt, CIF Asia",
-  "price": "$14,310",
-  "asof": "22 Oct",
-  "move": "−2.2% on the day",
+  "price": "$11,710",
+  "asof": "11 Dec",
+  "move": "−18.2% vs 22 Oct",
   "direction": "down",
   "source": "LME",
   "url": "https://www.lme.com/metals/ev/lme-lithium-hydroxide-cif-fastmarkets-mb",
   "stage": "Ore & lithium chemicals",
   "unit": "per tonne",
-  "usd": 14310.0
+  "usd": 11710.0
  },
  {
   "material": "Iron phosphate",

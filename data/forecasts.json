@@ -1,5 +1,21 @@
 [
  {
+  "who": "UBS",
+  "period": "2027 average (cut by 31%)",
+  "low": 11900,
+  "high": 11900,
+  "source": "Market Index, 11 Dec 2026 (citing UBS)",
+  "url": "https://www.marketindex.com.au/news/time-to-buy-the-dip-in-asx-lithium-stocks-what-2027-could-hold-for-lithium-prices"
+ },
+ {
+  "who": "Goldman Sachs",
+  "period": "2027 average (2028: $11,000)",
+  "low": 13700,
+  "high": 13700,
+  "source": "Market Index, 11 Dec 2026 (citing Goldman Sachs)",
+  "url": "https://www.marketindex.com.au/news/time-to-buy-the-dip-in-asx-lithium-stocks-what-2027-could-hold-for-lithium-prices"
+ },
+ {
   "who": "CITIC Securities",
   "period": "2027 range (forecast lowered)",
   "low": 10450,
@@ -22,21 +38,5 @@
   "high": 18500,
   "source": "Discovery Alert, 12 Nov 2026 (citing Cochilco)",
   "url": "https://discoveryalert.com/analysis/lithium-price-outlook-cochilco-soft-landing-november-2026/"
- },
- {
-  "who": "Goldman Sachs",
-  "period": "2027 average",
-  "low": 14930,
-  "high": 14930,
-  "source": "BigGo Finance",
-  "url": "https://finance.biggo.com/news/f7cf11d0-f978-4dda-8015-7d9217dabd65"
- },
- {
-  "who": "Citi",
-  "period": "Next 3 months (target, cut from $20,000)",
-  "low": 12000,
-  "high": 12000,
-  "source": "Mining.com.au, 2 Nov 2026 (citing Bloomberg)",
-  "url": "https://mining.com.au/citi-cuts-lithium-price-forecasts-as-battery-demand-concerns-grow"
  }
 ]

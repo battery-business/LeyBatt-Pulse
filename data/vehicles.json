@@ -425,6 +425,24 @@
    "note": "Reference for heavy tractors: 30 ordered by Spain's Ferquiastur",
    "source": "electrive",
    "url": "https://www.electrive.com/2026/12/11/iveco-delivers-30-new-battery-electric-trucks-to-spanish-logistics-firm-ferquiastur/"
+  },
+  {
+   "id": "v-solaris-urbino40-lametro",
+   "date": "2026-12-10",
+   "group": "Reference",
+   "maker": "Solaris",
+   "model": "Urbino 40 electric",
+   "type": "12.4 m city bus (US)",
+   "pack_kwh": "528 (roof-mounted)",
+   "kwh": 528,
+   "km": null,
+   "chemistry": null,
+   "cell_supplier": null,
+   "charging": null,
+   "range_km": null,
+   "note": "Reference for 12 m city buses: 26 ordered by Los Angeles Metro, deliveries from 2028; 230 kW or 300 kW drive",
+   "source": "electrive",
+   "url": "https://www.electrive.com/2026/12/10/solaris-secures-order-for-26-electric-buses-from-los-angeles/"
   }
  ]
 }

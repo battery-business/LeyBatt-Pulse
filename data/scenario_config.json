@@ -86,18 +86,18 @@
     "points": [
      {
       "date": "2027-07-01",
-      "usd": 14930
+      "usd": 11900
      },
      {
       "date": "2028-07-01",
-      "usd": 12540
+      "usd": 11000
      }
     ],
-    "note": "Goldman Sachs: about US$14,930/t in 2027 and US$12,540/t in 2028 (a 444,000 t surplus by 2028). Held flat after 2028 (no later forecast). For reference, the 2025 low was about US$8,100/t, when high-cost Chinese mines shut.",
+    "note": "2027: UBS, cut by 31% to about US$11,900/t (CIF China) in December 2026. 2028: Goldman Sachs, about US$11,000/t (its 2027 view is US$13,700/t). Held flat after 2028 (no later forecast). For reference, the 2025 low was about US$8,100/t, when high-cost Chinese mines shut.",
     "sources": [
      {
-      "text": "Goldman Sachs and CITIC forecasts (BigGo Finance, 12 Oct 2026)",
-      "url": "https://finance.biggo.com/news/f7cf11d0-f978-4dda-8015-7d9217dabd65"
+      "text": "UBS and Goldman Sachs lithium carbonate forecasts (Market Index, 11 Dec 2026)",
+      "url": "https://www.marketindex.com.au/news/time-to-buy-the-dip-in-asx-lithium-stocks-what-2027-could-hold-for-lithium-prices"
      }
     ]
    },

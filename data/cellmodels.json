@@ -240,6 +240,21 @@
    "when": "Mass production from 2028 (reported)",
    "source": "Battery-News.de",
    "url": "https://battery-news.de/2026/11/25/lg-energy-solution-bereitet-offenbar-produktionslinien-fuer-lmr-batterien-vor"
+  },
+  {
+   "id": "c-pnt-sodium-60",
+   "date": "2026-12-12",
+   "maker": "PNT Materials",
+   "cell": "Sodium-ion sample cell (reported tests by GM; not confirmed)",
+   "chemistry": "sodium-ion",
+   "format": null,
+   "size": "60 Ah",
+   "spec": null,
+   "use": "EV",
+   "stage": "Samples",
+   "when": "160–170 Ah cells for customer evaluation in H1 2027 (reported)",
+   "source": "Battery-Tech Network",
+   "url": "https://battery-tech.net/battery-markets-news/gm-tests-pnt-sodium-ion-cells/"
   }
  ]
 }

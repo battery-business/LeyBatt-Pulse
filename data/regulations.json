@@ -277,7 +277,7 @@
   "url": "https://k.sina.cn/article_5953740931_162dee083067044xc4.html",
   "source2": "MOFCOM Announcement No. 58 of 2025 (scope)",
   "url2": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_79646f0161564975a938fe00fee158d5.html",
-  "checked": "2026-12-12",
+  "checked": "2026-12-14",
   "seg": "Batteries",
   "so": "The pause now runs to 10 Jan 2027: cell, cathode and graphite imports from China stay licence-free for two more months.",
   "changed": "2026-11-10"
@@ -347,7 +347,7 @@
   ],
   "source": "CnEVPost, 21 Oct 2026",
   "url": "https://cnevpost.com/2026/10/21/catl-shares-fall-profit-pressure/",
-  "checked": "2026-11-02",
+  "checked": "2026-12-14",
   "source2": "Lookuptax (MoF/STA Announcement No. 2 of 2026)",
   "url2": "https://lookuptax.com/tax-changes/china/battery-export-vat-refund-abolished-2027"
  },
@@ -440,7 +440,7 @@
   ],
   "source": "Bloomberg, 9 Oct 2026 (headline)",
   "url": "https://www.bloomberg.com/news/articles/2026-10-09/zimbabwe-says-no-justification-to-delay-lithium-export-ban",
-  "checked": "2026-12-12",
+  "checked": "2026-12-14",
   "source2": "The Herald, 9 Dec 2026",
   "url2": "https://heraldonline.co.zw/zimbabwe-stands-firm-on-january-2027-lithium-concentrate-export-ban",
   "changed": "2026-11-22"
@@ -730,9 +730,34 @@
   "url": "https://cp24.com/news/world/2026/12/11/us-opens-tariff-probes-into-imported-batteries-storage-systems",
   "source2": "Aju Press, 12 Dec 2026",
   "url2": "https://www.ajupress.com/view/20261212141423942",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "changed": "2026-12-13",
   "seg": "BESS",
   "so": "Tariff risk on Chinese batteries and storage in the United States: more Chinese supply could look to India."
+ },
+ {
+  "id": "in-bpan-draft",
+  "title": "Draft 'Battery Aadhaar': unique ID for every EV traction battery pack",
+  "short": "Battery Aadhaar ID for EV packs (draft)",
+  "region": "India",
+  "area": "Recycling & passports",
+  "status": "Proposed",
+  "date": "2028-04-01",
+  "date_label": "Draft notified 9 Dec 2026; first stage from 1 Apr 2028",
+  "what": "Draft amendments to the Central Motor Vehicles Rules (G.S.R. 1055(E), 9 Dec 2026) would give every traction battery pack for electric and hybrid vehicles, made in India or imported, a Battery Pack Aadhaar Number (BPAN) under AIS-227. From 1 Apr 2028: BPAN, QR code, registration and data fields (recorded on the vehicle's registration form); from 1 Apr 2029: battery material data (anode, cathode, electrolyte, separator, current collector); from 1 Apr 2030: carbon footprint per kWh, a performance class and circularity reporting. Each pack gets its own number.",
+  "impact": "Pack makers and importers of EV packs would need traceable IDs, material data and later carbon-footprint figures for every pack, which requires data from cell suppliers.",
+  "effects": [
+   "Compliance"
+  ],
+  "affects": [
+   "EV packs",
+   "EV cells"
+  ],
+  "source": "Autocar Professional, 13 Dec 2026",
+  "url": "https://www.autocarpro.in/news/centre-proposes-unique-digital-id-for-electric-vehicle-batteries-to-be-phased-in-from-april-2028-136551",
+  "checked": "2026-12-14",
+  "changed": "2026-12-14",
+  "seg": "Batteries",
+  "so": "A battery passport for Indian EV packs: new data and labelling duties for pack makers and importers from 2028."
  }
 ]

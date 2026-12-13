@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-13",
- "generated": "2026-12-13T10:04:00+00:00",
+ "asof": "2026-12-14",
+ "generated": "2026-12-13T22:38:07+00:00",
  "horizons": {
   "h3": {
    "label": "Next 3 months",
@@ -111,50 +111,50 @@
    },
    "h3": {
     "price": {
-     "score": 4.5,
+     "score": 4.4,
      "level": "Elevated",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 0.2,
-       "detail": "1 month −7.7% · 3 months −36.5% (rising prices push the score up)",
+       "score": 0.4,
+       "detail": "1 month −7.7% · 3 months −34.9% (rising prices push the score up)",
        "key": "momentum",
        "weight": 35,
        "prev": 0.0,
-       "prev_detail": "1 month −8.1% · 3 months −39.6% (rising prices push the score up)",
-       "moved": 0.07
+       "prev_detail": "1 month −10.3% · 3 months −41.6% (rising prices push the score up)",
+       "moved": 0.14
       },
       {
        "label": "How much the price swings",
-       "score": 8.7,
-       "detail": "About 53% a year, from 121 price moves in the last 6 months",
+       "score": 8.8,
+       "detail": "About 53% a year, from 120 price moves in the last 6 months",
        "key": "volatility",
        "weight": 24,
        "prev": 8.9,
        "prev_detail": "About 54% a year, from 121 price moves in the last 6 months",
-       "moved": -0.05
+       "moved": -0.02
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 12,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.16
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.12
       },
       {
        "label": "What forecasters expect",
-       "score": 7.8,
-       "detail": "Average forecast +16.6% vs today (CITIC Securities 2027 range (forecast lowered), Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
-       "url": "https://longbridge.com/en/news/307542110",
+       "score": 7.4,
+       "detail": "Average forecast +14.5% vs today (UBS 2027 average (cut by 31%), Goldman Sachs 2027 average (2028: $11,000), CITIC Securities 2027 range (forecast lowered), Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average)",
+       "url": "https://www.marketindex.com.au/news/time-to-buy-the-dip-in-asx-lithium-stocks-what-2027-could-hold-for-lithium-prices",
        "key": "expectations",
        "weight": 18,
-       "prev": 7.4,
-       "prev_detail": "Average forecast +14.2% vs today (CITIC Securities 2027 range (forecast lowered), Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
-       "moved": 0.07
+       "prev": 7.5,
+       "prev_detail": "Average forecast +14.8% vs today (UBS 2027 average (cut by 31%), Goldman Sachs 2027 average (2028: $11,000), CITIC Securities 2027 range (forecast lowered), Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average)",
+       "moved": -0.02
       },
       {
        "label": "Room above the cost to make",
@@ -176,9 +176,16 @@
       },
       {
        "label": "Price news",
-       "score": 5.8,
-       "detail": "4 recent stories (pushing prices up)",
+       "score": 4.7,
+       "detail": "5 recent stories (pushing prices down)",
        "items": [
+        {
+         "id": "n408",
+         "date": "2026-12-11",
+         "text": "UBS cuts its 2027 lithium carbonate forecast by 31% to about $11,900/t (CIF China), near today's prices; other banks' 2027 views range from Goldman Sachs at $13,700/t to Morgan Stanley at $18,250/t",
+         "url": "https://www.marketindex.com.au/news/time-to-buy-the-dip-in-asx-lithium-stocks-what-2027-could-hold-for-lithium-prices",
+         "s": -1
+        },
         {
          "id": "n273",
          "date": "2026-11-23",
@@ -210,8 +217,18 @@
        ],
        "key": "price_news",
        "weight": 12,
-       "prev": 6.1,
-       "moved": -0.04
+       "prev": 6.0,
+       "prev_detail": "4 recent stories (pushing prices up)",
+       "new_items": [
+        {
+         "id": "n408",
+         "date": "2026-12-11",
+         "text": "UBS cuts its 2027 lithium carbonate forecast by 31% to about $11,900/t (CIF China), near today's prices; other banks' 2027 views range from Goldman Sachs at $13,700/t to Morgan Stanley at $18,250/t",
+         "url": "https://www.marketindex.com.au/news/time-to-buy-the-dip-in-asx-lithium-stocks-what-2027-could-hold-for-lithium-prices",
+         "s": -1
+        }
+       ],
+       "moved": -0.16
       },
       {
        "label": "Known cost changes ahead",
@@ -224,7 +241,7 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": -0.1
     },
     "supply": {
@@ -277,8 +294,8 @@
        ],
        "key": "supply_news",
        "weight": 30,
-       "prev": 0.4,
-       "prev_detail": "2 recent stories (easing)",
+       "prev": 0.0,
+       "prev_detail": "3 recent stories (easing)",
        "new_items": [
         {
          "id": "n385",
@@ -286,16 +303,9 @@
          "text": "Chinese lithium miners ask Zimbabwe to push its January 2027 ban on lithium concentrate exports back nine months, to about October 2027, because the sulphate plants they must build are not ready; the government says it is holding firm",
          "url": "https://discoveryalert.com/news/zimbabwe-lithium-export-ban-delay-december-2026/",
          "s": 1
-        },
-        {
-         "id": "n357",
-         "date": "2026-12-07",
-         "text": "Chile exports 29,779 t of lithium carbonate in November, up 33.6% on October and 65.8% on a year earlier; 16,201 t went to China and 10,187 t to South Korea (SMM, from Chilean customs data)",
-         "url": "https://news.metal.com/newscontent/36QAUY2LAPXEF7TE5KFBY6WPDUPRMPFQVXMVV2Q-chiles-lithium-carbonate-exports-in-november-2026-29800-mt-lithium-sulfate-exports-14700-mt",
-         "s": -1
         }
        ],
-       "moved": 0.12
+       "moved": 0.24
       },
       {
        "label": "Rule changes and deadlines ahead",
@@ -315,58 +325,58 @@
        "moved": 0.06
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": 0.2
+     "prev_date": "2026-12-07",
+     "change": 0.3
     },
     "confidence": "High",
-    "obs180": 122
+    "obs180": 121
    },
    "h12": {
     "price": {
-     "score": 6.3,
+     "score": 6.2,
      "level": "Elevated",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 0.2,
-       "detail": "1 month −7.7% · 3 months −36.5% (rising prices push the score up)",
+       "score": 0.4,
+       "detail": "1 month −7.7% · 3 months −34.9% (rising prices push the score up)",
        "key": "momentum",
        "weight": 17,
        "prev": 0.0,
-       "prev_detail": "1 month −8.1% · 3 months −39.6% (rising prices push the score up)",
-       "moved": 0.03
+       "prev_detail": "1 month −10.3% · 3 months −41.6% (rising prices push the score up)",
+       "moved": 0.07
       },
       {
        "label": "How much the price swings",
-       "score": 8.7,
-       "detail": "About 53% a year, from 121 price moves in the last 6 months",
+       "score": 8.8,
+       "detail": "About 53% a year, from 120 price moves in the last 6 months",
        "key": "volatility",
        "weight": 25,
        "prev": 8.9,
        "prev_detail": "About 54% a year, from 121 price moves in the last 6 months",
-       "moved": -0.05
+       "moved": -0.02
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 8,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.1
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.08
       },
       {
        "label": "What forecasters expect",
-       "score": 7.8,
-       "detail": "Average forecast +16.6% vs today (CITIC Securities 2027 range (forecast lowered), Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
-       "url": "https://longbridge.com/en/news/307542110",
+       "score": 7.4,
+       "detail": "Average forecast +14.5% vs today (UBS 2027 average (cut by 31%), Goldman Sachs 2027 average (2028: $11,000), CITIC Securities 2027 range (forecast lowered), Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average)",
+       "url": "https://www.marketindex.com.au/news/time-to-buy-the-dip-in-asx-lithium-stocks-what-2027-could-hold-for-lithium-prices",
        "key": "expectations",
        "weight": 50,
-       "prev": 7.4,
-       "prev_detail": "Average forecast +14.2% vs today (CITIC Securities 2027 range (forecast lowered), Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average, Goldman Sachs 2027 average, Citi Next 3 months (target, cut from $20,000))",
-       "moved": 0.2
+       "prev": 7.5,
+       "prev_detail": "Average forecast +14.8% vs today (UBS 2027 average (cut by 31%), Goldman Sachs 2027 average (2028: $11,000), CITIC Securities 2027 range (forecast lowered), Mysteel 2027 average (battery-grade spot), Cochilco (FOB South America) 2027 average)",
+       "moved": -0.05
       },
       {
        "label": "Room above the cost to make",
@@ -388,9 +398,16 @@
       },
       {
        "label": "Price news",
-       "score": 5.8,
-       "detail": "4 recent stories (pushing prices up)",
+       "score": 4.7,
+       "detail": "5 recent stories (pushing prices down)",
        "items": [
+        {
+         "id": "n408",
+         "date": "2026-12-11",
+         "text": "UBS cuts its 2027 lithium carbonate forecast by 31% to about $11,900/t (CIF China), near today's prices; other banks' 2027 views range from Goldman Sachs at $13,700/t to Morgan Stanley at $18,250/t",
+         "url": "https://www.marketindex.com.au/news/time-to-buy-the-dip-in-asx-lithium-stocks-what-2027-could-hold-for-lithium-prices",
+         "s": -1
+        },
         {
          "id": "n273",
          "date": "2026-11-23",
@@ -422,7 +439,17 @@
        ],
        "key": "price_news",
        "weight": 0,
-       "prev": 6.1,
+       "prev": 6.0,
+       "prev_detail": "4 recent stories (pushing prices up)",
+       "new_items": [
+        {
+         "id": "n408",
+         "date": "2026-12-11",
+         "text": "UBS cuts its 2027 lithium carbonate forecast by 31% to about $11,900/t (CIF China), near today's prices; other banks' 2027 views range from Goldman Sachs at $13,700/t to Morgan Stanley at $18,250/t",
+         "url": "https://www.marketindex.com.au/news/time-to-buy-the-dip-in-asx-lithium-stocks-what-2027-could-hold-for-lithium-prices",
+         "s": -1
+        }
+       ],
        "moved": 0.0
       },
       {
@@ -436,8 +463,8 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": 0.1
+     "prev_date": "2026-12-07",
+     "change": -0.1
     },
     "supply": {
      "score": 5.7,
@@ -489,8 +516,8 @@
        ],
        "key": "supply_news",
        "weight": 15,
-       "prev": 0.4,
-       "prev_detail": "2 recent stories (easing)",
+       "prev": 0.0,
+       "prev_detail": "3 recent stories (easing)",
        "new_items": [
         {
          "id": "n385",
@@ -498,16 +525,9 @@
          "text": "Chinese lithium miners ask Zimbabwe to push its January 2027 ban on lithium concentrate exports back nine months, to about October 2027, because the sulphate plants they must build are not ready; the government says it is holding firm",
          "url": "https://discoveryalert.com/news/zimbabwe-lithium-export-ban-delay-december-2026/",
          "s": 1
-        },
-        {
-         "id": "n357",
-         "date": "2026-12-07",
-         "text": "Chile exports 29,779 t of lithium carbonate in November, up 33.6% on October and 65.8% on a year earlier; 16,201 t went to China and 10,187 t to South Korea (SMM, from Chilean customs data)",
-         "url": "https://news.metal.com/newscontent/36QAUY2LAPXEF7TE5KFBY6WPDUPRMPFQVXMVV2Q-chiles-lithium-carbonate-exports-in-november-2026-29800-mt-lithium-sulfate-exports-14700-mt",
-         "s": -1
         }
        ],
-       "moved": 0.06
+       "moved": 0.12
       },
       {
        "label": "Rule changes and deadlines ahead",
@@ -527,18 +547,13 @@
        "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": 0.0
+     "prev_date": "2026-12-07",
+     "change": 0.1
     },
     "confidence": "High",
-    "obs180": 122
+    "obs180": 121
    },
    "trend": [
-    [
-     "2026-11-18",
-     3.8,
-     4.3
-    ],
     [
      "2026-11-19",
      3.8,
@@ -663,6 +678,11 @@
      "2026-12-13",
      4.5,
      4.7
+    ],
+    [
+     "2026-12-14",
+     4.4,
+     4.7
     ]
    ]
   },
@@ -684,38 +704,39 @@
    },
    "h3": {
     "price": {
-     "score": 3.8,
+     "score": 3.9,
      "level": "Low",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 2.2,
-       "detail": "1 month −3.9% · 3 months −21.7% (rising prices push the score up)",
+       "score": 2.4,
+       "detail": "1 month −3.9% · 3 months −20.6% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
-       "prev": 2.0,
-       "prev_detail": "1 month −4.1% · 3 months −24.3% (rising prices push the score up)",
-       "moved": 0.07
+       "prev": 1.7,
+       "prev_detail": "1 month −5.2% · 3 months −25.6% (rising prices push the score up)",
+       "moved": 0.23
       },
       {
        "label": "How much the price swings",
-       "score": 4.6,
-       "detail": "About 31% a year, from 121 price moves in the last 6 months",
+       "score": 4.7,
+       "detail": "About 31% a year, from 120 price moves in the last 6 months",
        "key": "volatility",
        "weight": 22,
        "prev": 4.7,
-       "moved": -0.02
+       "prev_detail": "About 31% a year, from 121 price moves in the last 6 months",
+       "moved": 0.0
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 11,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.14
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.11
       },
       {
        "label": "What forecasters expect",
@@ -737,12 +758,12 @@
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 4.5,
-       "detail": "Lithium price risk 4.5/10 feeds into this material's cost",
+       "score": 4.4,
+       "detail": "Lithium price risk 4.4/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 11,
-       "prev": 4.6,
-       "prev_detail": "Lithium price risk 4.6/10 feeds into this material's cost",
+       "prev": 4.5,
+       "prev_detail": "Lithium price risk 4.5/10 feeds into this material's cost",
        "moved": -0.01
       },
       {
@@ -781,11 +802,11 @@
        "moved": 0.01
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": -0.1
+     "prev_date": "2026-12-07",
+     "change": 0.1
     },
     "supply": {
-     "score": 6.0,
+     "score": 6.1,
      "level": "Elevated",
      "drivers": [
       {
@@ -810,7 +831,7 @@
       },
       {
        "label": "Rule changes and deadlines ahead",
-       "score": 5.1,
+       "score": 5.2,
        "detail": "1 dated change(s) within the horizon",
        "items": [
         {
@@ -823,14 +844,14 @@
        "key": "supply_dates",
        "weight": 30,
        "prev": 4.9,
-       "moved": 0.06
+       "moved": 0.09
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": 0.0
+     "prev_date": "2026-12-07",
+     "change": 0.1
     },
     "confidence": "Medium",
-    "obs180": 122
+    "obs180": 121
    },
    "h12": {
     "price": {
@@ -839,33 +860,34 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 2.2,
-       "detail": "1 month −3.9% · 3 months −21.7% (rising prices push the score up)",
+       "score": 2.4,
+       "detail": "1 month −3.9% · 3 months −20.6% (rising prices push the score up)",
        "key": "momentum",
        "weight": 17,
-       "prev": 2.0,
-       "prev_detail": "1 month −4.1% · 3 months −24.3% (rising prices push the score up)",
-       "moved": 0.03
+       "prev": 1.7,
+       "prev_detail": "1 month −5.2% · 3 months −25.6% (rising prices push the score up)",
+       "moved": 0.12
       },
       {
        "label": "How much the price swings",
-       "score": 4.6,
-       "detail": "About 31% a year, from 121 price moves in the last 6 months",
+       "score": 4.7,
+       "detail": "About 31% a year, from 120 price moves in the last 6 months",
        "key": "volatility",
        "weight": 25,
        "prev": 4.7,
-       "moved": -0.03
+       "prev_detail": "About 31% a year, from 121 price moves in the last 6 months",
+       "moved": 0.0
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 8,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.1
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.08
       },
       {
        "label": "What forecasters expect",
@@ -887,13 +909,13 @@
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 6.3,
-       "detail": "Lithium price risk 6.3/10 feeds into this material's cost",
+       "score": 6.2,
+       "detail": "Lithium price risk 6.2/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 17,
-       "prev": 6.2,
-       "prev_detail": "Lithium price risk 6.2/10 feeds into this material's cost",
-       "moved": 0.02
+       "prev": 6.3,
+       "prev_detail": "Lithium price risk 6.3/10 feeds into this material's cost",
+       "moved": -0.02
       },
       {
        "label": "Price news",
@@ -931,8 +953,8 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": -0.1
+     "prev_date": "2026-12-07",
+     "change": 0.0
     },
     "supply": {
      "score": 7.4,
@@ -976,18 +998,13 @@
        "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 122
+    "obs180": 121
    },
    "trend": [
-    [
-     "2026-11-18",
-     3.8,
-     4.9
-    ],
     [
      "2026-11-19",
      3.6,
@@ -1112,6 +1129,11 @@
      "2026-12-13",
      3.8,
      6.0
+    ],
+    [
+     "2026-12-14",
+     3.9,
+     6.1
     ]
    ]
   },
@@ -1159,14 +1181,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 14,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.18
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.14
       },
       {
        "label": "What forecasters expect",
@@ -1207,7 +1229,7 @@
       },
       {
        "label": "Known cost changes ahead",
-       "score": 7.3,
+       "score": 7.4,
        "detail": "1 dated change(s) within the horizon",
        "items": [
         {
@@ -1220,10 +1242,10 @@
        "key": "price_dates",
        "weight": 14,
        "prev": 7.2,
-       "moved": 0.01
+       "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": -0.2
     },
     "supply": {
@@ -1268,7 +1290,7 @@
        "moved": 0.09
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": 0.1
     },
     "confidence": "Low",
@@ -1302,14 +1324,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 10,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.13
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.1
       },
       {
        "label": "What forecasters expect",
@@ -1366,7 +1388,7 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": -0.1
     },
     "supply": {
@@ -1411,18 +1433,13 @@
        "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": 0.0
     },
     "confidence": "Low",
     "obs180": 0
    },
    "trend": [
-    [
-     "2026-11-18",
-     4.1,
-     5.5
-    ],
     [
      "2026-11-19",
      4.1,
@@ -1547,6 +1564,11 @@
      "2026-12-13",
      4.0,
      6.4
+    ],
+    [
+     "2026-12-14",
+     4.0,
+     6.4
     ]
    ]
   },
@@ -1593,14 +1615,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 10,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.13
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.1
       },
       {
        "label": "What forecasters expect",
@@ -1617,18 +1639,17 @@
        "detail": "Price $44.9/kWh vs modelled cost $40.2/kWh: margin 10% (thin margin = little room to fall)",
        "key": "floor",
        "weight": 14,
-       "prev": 6.6,
-       "prev_detail": "Price $44.9/kWh vs modelled cost $40.4/kWh: margin 10% (thin margin = little room to fall)",
-       "moved": -0.01
+       "prev": 6.5,
+       "moved": 0.0
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 4.5,
-       "detail": "Lithium price risk 4.5/10 feeds into this material's cost",
+       "score": 4.4,
+       "detail": "Lithium price risk 4.4/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 10,
-       "prev": 4.6,
-       "prev_detail": "Lithium price risk 4.6/10 feeds into this material's cost",
+       "prev": 4.5,
+       "prev_detail": "Lithium price risk 4.5/10 feeds into this material's cost",
        "moved": -0.01
       },
       {
@@ -1667,8 +1688,8 @@
        ],
        "key": "price_news",
        "weight": 10,
-       "prev": 6.2,
-       "moved": -0.03
+       "prev": 6.1,
+       "moved": -0.02
       },
       {
        "label": "Known cost changes ahead",
@@ -1688,11 +1709,11 @@
        "moved": 0.02
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": -0.1
     },
     "supply": {
-     "score": 5.1,
+     "score": 5.0,
      "level": "Elevated",
      "drivers": [
       {
@@ -1707,7 +1728,7 @@
       },
       {
        "label": "Supply news",
-       "score": 2.6,
+       "score": 2.5,
        "detail": "2 recent stories (tightening)",
        "items": [
         {
@@ -1727,7 +1748,7 @@
        ],
        "key": "supply_news",
        "weight": 30,
-       "prev": 2.7,
+       "prev": 2.6,
        "moved": -0.03
       },
       {
@@ -1748,7 +1769,7 @@
        "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": 0.0
     },
     "confidence": "High",
@@ -1781,14 +1802,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 6,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.08
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.06
       },
       {
        "label": "What forecasters expect",
@@ -1805,19 +1826,18 @@
        "detail": "Price $44.9/kWh vs modelled cost $40.2/kWh: margin 10% (thin margin = little room to fall)",
        "key": "floor",
        "weight": 29,
-       "prev": 6.6,
-       "prev_detail": "Price $44.9/kWh vs modelled cost $40.4/kWh: margin 10% (thin margin = little room to fall)",
-       "moved": -0.03
+       "prev": 6.5,
+       "moved": 0.0
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 6.3,
-       "detail": "Lithium price risk 6.3/10 feeds into this material's cost",
+       "score": 6.2,
+       "detail": "Lithium price risk 6.2/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 12,
-       "prev": 6.2,
-       "prev_detail": "Lithium price risk 6.2/10 feeds into this material's cost",
-       "moved": 0.01
+       "prev": 6.3,
+       "prev_detail": "Lithium price risk 6.3/10 feeds into this material's cost",
+       "moved": -0.01
       },
       {
        "label": "Price news",
@@ -1855,7 +1875,7 @@
        ],
        "key": "price_news",
        "weight": 0,
-       "prev": 6.2,
+       "prev": 6.1,
        "moved": 0.0
       },
       {
@@ -1876,11 +1896,11 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": -0.1
     },
     "supply": {
-     "score": 6.0,
+     "score": 5.9,
      "level": "Elevated",
      "drivers": [
       {
@@ -1895,7 +1915,7 @@
       },
       {
        "label": "Supply news",
-       "score": 2.6,
+       "score": 2.5,
        "detail": "2 recent stories (tightening)",
        "items": [
         {
@@ -1915,7 +1935,7 @@
        ],
        "key": "supply_news",
        "weight": 15,
-       "prev": 2.7,
+       "prev": 2.6,
        "moved": -0.02
       },
       {
@@ -1936,18 +1956,13 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": 0.0
+     "prev_date": "2026-12-07",
+     "change": -0.1
     },
     "confidence": "High",
     "obs180": 22
    },
    "trend": [
-    [
-     "2026-11-18",
-     4.2,
-     4.7
-    ],
     [
      "2026-11-19",
      4.2,
@@ -2072,6 +2087,11 @@
      "2026-12-13",
      4.0,
      5.1
+    ],
+    [
+     "2026-12-14",
+     4.0,
+     5.0
     ]
    ]
   },
@@ -2119,14 +2139,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 10,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.13
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.1
       },
       {
        "label": "What forecasters expect",
@@ -2143,18 +2163,17 @@
        "detail": "Price $52.8/kWh vs modelled cost $40.2/kWh: margin 24% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
        "key": "floor",
        "weight": 14,
-       "prev": 2.1,
-       "prev_detail": "Price $52.8/kWh vs modelled cost $40.4/kWh: margin 24% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
-       "moved": 0.0
+       "prev": 2.0,
+       "moved": 0.01
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 4.5,
-       "detail": "Lithium price risk 4.5/10 feeds into this material's cost",
+       "score": 4.4,
+       "detail": "Lithium price risk 4.4/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 10,
-       "prev": 4.6,
-       "prev_detail": "Lithium price risk 4.6/10 feeds into this material's cost",
+       "prev": 4.5,
+       "prev_detail": "Lithium price risk 4.5/10 feeds into this material's cost",
        "moved": -0.01
       },
       {
@@ -2193,8 +2212,8 @@
        ],
        "key": "price_news",
        "weight": 10,
-       "prev": 5.2,
-       "moved": -0.01
+       "prev": 5.1,
+       "moved": 0.0
       },
       {
        "label": "Known cost changes ahead",
@@ -2214,8 +2233,8 @@
        "moved": 0.02
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": 0.0
+     "prev_date": "2026-12-07",
+     "change": 0.1
     },
     "supply": {
      "score": 4.3,
@@ -2274,8 +2293,8 @@
        ],
        "key": "supply_news",
        "weight": 30,
-       "prev": 1.1,
-       "prev_detail": "2 recent stories (easing)",
+       "prev": 2.6,
+       "prev_detail": "3 recent stories (tightening)",
        "new_items": [
         {
          "id": "n370",
@@ -2290,16 +2309,9 @@
          "text": "LG Energy Solution restarts 13 of its 15 battery plants by the morning of 8 Dec after the cyberattack shutdown, including Ochang in Korea, Ultium Cells in Ohio and Windsor in Canada; plants in Indonesia and Nanjing restart in stages after safety checks",
          "url": "https://news.metal.com/newscontent/JSM3YKYRMZK2DKEEL7ZVFTDV6NW5S4NCHJT4LUQ-lg-energy-solution-restarts-13-of-15-production-sites",
          "s": -1
-        },
-        {
-         "id": "n353",
-         "date": "2026-12-07",
-         "text": "A cyberattack on LG Group's IT systems forces LG Energy Solution to halt all 15 of its battery plants worldwide on 6 Dec, including both Ochang plants in Korea; seven had restarted by 7 Dec, with the rest to follow in phases and the business impact still being assessed",
-         "url": "https://www.ess-news.com/2026/12/07/lg-energy-solution-partially-resumes-battery-production-after-cyberattack/",
-         "s": 1
         }
        ],
-       "moved": -0.33
+       "moved": -0.78
       },
       {
        "label": "Rule changes and deadlines ahead",
@@ -2319,8 +2331,8 @@
        "moved": 0.03
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": -0.3
+     "prev_date": "2026-12-07",
+     "change": -0.7
     },
     "confidence": "Low",
     "obs180": 2
@@ -2353,14 +2365,14 @@
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 6,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.08
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.06
       },
       {
        "label": "What forecasters expect",
@@ -2377,19 +2389,18 @@
        "detail": "Price $52.8/kWh vs modelled cost $40.2/kWh: margin 24% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
        "key": "floor",
        "weight": 29,
-       "prev": 2.1,
-       "prev_detail": "Price $52.8/kWh vs modelled cost $40.4/kWh: margin 24% (thin margin = little room to fall) · EV cells cost a little more to make than storage cells, so the real margin is thinner",
-       "moved": 0.0
+       "prev": 2.0,
+       "moved": 0.03
       },
       {
        "label": "Lithium price risk passed through",
-       "score": 6.3,
-       "detail": "Lithium price risk 6.3/10 feeds into this material's cost",
+       "score": 6.2,
+       "detail": "Lithium price risk 6.2/10 feeds into this material's cost",
        "key": "upstream",
        "weight": 12,
-       "prev": 6.2,
-       "prev_detail": "Lithium price risk 6.2/10 feeds into this material's cost",
-       "moved": 0.01
+       "prev": 6.3,
+       "prev_detail": "Lithium price risk 6.3/10 feeds into this material's cost",
+       "moved": -0.01
       },
       {
        "label": "Price news",
@@ -2427,7 +2438,7 @@
        ],
        "key": "price_news",
        "weight": 0,
-       "prev": 5.2,
+       "prev": 5.1,
        "moved": 0.0
       },
       {
@@ -2448,8 +2459,8 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": 0.0
+     "prev_date": "2026-12-07",
+     "change": 0.1
     },
     "supply": {
      "score": 5.6,
@@ -2508,8 +2519,8 @@
        ],
        "key": "supply_news",
        "weight": 15,
-       "prev": 1.1,
-       "prev_detail": "2 recent stories (easing)",
+       "prev": 2.6,
+       "prev_detail": "3 recent stories (tightening)",
        "new_items": [
         {
          "id": "n370",
@@ -2524,16 +2535,9 @@
          "text": "LG Energy Solution restarts 13 of its 15 battery plants by the morning of 8 Dec after the cyberattack shutdown, including Ochang in Korea, Ultium Cells in Ohio and Windsor in Canada; plants in Indonesia and Nanjing restart in stages after safety checks",
          "url": "https://news.metal.com/newscontent/JSM3YKYRMZK2DKEEL7ZVFTDV6NW5S4NCHJT4LUQ-lg-energy-solution-restarts-13-of-15-production-sites",
          "s": -1
-        },
-        {
-         "id": "n353",
-         "date": "2026-12-07",
-         "text": "A cyberattack on LG Group's IT systems forces LG Energy Solution to halt all 15 of its battery plants worldwide on 6 Dec, including both Ochang plants in Korea; seven had restarted by 7 Dec, with the rest to follow in phases and the business impact still being assessed",
-         "url": "https://www.ess-news.com/2026/12/07/lg-energy-solution-partially-resumes-battery-production-after-cyberattack/",
-         "s": 1
         }
        ],
-       "moved": -0.17
+       "moved": -0.39
       },
       {
        "label": "Rule changes and deadlines ahead",
@@ -2553,18 +2557,13 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": -0.1
+     "prev_date": "2026-12-07",
+     "change": -0.4
     },
     "confidence": "Low",
     "obs180": 2
    },
    "trend": [
-    [
-     "2026-11-18",
-     3.5,
-     4.6
-    ],
     [
      "2026-11-19",
      3.5,
@@ -2689,6 +2688,11 @@
      "2026-12-13",
      3.6,
      4.3
+    ],
+    [
+     "2026-12-14",
+     3.6,
+     4.3
     ]
    ]
   },
@@ -2718,29 +2722,30 @@
        "detail": "1 month −11.8% · 3 months −14.5% (rising prices push the score up)",
        "key": "momentum",
        "weight": 50,
-       "prev": 1.3,
-       "prev_detail": "1 month −13.2% · 3 months −16.7% (rising prices push the score up)",
-       "moved": 0.25
+       "prev": 1.2,
+       "prev_detail": "1 month −13.5% · 3 months −18.1% (rising prices push the score up)",
+       "moved": 0.3
       },
       {
        "label": "How much the price swings",
        "score": 2.9,
-       "detail": "About 21% a year, from 127 price moves in the last 6 months",
+       "detail": "About 21% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 33,
-       "prev": 3.0,
-       "moved": -0.03
+       "prev": 2.9,
+       "prev_detail": "About 21% a year, from 127 price moves in the last 6 months",
+       "moved": 0.0
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 17,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.22
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.17
       },
       {
        "label": "What forecasters expect",
@@ -2790,8 +2795,8 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": 0.0
+     "prev_date": "2026-12-07",
+     "change": 0.2
     },
     "supply": {
      "score": 1.6,
@@ -2828,11 +2833,11 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 128
+    "obs180": 127
    },
    "h12": {
     "price": {
@@ -2845,29 +2850,30 @@
        "detail": "1 month −11.8% · 3 months −14.5% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
-       "prev": 1.3,
-       "prev_detail": "1 month −13.2% · 3 months −16.7% (rising prices push the score up)",
-       "moved": 0.16
+       "prev": 1.2,
+       "prev_detail": "1 month −13.5% · 3 months −18.1% (rising prices push the score up)",
+       "moved": 0.2
       },
       {
        "label": "How much the price swings",
        "score": 2.9,
-       "detail": "About 21% a year, from 127 price moves in the last 6 months",
+       "detail": "About 21% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 50,
-       "prev": 3.0,
-       "moved": -0.05
+       "prev": 2.9,
+       "prev_detail": "About 21% a year, from 127 price moves in the last 6 months",
+       "moved": 0.0
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 17,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.22
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.17
       },
       {
        "label": "What forecasters expect",
@@ -2917,8 +2923,8 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": -0.1
+     "prev_date": "2026-12-07",
+     "change": 0.1
     },
     "supply": {
      "score": 1.4,
@@ -2955,18 +2961,13 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 128
+    "obs180": 127
    },
    "trend": [
-    [
-     "2026-11-18",
-     2.8,
-     1.6
-    ],
     [
      "2026-11-19",
      2.4,
@@ -3091,6 +3092,11 @@
      "2026-12-13",
      2.3,
      1.6
+    ],
+    [
+     "2026-12-14",
+     2.3,
+     1.6
     ]
    ]
   },
@@ -3112,38 +3118,39 @@
    },
    "h3": {
     "price": {
-     "score": 3.6,
+     "score": 3.7,
      "level": "Low",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 3.1,
-       "detail": "1 month −5.6% · 3 months −10.1% (rising prices push the score up)",
+       "score": 3.3,
+       "detail": "1 month −5.6% · 3 months −8.7% (rising prices push the score up)",
        "key": "momentum",
        "weight": 50,
-       "prev": 3.5,
-       "prev_detail": "1 month −3.8% · 3 months −9.4% (rising prices push the score up)",
-       "moved": -0.2
+       "prev": 3.2,
+       "prev_detail": "1 month −5.0% · 3 months −11.0% (rising prices push the score up)",
+       "moved": 0.05
       },
       {
        "label": "How much the price swings",
        "score": 5.0,
-       "detail": "About 32% a year, from 127 price moves in the last 6 months",
+       "detail": "About 32% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 33,
-       "prev": 4.9,
-       "moved": 0.03
+       "prev": 4.8,
+       "prev_detail": "About 32% a year, from 127 price moves in the last 6 months",
+       "moved": 0.07
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 17,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.22
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.17
       },
       {
        "label": "What forecasters expect",
@@ -3193,8 +3200,8 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": -0.4
+     "prev_date": "2026-12-07",
+     "change": -0.1
     },
     "supply": {
      "score": 2.4,
@@ -3231,11 +3238,11 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": 0.0
     },
     "confidence": "Low",
-    "obs180": 128
+    "obs180": 127
    },
    "h12": {
     "price": {
@@ -3244,33 +3251,34 @@
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 3.1,
-       "detail": "1 month −5.6% · 3 months −10.1% (rising prices push the score up)",
+       "score": 3.3,
+       "detail": "1 month −5.6% · 3 months −8.7% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
-       "prev": 3.5,
-       "prev_detail": "1 month −3.8% · 3 months −9.4% (rising prices push the score up)",
-       "moved": -0.13
+       "prev": 3.2,
+       "prev_detail": "1 month −5.0% · 3 months −11.0% (rising prices push the score up)",
+       "moved": 0.03
       },
       {
        "label": "How much the price swings",
        "score": 5.0,
-       "detail": "About 32% a year, from 127 price moves in the last 6 months",
+       "detail": "About 32% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 50,
-       "prev": 4.9,
-       "moved": 0.05
+       "prev": 4.8,
+       "prev_detail": "About 32% a year, from 127 price moves in the last 6 months",
+       "moved": 0.1
       },
       {
        "label": "Rupee against the US$",
-       "score": 2.5,
-       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.3% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "score": 2.4,
+       "detail": "US$1 = ₹92.43; rupee stronger by 1.9% in a month, stronger by 3.7% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
        "key": "rupee",
        "weight": 17,
-       "prev": 3.8,
-       "prev_detail": "US$1 = ₹92.98; rupee stronger by 1.0% in a month, stronger by 1.6% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
-       "moved": -0.22
+       "prev": 3.4,
+       "prev_detail": "US$1 = ₹92.73; rupee stronger by 1.3% in a month, stronger by 2.2% in 3 months (a weaker rupee makes imports dearer; ±5% scores 0 or 10)",
+       "moved": -0.17
       },
       {
        "label": "What forecasters expect",
@@ -3320,8 +3328,8 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
-     "change": -0.2
+     "prev_date": "2026-12-07",
+     "change": 0.0
     },
     "supply": {
      "score": 2.5,
@@ -3358,18 +3366,13 @@
        "moved": 0.0
       }
      ],
-     "prev_date": "2026-12-06",
+     "prev_date": "2026-12-07",
      "change": 0.0
     },
     "confidence": "Low",
-    "obs180": 128
+    "obs180": 127
    },
    "trend": [
-    [
-     "2026-11-18",
-     4.2,
-     2.4
-    ],
     [
      "2026-11-19",
      4.3,
@@ -3493,6 +3496,11 @@
     [
      "2026-12-13",
      3.6,
+     2.4
+    ],
+    [
+     "2026-12-14",
+     3.7,
      2.4
     ]
    ]
@@ -3638,7 +3646,7 @@
    "usd_inr": 92.4251,
    "usd_cny": 6.6806,
    "m1": -0.0192905369199442,
-   "m3": -0.03275394563753409,
+   "m3": -0.036839231264628514,
    "y1": 0.020984142589657084,
    "series": [
     [

@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=202612141430">
+<link rel="stylesheet" href="assets/style.css?v=202612141455">
 </head>
 <body>
 <button class="skip" id="skip" type="button">Skip to content</button>
@@ -304,6 +304,13 @@
       <p class="sub cvo-lead" id="cvo-lead"></p>
       <div class="kpis cvo-kpis" id="cvo-kpis"></div>
     </div>
+    <div class="panel cvo-ctl-panel" style="--sec:var(--amber)">
+      <div class="panel-head"><h2>Try other assumptions</h2><button class="btn small" id="cvo-reset" type="button" disabled>Back to the base case</button></div>
+      <p class="sub">Every number and chart on this page updates as you move a setting. Settings last for this visit only: nothing is saved, and nothing here changes the model itself. <b id="cvo-state"></b></p>
+      <div class="cvo-scen"><label for="cvo-scen">Scenario</label><select id="cvo-scen"></select><p class="sub" id="cvo-scen-say"></p></div>
+      <div class="cvo-sliders" id="cvo-sliders"></div>
+      <details class="cvo-more"><summary>More settings</summary><div class="cvo-sliders" id="cvo-sliders2"></div></details>
+    </div>
     <div class="panel" style="--sec:var(--teal)">
       <div class="panel-head"><h2>Cost per km against diesel</h2><div class="seg" id="cvo-seg-tco" role="group" aria-label="Truck class"></div></div>
       <p class="sub" id="cvo-tco-sub"></p>
@@ -548,9 +555,9 @@
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="tip" id="tip" hidden></div>
-<script src="assets/d3.min.js?v=202612141430"></script>
-<script src="assets/cvo-engine.js?v=202612141430"></script>
-<script src="assets/app.js?v=202612141430"></script>
-<script src="assets/search.js?v=202612141430"></script>
+<script src="assets/d3.min.js?v=202612141455"></script>
+<script src="assets/cvo-engine.js?v=202612141455"></script>
+<script src="assets/app.js?v=202612141455"></script>
+<script src="assets/search.js?v=202612141455"></script>
 </body>
 </html>

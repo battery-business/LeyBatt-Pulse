@@ -1737,7 +1737,59 @@
   }
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('#ol-jump'); if (!a) return; e.preventDefault(); jumpOutlook(); });
   // ---------- CV outlook: truck fuel mix, cost per km and battery demand (model; the workbook is the master) ----------
-  const CVO = { seg: 'HCV', mix: 'National', loading: false, wait: [], R: null };
+  const CVO = { seg: 'HCV', mix: 'National', loading: false, wait: [], R: null, scen: 'Base', vals: {}, raf: 0, built: false };
+  // the controls: every one maps onto an input of the model engine; values last for this visit only
+  const CVO_CTL = [
+    { id: 'dieselEsc', main: true, label: 'Diesel price, change a year', base: (I) => I.fuelPrice.Diesel.esc, min: 0, max: 0.08, step: 0.005, fmt: (v) => pctS(v * 100) + ' a year', put: (o, v) => { (o.fuelEsc = o.fuelEsc || {}).Diesel = v; }, note: 'Before inflation. Hybrid trucks are off, so only diesel trucks feel it.' },
+    { id: 'gasEsc', main: true, label: 'CNG and LNG price, change a year', base: (I) => I.fuelPrice.CNG.esc, min: 0, max: 0.08, step: 0.005, fmt: (v) => pctS(v * 100) + ' a year', put: (o, v) => { o.fuelEsc = o.fuelEsc || {}; o.fuelEsc.CNG = v; o.fuelEsc.LNG = v; }, note: 'Before inflation. Delhi CNG went from \u20b975 a kg (June 2024) to \u20b987 (November 2026).' },
+    { id: 'elecEsc', main: true, label: 'Electricity price, change a year', base: (I) => I.fuelPrice.BEV.esc, min: -0.03, max: 0.05, step: 0.005, fmt: (v) => pctS(v * 100) + ' a year', put: (o, v) => { (o.fuelEsc = o.fuelEsc || {}).BEV = v; }, note: 'Before inflation; charging tariff for depot charging.' },
+    { id: 'battery2030', main: true, label: 'Battery pack price in 2030', base: (I) => I.batteryUSD[12], min: 40, max: 130, step: 1, fmt: (v) => `$${Math.round(v)}/kWh`, put: (o, v) => { o.battery2030 = v; }, note: 'Global average, real terms; straight line from $117 in 2026, flat after 2030. BloombergNEF\u2019s December 2026 outlook is about $88.' },
+    { id: 'fadeYears', main: true, label: 'Years for barriers to fade once a fuel is cheaper than diesel', base: (I) => I.fadeYears, min: 0, max: 40, step: 1, fmt: (v) => (v === 0 ? 'Never' : `${v} years`), put: (o, v) => { o.fadeYears = v; }, note: 'The biggest lever. 16 to 25 years fits ICRA\u2019s FY2026\u2013FY2030 growth benchmark.' },
+    { id: 'subRate', label: 'E-truck subsidy per kWh', base: (I) => I.subRate, min: 0, max: 0.1, step: 0.005, fmt: (v) => '\u20b9' + d3.format(',.0f')(v * 1e5) + '/kWh', put: (o, v) => { o.subRate = v; }, note: 'Still capped at 10% of the truck price and by weight class.' },
+    { id: 'subEnd', label: 'Last year of the subsidy', base: (I) => I.subEnd, min: 2025, max: 2035, step: 1, fmt: (v) => String(v), put: (o, v) => { o.subEnd = v; }, note: 'PM E-DRIVE currently runs to March 2028.' },
+    { id: 'costSens', label: 'How strongly buyers react to cost', base: (I) => I.costSens, min: 1, max: 8, step: 0.5, fmt: (v) => String(v), put: (o, v) => { o.costSens = v; }, note: 'At 4, a fuel 20% cheaper than diesel scores 0.71 against diesel\u2019s 0.5; at 8, 0.86.' },
+    { id: 'parityMargin', label: 'How much cheaper than diesel before barriers start to fade', base: (I) => I.parityMargin, min: 0, max: 0.2, step: 0.01, fmt: (v) => (v === 0 ? 'Level with diesel' : `${Math.round(v * 100)}% cheaper`), put: (o, v) => { o.parityMargin = v; }, note: '' },
+    { id: 'discount', label: 'Discount rate (real)', base: (I) => I.discount, min: 0.06, max: 0.14, step: 0.005, fmt: (v) => (v * 100).toFixed(1) + '%', put: (o, v) => { o.discount = v; }, note: 'The cost of money for the truck buyer, above inflation.' },
+  ];
+  const cvoVal = (c, I) => (CVO.vals[c.id] != null ? CVO.vals[c.id] : c.base(I));
+  const cvoChanged = (I) => CVO.scen !== 'Base' || CVO_CTL.some((c) => Math.abs(cvoVal(c, I) - c.base(I)) > 1e-9);
+  function cvoCurrent() { // the case the reader is looking at: the base, or their own settings
+    const X = cvoRuns(), I = X.M.inputs;
+    if (!cvoChanged(I)) return { R: X.base, custom: false };
+    const o = {}; CVO_CTL.forEach((c) => c.put(o, cvoVal(c, I)));
+    return { R: window.LBPOutlook.run(X.M, CVO.scen, o), custom: true };
+  }
+  function cvoBuildControls(M) {
+    if (CVO.built) return; CVO.built = true; const I = M.inputs;
+    const sel = $('#cvo-scen'); sel.replaceChildren();
+    M.scenarioInfo.forEach((sc) => { const o = el('option', null, sc.name); o.value = sc.id; sel.appendChild(o); });
+    sel.value = CVO.scen; sel.addEventListener('change', () => { CVO.scen = sel.value; cvoRepaint(); });
+    const mk = (c) => {
+      const w = el('div', 'cvo-ctl'); const id = 'cvo-c-' + c.id;
+      const lab = el('label', 'cvo-l', c.label); lab.htmlFor = id;
+      const out = el('output', 'cvo-o'); out.htmlFor = id; out.id = id + '-o';
+      const inp = el('input'); inp.type = 'range'; inp.id = id; inp.min = c.min; inp.max = c.max; inp.step = c.step; inp.value = cvoVal(c, I);
+      inp.addEventListener('input', () => { CVO.vals[c.id] = +inp.value; cvoRepaint(); });
+      const top = el('div', 'cvo-lt'); top.append(lab, out); w.append(top, inp);
+      const b = el('div', 'cvo-b'); b.id = id + '-b'; w.appendChild(b);
+      if (c.note) w.appendChild(el('p', 'cvo-n', c.note));
+      return w;
+    };
+    const a = $('#cvo-sliders'), b = $('#cvo-sliders2'); a.replaceChildren(); b.replaceChildren();
+    CVO_CTL.forEach((c) => (c.main ? a : b).appendChild(mk(c)));
+    $('#cvo-reset').addEventListener('click', () => { CVO.vals = {}; CVO.scen = 'Base'; sel.value = 'Base'; CVO_CTL.forEach((c) => { $('#cvo-c-' + c.id).value = c.base(I); }); cvoRepaint(); });
+  }
+  function cvoSyncControls(M) {
+    const I = M.inputs; const info = M.scenarioInfo.find((x) => x.id === CVO.scen);
+    $('#cvo-scen-say').textContent = info ? info.say : '';
+    CVO_CTL.forEach((c) => {
+      const v = cvoVal(c, I); $('#cvo-c-' + c.id + '-o').textContent = c.fmt(v);
+      const b = $('#cvo-c-' + c.id + '-b'); const same = Math.abs(v - c.base(I)) < 1e-9;
+      b.textContent = same ? 'Model base' : `Model base: ${c.fmt(c.base(I))}`; b.classList.toggle('is-set', !same);
+    });
+    const ch = cvoChanged(I); $('#cvo-reset').disabled = !ch; $('#cvo-state').textContent = ch ? 'Showing your settings. Key numbers compare them with the model\u2019s base case.' : 'Showing the model\u2019s base case.';
+  }
+  function cvoRepaint() { if (CVO.raf) return; CVO.raf = requestAnimationFrame(() => { CVO.raf = 0; if (S.tab === 'cvo' && D.cvo) paintCvo(); }); }
   const CVO_F = [['Diesel', '--slate'], ['CNG', '--teal'], ['LNG', '--indigo'], ['BEV', '--green'], ['H2-ICE', '--amber'], ['FCEV', '--plum']];
   const CVO_NAME = { Diesel: 'Diesel', CNG: 'CNG', LNG: 'LNG', BEV: 'Battery electric', 'H2-ICE': 'Hydrogen engine', FCEV: 'Fuel cell' };
   const CVO_SEG = { LCV: 'Light', MCV: 'Medium', HCV: 'Heavy', National: 'All trucks' };
@@ -1766,19 +1818,24 @@
     ensureCvo(() => { if (S.tab !== 'cvo') return; if (!D.cvo) { fail($('#cvo-kpis'), 'The outlook is not available yet'); return; } paintCvo(); pageHero('cvo'); });
   }
   function paintCvo() {
-    const X = cvoRuns(), M = X.M, B = X.base;
+    const X = cvoRuns(), M = X.M; cvoBuildControls(M); cvoSyncControls(M);
+    const C = cvoCurrent(), B = C.R, custom = C.custom, B0 = X.base;
     const i30 = cvoIdx(M, 2030), i41 = cvoIdx(M, 2041), i24 = cvoIdx(M, CVO_Y0);
     $('#cvo-asof').textContent = `Model ${M.meta.version}, exported ${dayFmt(parse(M.meta.exported))} · ${M.meta.basis.toLowerCase()}`;
     $('#cvo-lead').textContent = `${M.meta.scope}. Modelled numbers, not a forecast: each figure shows the base case and the range that fits ICRA's growth benchmark for alternative fuels.`;
     // key numbers
     const kb = $('#cvo-kpis'); kb.replaceChildren();
     const g = X.rng((r) => r.gwh), bev = X.rng((r) => r.natShare.BEV), dsl = X.rng((r) => r.natShare.Diesel);
-    const k = (lab, v, unit, lo, hi, f, main) => { const d = el('div', 'kpi' + (main ? ' main' : '')); d.append(el('span', 'k', lab)); const vv = el('span', 'v', f(v)); if (unit) vv.appendChild(el('span', 'u', unit)); d.append(vv, el('span', 'd cvo-rng', `Range ${f(lo)}–${f(hi)}${unit ? unit : ''}`)); kb.appendChild(d); };
-    k('Battery demand from new trucks, 2030', g.mid[i30], ' GWh', g.lo[i30], g.hi[i30], gwhF, true);
-    k('Battery demand from new trucks, 2041', g.mid[i41], ' GWh', g.lo[i41], g.hi[i41], gwhF, true);
-    k('Electric share of new truck sales, 2030', bev.mid[i30], '', bev.lo[i30], bev.hi[i30], pct0);
-    k('Electric share of new truck sales, 2041', bev.mid[i41], '', bev.lo[i41], bev.hi[i41], pct0);
-    k('Diesel share of new truck sales, 2041', dsl.mid[i41], '', dsl.lo[i41], dsl.hi[i41], pct0);
+    const k = (lab, cur, unit, lo, hi, base, f, main) => {
+      const d = el('div', 'kpi' + (main ? ' main' : '') + (custom ? ' cvo-custom' : '')); d.append(el('span', 'k', lab)); const vv = el('span', 'v', f(cur)); if (unit) vv.appendChild(el('span', 'u', unit));
+      const sub = custom ? el('span', 'd cvo-rng', `Model base ${f(base)}${unit || ''} (range ${f(lo)}–${f(hi)})`) : el('span', 'd cvo-rng', `Range ${f(lo)}–${f(hi)}${unit || ''}`);
+      d.append(vv, sub); kb.appendChild(d);
+    };
+    k('Battery demand from new trucks, 2030', B.gwh[i30], ' GWh', g.lo[i30], g.hi[i30], g.mid[i30], gwhF, true);
+    k('Battery demand from new trucks, 2041', B.gwh[i41], ' GWh', g.lo[i41], g.hi[i41], g.mid[i41], gwhF, true);
+    k('Electric share of new truck sales, 2030', B.natShare.BEV[i30], '', bev.lo[i30], bev.hi[i30], bev.mid[i30], pct0);
+    k('Electric share of new truck sales, 2041', B.natShare.BEV[i41], '', bev.lo[i41], bev.hi[i41], bev.mid[i41], pct0);
+    k('Diesel share of new truck sales, 2041', B.natShare.Diesel[i41], '', dsl.lo[i41], dsl.hi[i41], dsl.mid[i41], pct0);
     // cost per km
     const segBtns = (box, keys, cur, set) => { box.replaceChildren(); keys.forEach((kk) => { const b = el('button', null, CVO_SEG[kk]); b.type = 'button'; b.setAttribute('aria-pressed', String(kk === cur)); b.addEventListener('click', () => { set(kk); paintCvo(); }); box.appendChild(b); }); };
     segBtns($('#cvo-seg-tco'), ['LCV', 'MCV', 'HCV'], CVO.seg, (v) => { CVO.seg = v; });
@@ -1788,13 +1845,16 @@
     // fuel mix
     segBtns($('#cvo-seg-mix'), ['National', 'LCV', 'MCV', 'HCV'], CVO.mix, (v) => { CVO.mix = v; });
     const dm = X.rng((r) => cvoShare(r, CVO.mix, 'Diesel')), bm = X.rng((r) => cvoShare(r, CVO.mix, 'BEV'));
-    $('#cvo-mix-sub').textContent = `${CVO.mix === 'National' ? 'All new goods vehicles' : M.meta.segments[CVO.mix]}, share of new sales. 2024 is matched to VAHAN registrations. In 2041: diesel ${pct0(dm.mid[i41])} (range ${pct0(dm.lo[i41])}–${pct0(dm.hi[i41])}), battery electric ${pct0(bm.mid[i41])} (range ${pct0(bm.lo[i41])}–${pct0(bm.hi[i41])}).`;
+    const who = `${CVO.mix === 'National' ? 'All new goods vehicles' : M.meta.segments[CVO.mix]}, share of new sales. 2024 is matched to VAHAN registrations.`;
+    $('#cvo-mix-sub').textContent = custom
+      ? `${who} In 2041 with your settings: diesel ${pct0(cvoShare(B, CVO.mix, 'Diesel')[i41])} (model base ${pct0(dm.mid[i41])}), battery electric ${pct0(cvoShare(B, CVO.mix, 'BEV')[i41])} (model base ${pct0(bm.mid[i41])}).`
+      : `${who} In 2041: diesel ${pct0(dm.mid[i41])} (range ${pct0(dm.lo[i41])}–${pct0(dm.hi[i41])}), battery electric ${pct0(bm.mid[i41])} (range ${pct0(bm.lo[i41])}–${pct0(bm.hi[i41])}).`;
     cvoMix($('#cvo-mix'), $('#cvo-mix-key'), M, B, CVO.mix);
     // battery demand
-    $('#cvo-gwh-sub').textContent = 'Electric truck sales times pack size (62.5 kWh light, 200 kWh medium, 400 kWh heavy). The whisker shows the range. Volumes rest on the model’s truck-demand input, which runs about a fifth above VAHAN registrations, so treat the level with care.';
-    cvoGwh($('#cvo-gwh'), $('#cvo-gwh-key'), M, X);
-    cvoGwhTable($('#cvo-gwh-table'), M, X);
-    cvoAssume(M);
+    $('#cvo-gwh-sub').textContent = `Electric truck sales times pack size (62.5 kWh light, 200 kWh medium, 400 kWh heavy). ${custom ? 'Bars show your settings; the black line is the model’s base case.' : 'The whisker shows the range.'} Volumes rest on the model’s truck-demand input, which runs about a fifth above VAHAN registrations, so treat the level with care.`;
+    cvoGwh($('#cvo-gwh'), $('#cvo-gwh-key'), M, X, B, custom);
+    cvoGwhTable($('#cvo-gwh-table'), M, X, B, custom);
+    if (!CVO.assumed) { cvoAssume(M); CVO.assumed = true; }
   }
   function cvoTco(box, key, M, B, seg) {
     box.replaceChildren(); key.replaceChildren();
@@ -1870,15 +1930,15 @@
         showTip(ev, (t) => { t.appendChild(el('div', 'k', `${yy}${yy === CVO_Y0 ? ' (matched to VAHAN)' : ''} · share of new sales`)); fuels.slice().reverse().forEach(([f, cv]) => tipRow(t, css(cv), CVO_NAME[f], pct0(r[f]))); });
       }).on('pointerleave', onLeave(() => { rule.attr('opacity', 0); hideTip(); }));
   }
-  function cvoGwh(box, key, M, X) {
+  function cvoGwh(box, key, M, X, B, custom) {
     box.replaceChildren(); key.replaceChildren();
-    const off = M.years.indexOf(CVO_Y0), ys = M.years.slice(off), B = X.base, g = X.rng((r) => r.gwh);
+    const off = M.years.indexOf(CVO_Y0), ys = M.years.slice(off), g = X.rng((r) => r.gwh);
     const SC = [['LCV', '--teal'], ['MCV', '--blue'], ['HCV', '--green']];
-    const rows = ys.map((yy, i) => ({ y: yy, LCV: B.gwhBySeg.LCV[off + i], MCV: B.gwhBySeg.MCV[off + i], HCV: B.gwhBySeg.HCV[off + i], lo: g.lo[off + i], hi: g.hi[off + i], tot: g.mid[off + i] }));
+    const rows = ys.map((yy, i) => ({ y: yy, LCV: B.gwhBySeg.LCV[off + i], MCV: B.gwhBySeg.MCV[off + i], HCV: B.gwhBySeg.HCV[off + i], lo: g.lo[off + i], hi: g.hi[off + i], tot: B.gwh[off + i], base: g.mid[off + i] }));
     const st = d3.stack().keys(SC.map(([s]) => s))(rows);
     const W = box.clientWidth || 700, H = 300, narrow = W < 560;
     const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img').attr('aria-label', `Battery demand from new electric trucks, GWh a year, ${CVO_Y0} to 2041`);
-    const y = d3.scaleLinear([0, d3.max(rows, (r) => r.hi) * 1.05], [H - 30, 12]).nice();
+    const y = d3.scaleLinear([0, d3.max(rows, (r) => Math.max(custom ? r.base : r.hi, r.tot)) * 1.05], [H - 30, 12]).nice();
     const left = measure(svg, y.ticks(5).map((v) => v + ' GWh')) + 12;
     const x = d3.scaleBand(ys, [left, W - 8]).padding(0.25);
     svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + ' GWh').tickSize(-(W - left - 8))).call(axisStyle);
@@ -1887,22 +1947,24 @@
     svg.append('g').selectAll('g').data(st).join('g').attr('fill', (s) => css(cmap[s.key])).selectAll('rect').data((s) => s).join('rect')
       .attr('x', (d) => x(d.data.y)).attr('width', x.bandwidth()).attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])));
     const wg = svg.append('g').attr('stroke', css('--fg')).attr('stroke-width', 1.2);
-    rows.forEach((r) => { const cx = x(r.y) + x.bandwidth() / 2; wg.append('line').attr('x1', cx).attr('x2', cx).attr('y1', y(r.lo)).attr('y2', y(r.hi)); [r.lo, r.hi].forEach((v) => wg.append('line').attr('x1', cx - 3).attr('x2', cx + 3).attr('y1', y(v)).attr('y2', y(v))); });
+    if (!custom) rows.forEach((r) => { const cx = x(r.y) + x.bandwidth() / 2; wg.append('line').attr('x1', cx).attr('x2', cx).attr('y1', y(r.lo)).attr('y2', y(r.hi)); [r.lo, r.hi].forEach((v) => wg.append('line').attr('x1', cx - 3).attr('x2', cx + 3).attr('y1', y(v)).attr('y2', y(v))); });
+    else rows.forEach((r) => wg.append('line').attr('x1', x(r.y) - 2).attr('x2', x(r.y) + x.bandwidth() + 2).attr('y1', y(r.base)).attr('y2', y(r.base)).attr('stroke-width', 2));
     SC.forEach(([s, cv]) => { const sp = el('span'); const i = el('i', 'lg-band2'); i.style.setProperty('--c', css(cv)); sp.append(i, document.createTextNode(CVO_SEG[s] + ' trucks')); key.appendChild(sp); });
-    { const sp = el('span'); const i = el('i', 'lg-line'); i.style.setProperty('--c', css('--fg')); sp.append(i, document.createTextNode('Range (all trucks)')); key.appendChild(sp); }
+    { const sp = el('span'); const i = el('i', 'lg-line'); i.style.setProperty('--c', css('--fg')); sp.append(i, document.createTextNode(custom ? 'Model base (all trucks)' : 'Range (all trucks)')); key.appendChild(sp); }
     svg.append('rect').attr('x', left).attr('y', 0).attr('width', W - left).attr('height', H - 30).attr('fill', 'transparent')
       .on('pointermove pointerdown', (ev) => {
         const px = d3.pointer(ev)[0]; const r = rows.find((q) => px >= x(q.y) - x.step() * x.paddingInner() / 2 && px < x(q.y) + x.bandwidth() + x.step() * x.paddingInner() / 2) || rows[rows.length - 1];
-        showTip(ev, (t) => { t.appendChild(el('div', 'k', `${r.y} · new battery packs`)); tipRow(t, null, 'All trucks', `${gwhF(r.tot)} GWh`); tipRow(t, null, 'Range', `${gwhF(r.lo)}–${gwhF(r.hi)} GWh`); SC.slice().reverse().forEach(([s, cv]) => tipRow(t, css(cv), CVO_SEG[s] + ' trucks', `${gwhF(r[s])} GWh`)); });
+        showTip(ev, (t) => { t.appendChild(el('div', 'k', `${r.y} · new battery packs`)); tipRow(t, null, custom ? 'All trucks, your settings' : 'All trucks', `${gwhF(r.tot)} GWh`); if (custom) tipRow(t, null, 'Model base', `${gwhF(r.base)} GWh`); else tipRow(t, null, 'Range', `${gwhF(r.lo)}–${gwhF(r.hi)} GWh`); SC.slice().reverse().forEach(([s, cv]) => tipRow(t, css(cv), CVO_SEG[s] + ' trucks', `${gwhF(r[s])} GWh`)); });
       }).on('pointerleave', onLeave(hideTip));
   }
-  function cvoGwhTable(tbl, M, X) {
-    tbl.replaceChildren(); const yrs = [2025, 2027, 2030, 2035, 2041]; const B = X.base, g = X.rng((r) => r.gwh);
+  function cvoGwhTable(tbl, M, X, B, custom) {
+    tbl.replaceChildren(); const yrs = [2025, 2027, 2030, 2035, 2041]; const g = X.rng((r) => r.gwh);
     const cum = (arr, to) => arr.reduce((a, v, i) => (M.years[i] >= CVO_Y0 && M.years[i] <= to ? a + v : a), 0);
     const th = el('thead'); const hr = el('tr'); ['GWh a year', ...yrs.map(String)].forEach((t) => hr.appendChild(el('th', null, t))); th.appendChild(hr); tbl.appendChild(th);
     const tb = el('tbody');
     [['LCV', 'Light trucks'], ['MCV', 'Medium trucks'], ['HCV', 'Heavy trucks']].forEach(([s, lab]) => { const tr = el('tr'); tr.appendChild(el('td', null, lab)); yrs.forEach((yy) => tr.appendChild(el('td', 'num', gwhF(B.gwhBySeg[s][M.years.indexOf(yy)])))); tb.appendChild(tr); });
-    const tr = el('tr', 'now'); tr.appendChild(el('td', 'b', 'All trucks')); yrs.forEach((yy) => { const k = M.years.indexOf(yy); const td = el('td', 'num b', gwhF(g.mid[k])); td.appendChild(el('span', 'rng', `${gwhF(g.lo[k])}–${gwhF(g.hi[k])}`)); tr.appendChild(td); }); tb.appendChild(tr);
+    const tr = el('tr', 'now'); tr.appendChild(el('td', 'b', 'All trucks')); yrs.forEach((yy) => { const k = M.years.indexOf(yy); const td = el('td', 'num b', gwhF(B.gwh[k])); td.appendChild(el('span', 'rng', custom ? `base ${gwhF(g.mid[k])}` : `${gwhF(g.lo[k])}–${gwhF(g.hi[k])}`)); tr.appendChild(td); }); tb.appendChild(tr);
+    if (custom) { const tm = el('tr'); tm.appendChild(el('td', null, 'Model base, all trucks')); yrs.forEach((yy) => tm.appendChild(el('td', 'num', gwhF(g.mid[M.years.indexOf(yy)])))); tb.appendChild(tm); }
     const tc = el('tr'); tc.appendChild(el('td', null, `Cumulative from ${CVO_Y0}`)); yrs.forEach((yy) => tc.appendChild(el('td', 'num', gwhF(cum(B.gwh, yy))))); tb.appendChild(tc);
     tbl.appendChild(tb);
   }

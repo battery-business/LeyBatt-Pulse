@@ -395,6 +395,15 @@ def build(today):
                      f'<div style="font-size:12px;color:{MUTED};margin-top:10px">Scored 0–10 for the next 3 months (Low &lt;4, Elevated 4–6.4, High 6.5+); ▲▼ change in a week. '
                      f'<a href="{SITE}#risk" style="color:{ACCENT};font-weight:600;text-decoration:none">See what drives each score ›</a></div></td></tr>')
 
+    # CV outlook check: shown only on a day a check status changed (scripts/cvo_check.js records the changes)
+    cvo_changes = [c for c in ((load("cvo_observed", {}) or {}).get("changes") or []) if 0 <= (today - d(c["date"])).days <= 1]
+    cvo_html = ""
+    if cvo_changes:
+        lines = "".join(f'<div style="font-size:13.5px;line-height:1.45;color:{INK};margin-top:6px">{E(c["text"])} <a href="{E(c.get("url", ""))}" style="color:{ACCENT};text-decoration:none;font-weight:600">Source ›</a></div>' for c in cvo_changes)
+        cvo_html = (f'<tr><td style="padding:2px 24px 0" class="px"><div style="background:{SOFT};border-radius:18px;padding:12px 16px 14px">{lines}'
+                    f'<div style="font-size:12px;color:{MUTED};margin-top:10px">Model base case against the latest published figure; display only. '
+                    f'<a href="{SITE}#cvo" style="color:{ACCENT};font-weight:600;text-decoration:none">See the CV outlook check ›</a></div></div></td></tr>')
+
     news_html = ""
     if top:
         for n in top:
@@ -573,6 +582,8 @@ def build(today):
 {soon_html}
 {section("Risk navigator") if risk_html else ""}
 {risk_html}
+{section("CV outlook check") if cvo_html else ""}
+{cvo_html}
 {section("More news") if top else ""}
 {news_html if top else ""}
 {section("Rules coming up") if rules_html else ""}
@@ -606,6 +617,8 @@ def build(today):
     if rmats:
         fmt = lambda ax: "not scored" if ax.get("score") is None else f"{ax['score']:.1f} {ax['level']}"  # noqa: E731
         t += ["", "Risk navigator (next 3 months, 0-10):"] + [f"- {m['short']}: price {fmt(m['h3']['price'])}, supply {fmt(m['h3']['supply'])}" for m in rmats] + [f"  Details: {SITE}#risk"]
+    if cvo_changes:
+        t += ["", "CV outlook check:"] + [f"- {c['text']} ({c.get('url', '')})" for c in cvo_changes] + [f"  Details: {SITE}#cvo"]
     if top:
         t += ["", "More news:"] + [f"- {n['headline']}" + (f" {SEG_LAB.get(n.get('seg'), 'What it means')}: {n['so']}" if n.get("so") else "") + f" ({n['source']}: {n['url']})" for n in top]
     if rules_up:

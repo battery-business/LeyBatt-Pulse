@@ -43,16 +43,16 @@
       });
     });
 
-    var out = { tco: {}, score: {}, A: {}, share: {}, parity: {}, vol: {}, natShare: {}, gwh: [], netPrice: {}, inputs: I, batteryUSD: usd };
+    var out = { tco: {}, score: {}, A: {}, share: {}, parity: {}, vol: {}, natShare: {}, gwh: [], netPrice: {}, parts: {}, inputs: I, batteryUSD: usd };
     SEGS.forEach(function (s) {
       var life = I.life[s], crf = r / (1 - Math.pow(1 + r, -life));
       var vd = I.veh[s].Diesel;
-      out.tco[s] = {}; out.netPrice[s] = {};
+      out.tco[s] = {}; out.netPrice[s] = {}; out.parts[s] = {};
       FUELS.forEach(function (f) {
         var v = I.veh[s][f];
         var E = v.E;
         if (f === 'BEV') E = Math.min(v.L * I.subRate, 0.1 * v.D, v.P);   // PM E-DRIVE rule
-        var tco = [], net = [];
+        var tco = [], net = [], parts = [];
         for (var k = 0; k < n; k++) {
           var y = Y[k];
           var sub = E * S.subsidyMult[k] * (y >= I.subStart ? 1 : 0) * (y <= I.subEnd ? 1 : 0);
@@ -66,9 +66,14 @@
           var repl = 0;
           if (f === 'BEV' && v.M < life) repl = v.L * batINR[Math.min(k + v.M, n - 1)] / Math.pow(1 + r, v.M);
           tco.push((crf * (np * 1e5 - resid + repl) + fuel + rm + ins) / v.H / v.Q);
+          // breakdown per km (display only; does not feed the model): vehicle before subsidy, subsidy saving, battery replacement, energy, maintenance, insurance
+          var npG = Math.max(0.1, base), dq = v.H * v.Q, tot = tco[tco.length - 1];
+          var pv = { vehicle: crf * (npG * 1e5 - npG * 1e5 * v.K / Math.pow(1 + r, life)) / dq, battery: crf * repl / dq, energy: fuel / dq, maintenance: rm / dq, insurance: npG * 1e5 * v.J / dq };
+          pv.subsidy = tot - (pv.vehicle + pv.battery + pv.energy + pv.maintenance + pv.insurance);
+          parts.push(pv);
           net.push(np);
         }
-        out.tco[s][f] = tco; out.netPrice[s][f] = net;
+        out.tco[s][f] = tco; out.netPrice[s][f] = net; out.parts[s][f] = parts;
       });
 
       // attractiveness

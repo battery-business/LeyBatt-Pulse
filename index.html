@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=202612141510">
+<link rel="stylesheet" href="assets/style.css?v=202612141700">
 </head>
 <body>
 <button class="skip" id="skip" type="button">Skip to content</button>
@@ -52,6 +52,10 @@
           <div class="panel-head"><h2>What moved this week</h2></div>
           <p class="sub" id="wow-sub">Latest reading against the one about a week earlier, same source.</p>
           <ul class="changes" id="changes"></ul>
+        </div>
+        <div class="panel rv" style="--sec:var(--green)">
+          <div class="panel-head"><h2>CV outlook</h2><button class="btn link" type="button" data-goto="cvo">CV outlook →</button></div>
+          <div id="ov-cvo"></div>
         </div>
         <div class="panel rv">
           <div class="panel-head"><h2>Coming up</h2><button class="btn link" type="button" data-goto="rules">Regulations →</button></div>
@@ -308,16 +312,18 @@
         <p class="cvo-scen-say" id="cvo-scen-say"></p>
         <div class="cvo-sliders" id="cvo-sliders"></div>
         <details class="cvo-more"><summary>More settings</summary><div class="cvo-sliders" id="cvo-sliders2"></div></details>
-        <div class="cvo-actions"><button class="btn small cvo-share" id="cvo-share" type="button">Copy link to these settings</button><button class="btn small" id="cvo-reset" type="button" disabled>Reset</button></div>
+        <div class="cvo-actions"><button class="btn small cvo-share" id="cvo-share" type="button">Copy link to these settings</button><button class="btn small" id="cvo-reset" type="button" disabled>Reset</button><button class="btn small ghost" id="cvo-csv" type="button">Download numbers (CSV)</button></div>
         <p class="cvo-fine">Settings last for this visit. Nothing is saved, and nothing here changes the model.</p>
       </aside>
       <div class="cvo-main">
         <div class="panel" style="--sec:var(--teal)">
           <div class="panel-head"><h2>When each fuel beats diesel</h2><span class="sub">Year a fuel becomes cheaper per km over a truck’s life</span></div>
           <div class="cvo-matrix" id="cvo-matrix" role="group" aria-label="Truck class"></div>
+          <p class="cvo-mnote" id="cvo-matrix-note"></p>
           <div class="cvo-chart-head"><div class="seg" id="cvo-seg-tco" role="group" aria-label="Truck class"></div><span class="sub" id="cvo-tco-sub"></span></div>
           <div class="chart" id="cvo-tco"></div>
           <div class="ol-legend chart-key" id="cvo-tco-key"></div>
+          <div class="cvo-parts" id="cvo-parts" aria-live="polite"></div>
         </div>
         <div class="panel" style="--sec:var(--indigo)">
           <div class="panel-head"><h2>Fuel mix of new truck sales</h2><div class="seg" id="cvo-seg-mix" role="group" aria-label="Truck class"></div></div>
@@ -328,6 +334,11 @@
           <div class="panel-head"><h2>Battery demand from new trucks</h2><span class="sub">GWh of packs a year</span></div>
           <div class="chart" id="cvo-gwh"></div>
           <div class="ol-legend chart-key" id="cvo-gwh-key"></div>
+        </div>
+        <div class="panel" style="--sec:var(--blue)">
+          <div class="panel-head"><h2>All scenarios at a glance</h2><span class="sub">Battery demand; tap one to use it</span></div>
+          <div class="cvo-scens" id="cvo-scens"></div>
+          <p class="cvo-fine">Each scenario with its own inputs; slider changes are not applied here. The tick marks the base case.</p>
         </div>
         <div class="panel" style="--sec:var(--amber)">
           <div class="panel-head"><h2>Model against the latest data</h2><span class="sub">Base case beside the newest published figure</span></div>
@@ -554,9 +565,10 @@
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="tip" id="tip" hidden></div>
-<script src="assets/d3.min.js?v=202612141510"></script>
-<script src="assets/cvo-engine.js?v=202612141510"></script>
-<script src="assets/app.js?v=202612141510"></script>
-<script src="assets/search.js?v=202612141510"></script>
+<script src="assets/d3.min.js?v=202612141700"></script>
+<script src="assets/cvo-engine.js?v=202612141700"></script>
+  <script src="assets/cvo-check.js?v=202612141700"></script>
+<script src="assets/app.js?v=202612141700"></script>
+<script src="assets/search.js?v=202612141700"></script>
 </body>
 </html>

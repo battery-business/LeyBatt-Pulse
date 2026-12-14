@@ -1,12 +1,240 @@
 {
-  "asof": "2026-12-14",
-  "note": "Latest published figures to set against the model's base case. Display only: nothing here changes the model. Gaps over 20% are passed to the model owners.",
-  "rows": [
-    {"id": "pack2026", "label": "Battery pack price, 2026", "model": {"kind": "battery", "year": 2026}, "obs": 117, "fmt": "usd", "when": "BloombergNEF survey, 1 Dec 2026", "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"},
-    {"id": "pack2030", "label": "Battery pack price, 2030", "model": {"kind": "battery", "year": 2030}, "obs": 88, "fmt": "usd", "when": "BloombergNEF outlook, Dec 2026 (TechCrunch)", "url": "https://techcrunch.com/2026/12/01/tariffs-and-taxes-push-battery-prices-up-but-maybe-not-for-long/"},
-    {"id": "cngDelhi", "label": "CNG price, Delhi", "model": {"kind": "fuelNominal", "fuel": "CNG", "year": 2026}, "obs": 86.98, "fmt": "inr", "when": "15 Nov 2026 (News24)", "url": "https://news24online.com/business/cng-price-hike-mumbai-rate-rises-to-rs-91-50-per-kg-how-much-does-cng-cost-in-delhi-noida-kolkata-bengaluru-and-other-cities/953634/amp"},
-    {"id": "trucks2025", "label": "New goods vehicles, 2025", "model": {"kind": "totalCV", "year": 2025}, "obs": 987537, "fmt": "units", "when": "VAHAN, full year 2025 (light + medium + heavy)", "url": "https://github.com/Vonter/india-vehicle-stats"},
-    {"id": "ev2025", "label": "Electric share of new goods vehicles", "model": {"kind": "natShare", "fuel": "BEV", "year": 2025}, "obs": 0.007975, "fmt": "pct", "when": "VAHAN, early 2025", "url": "https://huggingface.co/spaces/dhrumii/Vehicle_data_analytics"},
-    {"id": "cng2025", "label": "CNG share of new goods vehicles", "model": {"kind": "natShare", "fuel": "CNG", "year": 2025}, "obs": 0.1218, "fmt": "pct", "when": "VAHAN, early 2025", "url": "https://huggingface.co/spaces/dhrumii/Vehicle_data_analytics"}
-  ]
+ "asof": "2026-12-14",
+ "note": "Latest published figures set against the model's base case. Display only: nothing here changes the model. A gap over 20% in three consecutive monthly readings is passed to the model owners.",
+ "rows": [
+  {
+   "id": "pack2026",
+   "label": "Battery pack price, 2026",
+   "model": {
+    "kind": "battery",
+    "year": 2026
+   },
+   "obs": 117,
+   "fmt": "usd",
+   "when": "BloombergNEF survey, 1 Dec 2026",
+   "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
+  },
+  {
+   "id": "pack2030",
+   "label": "Battery pack price, 2030",
+   "model": {
+    "kind": "battery",
+    "year": 2030
+   },
+   "obs": 88,
+   "fmt": "usd",
+   "when": "BloombergNEF outlook, Dec 2026 (TechCrunch)",
+   "url": "https://techcrunch.com/2026/12/01/tariffs-and-taxes-push-battery-prices-up-but-maybe-not-for-long/"
+  },
+  {
+   "id": "cngDelhi",
+   "label": "CNG price, Delhi",
+   "model": {
+    "kind": "fuelNominal",
+    "fuel": "CNG",
+    "year": 2026
+   },
+   "obs": 86.98,
+   "fmt": "inr",
+   "when": "15 Nov 2026 (News24)",
+   "url": "https://news24online.com/business/cng-price-hike-mumbai-rate-rises-to-rs-91-50-per-kg-how-much-does-cng-cost-in-delhi-noida-kolkata-bengaluru-and-other-cities/953634/amp"
+  },
+  {
+   "id": "trucks2025",
+   "label": "New goods vehicles, 2025",
+   "model": {
+    "kind": "totalCV",
+    "year": 2025
+   },
+   "obs": 987537,
+   "fmt": "units",
+   "when": "VAHAN goods vehicles, full year 2025",
+   "url": "https://github.com/Vonter/india-vehicle-stats"
+  },
+  {
+   "id": "evShare",
+   "label": "Electric share of new commercial vehicles",
+   "model": {
+    "kind": "natShare",
+    "fuel": "BEV"
+   },
+   "fmt": "pct",
+   "when": "FADA retail, all CVs incl. buses",
+   "history": [
+    {
+     "m": "2026-05",
+     "v": 0.0286,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-retail-sales-rise-529-percent-as-rural-markets-outperform-urban-demand-132985"
+    },
+    {
+     "m": "2026-06",
+     "v": 0.0353,
+     "url": "https://www.autocarpro.in/news/fada-commercial-vehicle-retail-sales-reach-record-90972-units-in-june-as-rural-demand-outpaces-urban-markets-133424"
+    },
+    {
+     "m": "2026-08",
+     "v": 0.0518,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-retail-sales-rise-1445-percent-to-90769-in-august-fada-134565"
+    },
+    {
+     "m": "2026-09",
+     "v": 0.0404,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-retail-crosses-1-lakh-in-september-fada-135069"
+    },
+    {
+     "m": "2026-10",
+     "v": 0.0429,
+     "url": "https://trucks.tractorjunction.com/en/news/fada-electric-commercial-vehicle-retail-sales-october-2026"
+    },
+    {
+     "m": "2026-11",
+     "v": 0.0408,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-sales-in-india-grow-347-percent-in-november-fada-136399"
+    }
+   ]
+  },
+  {
+   "id": "cngShare",
+   "label": "CNG share of new commercial vehicles",
+   "model": {
+    "kind": "natShare",
+    "fuel": "CNG"
+   },
+   "fmt": "pct",
+   "when": "FADA retail, CNG and LPG, all CVs",
+   "history": [
+    {
+     "m": "2026-05",
+     "v": 0.1239,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-retail-sales-rise-529-percent-as-rural-markets-outperform-urban-demand-132985"
+    },
+    {
+     "m": "2026-06",
+     "v": 0.1287,
+     "url": "https://www.autocarpro.in/news/fada-commercial-vehicle-retail-sales-reach-record-90972-units-in-june-as-rural-demand-outpaces-urban-markets-133424"
+    },
+    {
+     "m": "2026-08",
+     "v": 0.1287,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-retail-sales-rise-1445-percent-to-90769-in-august-fada-134565"
+    },
+    {
+     "m": "2026-09",
+     "v": 0.1207,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-retail-crosses-1-lakh-in-september-fada-135069"
+    },
+    {
+     "m": "2026-10",
+     "v": 0.1131,
+     "url": "https://www.autocarpro.in/analysis-sales/commercial-vehicle-retail-sales-rise-229-percent-to-115-lakh-in-october-fada-135777"
+    },
+    {
+     "m": "2026-11",
+     "v": 0.1087,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-sales-in-india-grow-347-percent-in-november-fada-136399"
+    }
+   ]
+  },
+  {
+   "id": "dieselShare",
+   "label": "Diesel share of new commercial vehicles",
+   "model": {
+    "kind": "natShare",
+    "fuel": "Diesel"
+   },
+   "fmt": "pct",
+   "when": "FADA retail, all CVs",
+   "history": [
+    {
+     "m": "2026-05",
+     "v": 0.8112,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-retail-sales-rise-529-percent-as-rural-markets-outperform-urban-demand-132985"
+    },
+    {
+     "m": "2026-06",
+     "v": 0.8018,
+     "url": "https://www.autocarpro.in/news/fada-commercial-vehicle-retail-sales-reach-record-90972-units-in-june-as-rural-demand-outpaces-urban-markets-133424"
+    },
+    {
+     "m": "2026-08",
+     "v": 0.7877,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-retail-sales-rise-1445-percent-to-90769-in-august-fada-134565"
+    },
+    {
+     "m": "2026-09",
+     "v": 0.8076,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-retail-crosses-1-lakh-in-september-fada-135069"
+    },
+    {
+     "m": "2026-10",
+     "v": 0.814,
+     "url": "https://www.autocarpro.in/analysis-sales/commercial-vehicle-retail-sales-rise-229-percent-to-115-lakh-in-october-fada-135777"
+    },
+    {
+     "m": "2026-11",
+     "v": 0.821,
+     "url": "https://www.autocarpro.in/news/commercial-vehicle-sales-in-india-grow-347-percent-in-november-fada-136399"
+    }
+   ]
+  },
+  {
+   "id": "tcoHeavyEV",
+   "label": "Electric heavy truck cost per km against diesel, today",
+   "model": {
+    "kind": "tcoRatio",
+    "seg": "HCV",
+    "fuel": "BEV",
+    "year": 2026
+   },
+   "fmt": "ratio",
+   "obs": 1.2,
+   "obsLabel": "1.2–1.6× diesel",
+   "when": "ICCT estimate, Nov 2025 (low end used)",
+   "url": "https://theicct.org/states-can-lead-the-charge-for-e-trucks-nov25/",
+   "also": {
+    "text": "CALSTART finds about 24% cheaper than diesel on busy corridors (Apr 2026)",
+    "url": "https://globaldrivetozero.org/2026/04/09/how-india-freight-sector-can-power-economic-stability-growth/"
+   }
+  }
+ ],
+ "latestFigures": {
+  "note": "Base case re-run with the latest 2030 battery price outlook, with all years' truck volumes scaled to the 2025 VAHAN total. Modelled; not adopted until the model owners agree.",
+  "battery2030From": "pack2030",
+  "volumeFrom": "trucks2025"
+ },
+ "status": {
+  "pack2026": {
+   "s": "ok",
+   "gap": 0
+  },
+  "pack2030": {
+   "s": "review",
+   "gap": -0.216
+  },
+  "cngDelhi": {
+   "s": "ok",
+   "gap": -0.024
+  },
+  "trucks2025": {
+   "s": "review",
+   "gap": 0.228
+  },
+  "evShare": {
+   "s": "review-drift",
+   "gap": -0.704
+  },
+  "cngShare": {
+   "s": "ok",
+   "gap": 0.086
+  },
+  "dieselShare": {
+   "s": "ok",
+   "gap": 0.058
+  },
+  "tcoHeavyEV": {
+   "s": "review",
+   "gap": -0.266
+  }
+ },
+ "changes": []
 }

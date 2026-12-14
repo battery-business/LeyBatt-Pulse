@@ -2031,3 +2031,41 @@ button.cm-row.sel { border-color: color-mix(in srgb, var(--teal) 55%, var(--line
   .ct-v b { font-size: 28px; } .ct-v b .u { font-size: 12px; } .ct-w, .ct-now, .ct-l { font-size: 11.5px; } .ct-r { font-size: 10.5px; }
 }
 @media (max-width: 330px) { .cvo-tiles { grid-template-columns: 1fr; } }
+
+/* CV outlook: check, cost breakdown, scenarios, Today card */
+.ct-act { font-size: 12px; color: var(--muted); } .ct-act a { color: inherit; }
+.ct-sc { margin-top: -2px; }
+.cvo-mnote { font-size: 12px; color: var(--muted); margin: -4px 0 12px; line-height: 1.45; }
+.ck-row.drift { --lc: var(--bad); background: color-mix(in srgb, var(--bad) 7%, var(--soft)); }
+.ck-also { margin-top: 2px; } .ck-also a { color: inherit; }
+.ck-sp { display: block; flex-basis: 100%; margin-top: 4px; }
+.ck-lf { margin-top: 14px; padding: 12px 14px; border-radius: 14px; border: 1px dashed color-mix(in srgb, var(--amber) 55%, var(--line)); }
+.ck-lf > b { font-size: 14px; }
+.ck-lf-g { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 8px 0 6px; }
+.ck-lf-g div { display: flex; flex-direction: column; } .ck-lf-g span { font-size: 12px; color: var(--muted); }
+.ck-lf-g strong { font-family: var(--display); font-size: 20px; font-variant-numeric: tabular-nums; }
+.ck-lf p { font-size: 12px; color: var(--muted); margin: 4px 0 0; line-height: 1.45; }
+.cvo-parts { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.cp-h { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.cp-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: 10px; align-items: center; margin: 5px 0; }
+.cp-n { font-size: 12.5px; font-weight: 600; } .cp-t { font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.cp-w { min-width: 0; } .cp-bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; min-width: 4px; }
+.cp-bar i { display: block; min-width: 2px; } .cp-key { margin-top: 8px; }
+.cp-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+.cvo-scens { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.sc-row { display: grid; grid-template-columns: minmax(8rem, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; font: inherit; color: var(--fg); text-align: left; padding: 5px 8px; border-radius: 10px; border: 1px solid transparent; background: none; }
+button.sc-row { cursor: pointer; } button.sc-row:hover { background: var(--soft); }
+.sc-row.sel { border-color: color-mix(in srgb, var(--blue) 55%, var(--line)); background: color-mix(in srgb, var(--blue) 8%, var(--panel)); }
+.sc-head { font-size: 11px; font-weight: 700; color: var(--muted); padding-bottom: 0; }
+.sc-n { font-size: 13px; font-weight: 600; } .sc-row.base .sc-n { font-weight: 800; }
+.sc-c { position: relative; display: flex; align-items: center; gap: 6px; height: 18px; }
+.sc-tr { position: relative; flex: 1; height: 12px; min-width: 0; }
+.sc-bar { display: block; height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--green) 70%, var(--panel)); }
+.sc-base { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--fg); opacity: .55; margin-left: -1px; }
+.sc-c b { font-size: 12.5px; font-variant-numeric: tabular-nums; width: 2.6rem; flex: none; }
+.ovc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.ovc-k { display: flex; flex-direction: column; gap: 2px; } .ovc-k span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.ovc-k b { font-family: var(--display); font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; } .ovc-k small { font-size: 11.5px; color: var(--muted); } .ovc-k small a { color: inherit; }
+@media (max-width: 640px) { .cp-row { grid-template-columns: 6.2rem minmax(0, 1fr) auto; gap: 8px; } .cp-n, .cp-t { font-size: 11.5px; } .cp-sub { display: none; } .ck-lv { white-space: normal; text-align: right; max-width: 6.5rem; } .sc-row { grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; } .ovc { grid-template-columns: 1fr; } }
+.ovc-flag { margin: 10px 0 0; }
+.cp-sub { font-weight: 500; color: var(--muted); font-size: inherit; }

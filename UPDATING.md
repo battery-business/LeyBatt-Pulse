@@ -153,7 +153,11 @@ The Risk tab's "The next three years" section comes from `data/scenarios.json`, 
 - The page recalculates cost per km, fuel mix and battery demand in the browser from that file. Nothing on the site writes back to the model.
 - Site data never changes a model input. A change backed by an official, final, past-period figure (a scheme notification, a completed annual survey, a full year of VAHAN data) is proposed to the model owners; only they change the workbook.
 
-- `data/cvo_observed.json` holds the latest published figures shown beside the model on the CV outlook page ("Model against the latest data"). Refresh a row only when a newer public figure appears, with a working link and its date; set `asof`. These rows are display only and never change `cvoutlook.json`. A gap over 20% is passed to the model owners as a proposal.
+- `data/cvo_observed.json` holds the latest published figures shown beside the model on the CV outlook page ("Model against the latest data"). These rows are display only and never change `cvoutlook.json`.
+  - Monthly rows (`evShare`, `cngShare`, `dieselShare`) have a `history` list of `{"m": "YYYY-MM", "v": share as a fraction, "url": article}`. FADA publishes its vehicle retail data in the first week of each month, with the fuel-wise share of commercial vehicles (diesel, CNG/LPG, electric). When a new month is out, open a report of it (FADA's release, Autocar Professional, TractorJunction or CMV360) and append one entry to each of the three rows, using the exact percentages the article gives. Never fill a missing month by estimate.
+  - Snapshot rows (`obs`, `when`, `url`): change one only when a newer public figure appears (a new BloombergNEF survey or outlook, a new Delhi CNG price, a full VAHAN year, a new truck cost-of-ownership study), with a working link and its date. Set `asof` to today when anything changes.
+  - After any change, run `node scripts/cvo_check.js`. It records status changes (in line, watch, review, or review for three months running) in `changes`; the morning email shows a "CV outlook check" section only on a day a status changed. Do not edit `status` or `changes` by hand.
+  - A gap over 20% in three consecutive monthly readings is passed to the model owners as a proposal; nothing on the site changes the model.
 - Shared links to the CV outlook carry the settings in the address (`#cvo?s=PolicyPush&f=15&d=0.07`); keys are defined next to each setting in `CVO_CTL` in `assets/app.js`. Keep existing keys stable so old links keep working.
 
 ## Morning email

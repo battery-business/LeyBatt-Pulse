@@ -153,6 +153,9 @@ The Risk tab's "The next three years" section comes from `data/scenarios.json`, 
 - The page recalculates cost per km, fuel mix and battery demand in the browser from that file. Nothing on the site writes back to the model.
 - Site data never changes a model input. A change backed by an official, final, past-period figure (a scheme notification, a completed annual survey, a full year of VAHAN data) is proposed to the model owners; only they change the workbook.
 
+- `data/cvo_observed.json` holds the latest published figures shown beside the model on the CV outlook page ("Model against the latest data"). Refresh a row only when a newer public figure appears, with a working link and its date; set `asof`. These rows are display only and never change `cvoutlook.json`. A gap over 20% is passed to the model owners as a proposal.
+- Shared links to the CV outlook carry the settings in the address (`#cvo?s=PolicyPush&f=15&d=0.07`); keys are defined next to each setting in `CVO_CTL` in `assets/app.js`. Keep existing keys stable so old links keep working.
+
 ## Morning email
 
 The email is sent by GitHub Actions (`.github/workflows/daily-digest.yml` running `scripts/send_digest.py`) at 6:00 am IST, once a day. After the morning update has been pushed and scored (usually about 4:15 am IST), the job waits until 6:00 and sends. Backup timers every half hour from 5:15 to 9:05 am IST send as soon as the update has landed; if there is no update by 8:00, a backup between 8:00 and 9:30 sends the latest data with a line saying which day it is from. After 9:30 a late update sends the email itself when it is pushed (until 11:00). No automatic email goes out outside 6:00–11:00 am IST, because GitHub timers can start many hours late. A marker on the `email-log` branch makes sure it goes out only once a day; it is built from the data files — the daily run does not send email itself. To make it useful:

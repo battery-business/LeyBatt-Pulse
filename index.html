@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=202612141455">
+<link rel="stylesheet" href="assets/style.css?v=202612141620">
 </head>
 <body>
 <button class="skip" id="skip" type="button">Skip to content</button>
@@ -299,46 +299,45 @@
 
   <!-- CV OUTLOOK: truck fuel mix, cost per km and battery demand (model) -->
   <section class="page" id="page-cvo" data-page="cvo" hidden>
-    <div class="panel" style="--sec:var(--green)">
-      <div class="panel-head"><h2>Key numbers</h2><span class="sub" id="cvo-asof"></span></div>
-      <p class="sub cvo-lead" id="cvo-lead"></p>
-      <div class="kpis cvo-kpis" id="cvo-kpis"></div>
+    <div class="cvo-tiles" id="cvo-tiles" aria-live="polite"></div>
+    <p class="cvo-keyline" id="cvo-keyline"></p>
+    <div class="cvo-grid">
+      <aside class="panel cvo-side" aria-label="Settings">
+        <div class="cvo-side-head"><h2>Settings</h2><span class="cvo-state" id="cvo-state"></span></div>
+        <div class="cvo-scen"><label for="cvo-scen">Scenario</label><select id="cvo-scen"></select></div>
+        <p class="cvo-scen-say" id="cvo-scen-say"></p>
+        <div class="cvo-sliders" id="cvo-sliders"></div>
+        <details class="cvo-more"><summary>More settings</summary><div class="cvo-sliders" id="cvo-sliders2"></div></details>
+        <div class="cvo-actions"><button class="btn small cvo-share" id="cvo-share" type="button">Copy link to these settings</button><button class="btn small" id="cvo-reset" type="button" disabled>Reset</button></div>
+        <p class="cvo-fine">Settings last for this visit. Nothing is saved, and nothing here changes the model.</p>
+      </aside>
+      <div class="cvo-main">
+        <div class="panel" style="--sec:var(--teal)">
+          <div class="panel-head"><h2>When each fuel beats diesel</h2><span class="sub">Year a fuel becomes cheaper per km over a truck’s life</span></div>
+          <div class="cvo-matrix" id="cvo-matrix" role="group" aria-label="Truck class"></div>
+          <div class="cvo-chart-head"><div class="seg" id="cvo-seg-tco" role="group" aria-label="Truck class"></div><span class="sub" id="cvo-tco-sub"></span></div>
+          <div class="chart" id="cvo-tco"></div>
+          <div class="ol-legend chart-key" id="cvo-tco-key"></div>
+        </div>
+        <div class="panel" style="--sec:var(--indigo)">
+          <div class="panel-head"><h2>Fuel mix of new truck sales</h2><div class="seg" id="cvo-seg-mix" role="group" aria-label="Truck class"></div></div>
+          <div class="chart" id="cvo-mix"></div>
+          <div class="ol-legend chart-key" id="cvo-mix-key"></div>
+        </div>
+        <div class="panel" style="--sec:var(--green)">
+          <div class="panel-head"><h2>Battery demand from new trucks</h2><span class="sub">GWh of packs a year</span></div>
+          <div class="chart" id="cvo-gwh"></div>
+          <div class="ol-legend chart-key" id="cvo-gwh-key"></div>
+        </div>
+        <div class="panel" style="--sec:var(--amber)">
+          <div class="panel-head"><h2>Model against the latest data</h2><span class="sub">Base case beside the newest published figure</span></div>
+          <div id="cvo-check"></div>
+        </div>
+      </div>
     </div>
-    <div class="panel cvo-ctl-panel" style="--sec:var(--amber)">
-      <div class="panel-head"><h2>Try other assumptions</h2><button class="btn small" id="cvo-reset" type="button" disabled>Back to the base case</button></div>
-      <p class="sub">Every number and chart on this page updates as you move a setting. Settings last for this visit only: nothing is saved, and nothing here changes the model itself. <b id="cvo-state"></b></p>
-      <div class="cvo-scen"><label for="cvo-scen">Scenario</label><select id="cvo-scen"></select><p class="sub" id="cvo-scen-say"></p></div>
-      <div class="cvo-sliders" id="cvo-sliders"></div>
-      <details class="cvo-more"><summary>More settings</summary><div class="cvo-sliders" id="cvo-sliders2"></div></details>
-    </div>
-    <div class="panel" style="--sec:var(--teal)">
-      <div class="panel-head"><h2>Cost per km against diesel</h2><div class="seg" id="cvo-seg-tco" role="group" aria-label="Truck class"></div></div>
-      <p class="sub" id="cvo-tco-sub"></p>
-      <div class="chart" id="cvo-tco"></div>
-      <div class="ol-legend chart-key" id="cvo-tco-key"></div>
-      <div class="table-wrap"><table class="rtable cvo-par" id="cvo-parity"></table></div>
-    </div>
-    <div class="panel" style="--sec:var(--indigo)">
-      <div class="panel-head"><h2>Fuel mix of new truck sales</h2><div class="seg" id="cvo-seg-mix" role="group" aria-label="Truck class"></div></div>
-      <p class="sub" id="cvo-mix-sub"></p>
-      <div class="chart" id="cvo-mix"></div>
-      <div class="ol-legend chart-key" id="cvo-mix-key"></div>
-    </div>
-    <div class="panel" style="--sec:var(--green)">
-      <div class="panel-head"><h2>Battery demand from electric trucks</h2><span class="sub">GWh of new packs a year</span></div>
-      <p class="sub" id="cvo-gwh-sub"></p>
-      <div class="chart" id="cvo-gwh"></div>
-      <div class="ol-legend chart-key" id="cvo-gwh-key"></div>
-      <div class="table-wrap"><table class="rtable otable yrs" id="cvo-gwh-table"></table></div>
-    </div>
-    <div class="panel" style="--sec:var(--slate)">
-      <div class="panel-head"><h2>Assumptions and sources</h2><span class="sub">What the model assumes, and where each number comes from</span></div>
-      <div class="table-wrap"><table class="rtable cvo-assume" id="cvo-assume"></table></div>
-      <h3 class="ol-h">Limits and open inputs</h3>
-      <ul class="method" id="cvo-open"></ul>
-      <h3 class="ol-h">Sources</h3>
-      <ul class="method cvo-src" id="cvo-src"></ul>
-      <details class="ol-method"><summary>How the model works</summary><div id="cvo-method"></div></details>
+    <div class="panel cvo-how">
+      <ol class="cvo-steps" id="cvo-steps"></ol>
+      <p class="cvo-src" id="cvo-src"></p>
     </div>
   </section>
 
@@ -550,14 +549,14 @@
   <footer class="foot">
     <p>Method: every price links to the public source it comes from and shows its date. Daily prices from Chinese sources are converted to US$ at a fixed rate close to this year's average; the long histories (lithium futures since 2023) use each day's ECB rate. Raw-material prices from China (lithium, cathode, anode, electrolyte) are quoted there including 13% VAT and are shown that way; cell and system prices have the VAT removed so they compare with international prices. Copper and aluminium are LME cash prices, refreshed every night. Changes compare the latest reading with the one about a week earlier from the same source. Pack prices come from BloombergNEF's annual survey (December 2026).</p>
     <p><b>Automatic updates:</b> this website updates itself every day at 4:00 am IST. Chinese markets open later, so each morning shows the previous trading day’s prices; weekend updates mainly add news.</p>
-    <p class="muted">Prices and news are built only from public sources. The CV outlook is a model: its judgement inputs are marked as such on that page. A market summary, not investment or purchasing advice.</p>
+    <p class="muted">Prices and news are built only from public sources. The CV outlook is a model built on public data and the model’s own judgement: modelled numbers, not a forecast. A market summary, not investment or purchasing advice.</p>
   </footer>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="tip" id="tip" hidden></div>
-<script src="assets/d3.min.js?v=202612141455"></script>
-<script src="assets/cvo-engine.js?v=202612141455"></script>
-<script src="assets/app.js?v=202612141455"></script>
-<script src="assets/search.js?v=202612141455"></script>
+<script src="assets/d3.min.js?v=202612141620"></script>
+<script src="assets/cvo-engine.js?v=202612141620"></script>
+<script src="assets/app.js?v=202612141620"></script>
+<script src="assets/search.js?v=202612141620"></script>
 </body>
 </html>

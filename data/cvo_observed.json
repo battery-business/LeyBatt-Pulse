@@ -1,0 +1,12 @@
+{
+  "asof": "2026-12-14",
+  "note": "Latest published figures to set against the model's base case. Display only: nothing here changes the model. Gaps over 20% are passed to the model owners.",
+  "rows": [
+    {"id": "pack2026", "label": "Battery pack price, 2026", "model": {"kind": "battery", "year": 2026}, "obs": 117, "fmt": "usd", "when": "BloombergNEF survey, 1 Dec 2026", "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"},
+    {"id": "pack2030", "label": "Battery pack price, 2030", "model": {"kind": "battery", "year": 2030}, "obs": 88, "fmt": "usd", "when": "BloombergNEF outlook, Dec 2026 (TechCrunch)", "url": "https://techcrunch.com/2026/12/01/tariffs-and-taxes-push-battery-prices-up-but-maybe-not-for-long/"},
+    {"id": "cngDelhi", "label": "CNG price, Delhi", "model": {"kind": "fuelNominal", "fuel": "CNG", "year": 2026}, "obs": 86.98, "fmt": "inr", "when": "15 Nov 2026 (News24)", "url": "https://news24online.com/business/cng-price-hike-mumbai-rate-rises-to-rs-91-50-per-kg-how-much-does-cng-cost-in-delhi-noida-kolkata-bengaluru-and-other-cities/953634/amp"},
+    {"id": "trucks2025", "label": "New goods vehicles, 2025", "model": {"kind": "totalCV", "year": 2025}, "obs": 987537, "fmt": "units", "when": "VAHAN, full year 2025 (light + medium + heavy)", "url": "https://github.com/Vonter/india-vehicle-stats"},
+    {"id": "ev2025", "label": "Electric share of new goods vehicles", "model": {"kind": "natShare", "fuel": "BEV", "year": 2025}, "obs": 0.007975, "fmt": "pct", "when": "VAHAN, early 2025", "url": "https://huggingface.co/spaces/dhrumii/Vehicle_data_analytics"},
+    {"id": "cng2025", "label": "CNG share of new goods vehicles", "model": {"kind": "natShare", "fuel": "CNG", "year": 2025}, "obs": 0.1218, "fmt": "pct", "when": "VAHAN, early 2025", "url": "https://huggingface.co/spaces/dhrumii/Vehicle_data_analytics"}
+  ]
+}

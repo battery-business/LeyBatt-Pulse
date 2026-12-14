@@ -1747,16 +1747,16 @@
   const gwhF = (v) => (v >= 99.5 ? d3.format(',.0f')(v) : v >= 9.95 ? v.toFixed(0) : v.toFixed(1));
   // the settings: each maps onto an input of the model engine; `k` is its key in a shared link
   const CVO_CTL = [
-    { id: 'fadeYears', k: 'f', main: true, label: 'Years for barriers to fade once a fuel is cheaper than diesel', base: (I) => I.fadeYears, min: 0, max: 40, step: 1, fmt: (v) => (v === 0 ? 'Never' : `${v} years`), put: (o, v) => { o.fadeYears = v; }, note: 'The biggest lever. 16–25 years fits ICRA’s growth benchmark.' },
-    { id: 'dieselEsc', k: 'd', main: true, label: 'Diesel price, change a year', base: (I) => I.fuelPrice.Diesel.esc, min: 0, max: 0.08, step: 0.005, fmt: (v) => pctS(v * 100), put: (o, v) => { (o.fuelEsc = o.fuelEsc || {}).Diesel = v; }, note: 'Before inflation.' },
-    { id: 'gasEsc', k: 'g', main: true, label: 'CNG and LNG price, change a year', base: (I) => I.fuelPrice.CNG.esc, min: 0, max: 0.08, step: 0.005, fmt: (v) => pctS(v * 100), put: (o, v) => { o.fuelEsc = o.fuelEsc || {}; o.fuelEsc.CNG = v; o.fuelEsc.LNG = v; }, note: 'Before inflation.' },
-    { id: 'elecEsc', k: 'e', main: true, label: 'Electricity price, change a year', base: (I) => I.fuelPrice.BEV.esc, min: -0.03, max: 0.05, step: 0.005, fmt: (v) => pctS(v * 100), put: (o, v) => { (o.fuelEsc = o.fuelEsc || {}).BEV = v; }, note: 'Before inflation; depot charging.' },
-    { id: 'battery2030', k: 'b', main: true, label: 'Battery pack price in 2030', base: (I) => I.batteryUSD[12], min: 40, max: 130, step: 1, fmt: (v) => `$${Math.round(v)}/kWh`, put: (o, v) => { o.battery2030 = v; }, note: 'Global average. BloombergNEF’s latest outlook: about $88.' },
-    { id: 'subRate', k: 'sr', label: 'E-truck subsidy per kWh', base: (I) => I.subRate, min: 0, max: 0.1, step: 0.005, fmt: (v) => '₹' + d3.format(',.0f')(v * 1e5), put: (o, v) => { o.subRate = v; }, note: 'Capped at 10% of the price and by weight class.' },
-    { id: 'subEnd', k: 'se', label: 'Last year of the subsidy', base: (I) => I.subEnd, min: 2025, max: 2035, step: 1, fmt: (v) => String(v), put: (o, v) => { o.subEnd = v; }, note: 'PM E-DRIVE runs to March 2028.' },
-    { id: 'costSens', k: 'cs', label: 'How strongly buyers react to cost', base: (I) => I.costSens, min: 1, max: 8, step: 0.5, fmt: (v) => String(v), put: (o, v) => { o.costSens = v; }, note: '' },
-    { id: 'parityMargin', k: 'pm', label: 'Head start needed over diesel before barriers fade', base: (I) => I.parityMargin, min: 0, max: 0.2, step: 0.01, fmt: (v) => (v === 0 ? 'None' : `${Math.round(v * 100)}% cheaper`), put: (o, v) => { o.parityMargin = v; }, note: '' },
-    { id: 'discount', k: 'r', label: 'Buyer’s cost of money (real)', base: (I) => I.discount, min: 0.06, max: 0.14, step: 0.005, fmt: (v) => (v * 100).toFixed(1) + '%', put: (o, v) => { o.discount = v; }, note: '' },
+    { id: 'fadeYears', sh: (v) => (v === 0 ? 'barriers never fade' : `barriers fade in ${v} years`),  k: 'f', main: true, label: 'Years for barriers to fade once a fuel is cheaper than diesel', base: (I) => I.fadeYears, min: 0, max: 40, step: 1, fmt: (v) => (v === 0 ? 'Never' : `${v} years`), put: (o, v) => { o.fadeYears = v; }, note: 'The biggest lever. 16–25 years fits ICRA’s growth benchmark.' },
+    { id: 'dieselEsc', sh: (v) => `diesel ${pctS(v * 100)}/yr`,  k: 'd', main: true, label: 'Diesel price, change a year', base: (I) => I.fuelPrice.Diesel.esc, min: 0, max: 0.08, step: 0.005, fmt: (v) => pctS(v * 100), put: (o, v) => { (o.fuelEsc = o.fuelEsc || {}).Diesel = v; }, note: 'Before inflation.' },
+    { id: 'gasEsc', sh: (v) => `CNG/LNG ${pctS(v * 100)}/yr`,  k: 'g', main: true, label: 'CNG and LNG price, change a year', base: (I) => I.fuelPrice.CNG.esc, min: 0, max: 0.08, step: 0.005, fmt: (v) => pctS(v * 100), put: (o, v) => { o.fuelEsc = o.fuelEsc || {}; o.fuelEsc.CNG = v; o.fuelEsc.LNG = v; }, note: 'Before inflation.' },
+    { id: 'elecEsc', sh: (v) => `electricity ${pctS(v * 100)}/yr`,  k: 'e', main: true, label: 'Electricity price, change a year', base: (I) => I.fuelPrice.BEV.esc, min: -0.03, max: 0.05, step: 0.005, fmt: (v) => pctS(v * 100), put: (o, v) => { (o.fuelEsc = o.fuelEsc || {}).BEV = v; }, note: 'Before inflation; depot charging.' },
+    { id: 'battery2030', sh: (v) => `battery $${Math.round(v)}/kWh in 2030`,  k: 'b', main: true, label: 'Battery pack price in 2030', base: (I) => I.batteryUSD[12], min: 40, max: 130, step: 1, fmt: (v) => `$${Math.round(v)}/kWh`, put: (o, v) => { o.battery2030 = v; }, note: 'Global average. BloombergNEF’s latest outlook: about $88.' },
+    { id: 'subRate', sh: (v) => `subsidy \u20b9${d3.format(',.0f')(v * 1e5)}/kWh`,  k: 'sr', label: 'E-truck subsidy per kWh', base: (I) => I.subRate, min: 0, max: 0.1, step: 0.005, fmt: (v) => '₹' + d3.format(',.0f')(v * 1e5), put: (o, v) => { o.subRate = v; }, note: 'Capped at 10% of the price and by weight class.' },
+    { id: 'subEnd', sh: (v) => `subsidy until ${v}`,  k: 'se', label: 'Last year of the subsidy', base: (I) => I.subEnd, min: 2025, max: 2035, step: 1, fmt: (v) => String(v), put: (o, v) => { o.subEnd = v; }, note: 'PM E-DRIVE runs to March 2028.' },
+    { id: 'costSens', sh: (v) => `cost sensitivity ${v}`,  k: 'cs', label: 'How strongly buyers react to cost', base: (I) => I.costSens, min: 1, max: 8, step: 0.5, fmt: (v) => String(v), put: (o, v) => { o.costSens = v; }, note: '' },
+    { id: 'parityMargin', sh: (v) => (v === 0 ? 'no head start over diesel' : `must be ${Math.round(v * 100)}% cheaper than diesel`),  k: 'pm', label: 'Head start needed over diesel before barriers fade', base: (I) => I.parityMargin, min: 0, max: 0.2, step: 0.01, fmt: (v) => (v === 0 ? 'None' : `${Math.round(v * 100)}% cheaper`), put: (o, v) => { o.parityMargin = v; }, note: '' },
+    { id: 'discount', sh: (v) => `cost of money ${(v * 100).toFixed(1)}%`,  k: 'r', label: 'Buyer’s cost of money (real)', base: (I) => I.discount, min: 0.06, max: 0.14, step: 0.005, fmt: (v) => (v * 100).toFixed(1) + '%', put: (o, v) => { o.discount = v; }, note: '' },
   ];
   function ensureCvo(cb) {
     if (D.cvo !== undefined) { cb(); return; }
@@ -1775,6 +1775,12 @@
   }
   const cvoVal = (c, I) => (CVO.vals[c.id] != null ? CVO.vals[c.id] : c.base(I));
   const cvoChanged = (I) => CVO.scen !== 'Base' || CVO_CTL.some((c) => Math.abs(cvoVal(c, I) - c.base(I)) > 1e-9);
+  function cvoChanges() { // plain list of what differs from the base case, e.g. "Policy push scenario, barriers fade in 15 years"
+    const M = D.cvo, I = M.inputs, out = [];
+    if (CVO.scen !== 'Base') { const sc = M.scenarioInfo.find((x) => x.id === CVO.scen); out.push(`${sc ? sc.name : CVO.scen} scenario`); }
+    CVO_CTL.forEach((c) => { const v = cvoVal(c, I); if (Math.abs(v - c.base(I)) > 1e-9) out.push(c.sh(v)); });
+    return out.join(', ');
+  }
   function cvoCurrent() {
     const X = cvoRuns(), I = X.M.inputs;
     if (!cvoChanged(I)) return { R: X.base, custom: false };
@@ -1835,7 +1841,7 @@
       b.textContent = same ? 'Base' : `Base ${c.fmt(c.base(I))}`; b.classList.toggle('is-set', !same);
     });
     const ch = cvoChanged(I); $('#cvo-reset').disabled = !ch;
-    const st = $('#cvo-state'); st.textContent = ch ? 'Your settings' : 'Base case'; st.classList.toggle('is-set', ch);
+    const st = $('#cvo-state'); st.textContent = ch ? 'Changed' : 'Base case'; st.classList.toggle('is-set', ch);
   }
   function paintCvo() {
     const X = cvoRuns(), M = X.M, I = M.inputs; cvoBuildControls(M); cvoSyncControls(M);
@@ -1996,7 +2002,7 @@
     svg.append('rect').attr('x', left).attr('y', 0).attr('width', W - left).attr('height', H - 28).attr('fill', 'transparent')
       .on('pointermove pointerdown', (ev) => {
         const px = d3.pointer(ev)[0]; const r = rows.find((q) => px >= x(q.y) - x.step() * x.paddingInner() / 2 && px < x(q.y) + x.bandwidth() + x.step() * x.paddingInner() / 2) || rows[rows.length - 1];
-        showTip(ev, (t) => { t.appendChild(el('div', 'k', `${r.y === Y0 ? 'Today' : r.y} · new battery packs`)); tipRow(t, null, custom ? 'Your settings' : 'All trucks', `${gwhF(r.tot)} GWh`); if (custom) tipRow(t, null, 'Base case', `${gwhF(r.base)} GWh`); else tipRow(t, null, 'Range', `${gwhF(r.lo)}–${gwhF(r.hi)} GWh`); SC.slice().reverse().forEach(([s, cv]) => tipRow(t, css(cv), CVO_SEG[s] + ' trucks', `${gwhF(r[s])} GWh`)); });
+        showTip(ev, (t) => { t.appendChild(el('div', 'k', `${r.y === Y0 ? 'Today' : r.y} · new battery packs`)); tipRow(t, null, custom ? 'With your changes' : 'All trucks', `${gwhF(r.tot)} GWh`); if (custom) tipRow(t, null, 'Base case', `${gwhF(r.base)} GWh`); else tipRow(t, null, 'Range', `${gwhF(r.lo)}–${gwhF(r.hi)} GWh`); SC.slice().reverse().forEach(([s, cv]) => tipRow(t, css(cv), CVO_SEG[s] + ' trucks', `${gwhF(r[s])} GWh`)); if (custom) t.appendChild(el('div', 'note', `Changes: ${cvoChanges()}`)); });
       }).on('pointerleave', onLeave(hideTip));
   }
   function cvoCheck(box, M, B) { // phase 4: the model's base case against the latest published data; display only, never changes the model

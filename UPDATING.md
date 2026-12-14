@@ -147,6 +147,12 @@ The Risk tab's "The next three years" section comes from `data/scenarios.json`, 
 - Forecast charts show one line (the middle), one shaded band (8 in 10 outcomes, P10–P90) and a thin "one possible path": `path` in each result, a typical simulated track (ends at the 40th–60th percentile, median monthly volatility), written by `scenarios.py`. The 1Y/3Y range buttons cut the forecast to the same span ahead.
 - Never change `horizon_months`, `sims`, `seed`, the calibration settings, `curbs.premium` or the scenario list in a routine update. Run `python3 scripts/scenarios.py` after editing to check it still runs.
 
+## CV outlook (`cvoutlook.json`, `assets/cvo-engine.js`)
+
+- Do not edit `cvoutlook.json` in the daily update. It is exported from the CV fuel-mix model workbook, which is the master, and published only after the site engine has been checked against the workbook (all scenarios and test cases must match).
+- The page recalculates cost per km, fuel mix and battery demand in the browser from that file. Nothing on the site writes back to the model.
+- Site data never changes a model input. A change backed by an official, final, past-period figure (a scheme notification, a completed annual survey, a full year of VAHAN data) is proposed to the model owners; only they change the workbook.
+
 ## Morning email
 
 The email is sent by GitHub Actions (`.github/workflows/daily-digest.yml` running `scripts/send_digest.py`) at 6:00 am IST, once a day. After the morning update has been pushed and scored (usually about 4:15 am IST), the job waits until 6:00 and sends. Backup timers every half hour from 5:15 to 9:05 am IST send as soon as the update has landed; if there is no update by 8:00, a backup between 8:00 and 9:30 sends the latest data with a line saying which day it is from. After 9:30 a late update sends the email itself when it is pushed (until 11:00). No automatic email goes out outside 6:00–11:00 am IST, because GitHub timers can start many hours late. A marker on the `email-log` branch makes sure it goes out only once a day; it is built from the data files — the daily run does not send email itself. To make it useful:

@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=202612111034">
+<link rel="stylesheet" href="assets/style.css?v=202612141430">
 </head>
 <body>
 <button class="skip" id="skip" type="button">Skip to content</button>
@@ -24,10 +24,11 @@
       <nav class="tabs" id="tabs" aria-label="Sections">
         <button type="button" data-tab="overview" class="tab">Today</button>
         <button type="button" data-tab="news" class="tab">News <span class="count" id="news-count"></span></button>
-        <button type="button" data-tab="rules" class="tab">Regulations <span class="count is-new" id="rules-new" hidden></span></button>
-        <button type="button" data-tab="bid" class="tab">Bidding desk</button>
+        <button type="button" data-tab="rules" class="tab"><span class="tl">Regulations</span><span class="ts">Rules</span> <span class="count is-new" id="rules-new" hidden></span></button>
+        <button type="button" data-tab="bid" class="tab"><span class="tl">Bidding desk</span><span class="ts">Bidding</span></button>
         <button type="button" data-tab="stocks" class="tab">Stocks</button>
         <button type="button" data-tab="risk" class="tab">Risk</button>
+        <button type="button" data-tab="cvo" class="tab">CV outlook</button>
       </nav>
       <div class="top-actions">
         <span class="updated" id="updated"></span>
@@ -296,6 +297,44 @@
     </details>
   </section>
 
+  <!-- CV OUTLOOK: truck fuel mix, cost per km and battery demand (model) -->
+  <section class="page" id="page-cvo" data-page="cvo" hidden>
+    <div class="panel" style="--sec:var(--green)">
+      <div class="panel-head"><h2>Key numbers</h2><span class="sub" id="cvo-asof"></span></div>
+      <p class="sub cvo-lead" id="cvo-lead"></p>
+      <div class="kpis cvo-kpis" id="cvo-kpis"></div>
+    </div>
+    <div class="panel" style="--sec:var(--teal)">
+      <div class="panel-head"><h2>Cost per km against diesel</h2><div class="seg" id="cvo-seg-tco" role="group" aria-label="Truck class"></div></div>
+      <p class="sub" id="cvo-tco-sub"></p>
+      <div class="chart" id="cvo-tco"></div>
+      <div class="ol-legend chart-key" id="cvo-tco-key"></div>
+      <div class="table-wrap"><table class="rtable cvo-par" id="cvo-parity"></table></div>
+    </div>
+    <div class="panel" style="--sec:var(--indigo)">
+      <div class="panel-head"><h2>Fuel mix of new truck sales</h2><div class="seg" id="cvo-seg-mix" role="group" aria-label="Truck class"></div></div>
+      <p class="sub" id="cvo-mix-sub"></p>
+      <div class="chart" id="cvo-mix"></div>
+      <div class="ol-legend chart-key" id="cvo-mix-key"></div>
+    </div>
+    <div class="panel" style="--sec:var(--green)">
+      <div class="panel-head"><h2>Battery demand from electric trucks</h2><span class="sub">GWh of new packs a year</span></div>
+      <p class="sub" id="cvo-gwh-sub"></p>
+      <div class="chart" id="cvo-gwh"></div>
+      <div class="ol-legend chart-key" id="cvo-gwh-key"></div>
+      <div class="table-wrap"><table class="rtable otable yrs" id="cvo-gwh-table"></table></div>
+    </div>
+    <div class="panel" style="--sec:var(--slate)">
+      <div class="panel-head"><h2>Assumptions and sources</h2><span class="sub">What the model assumes, and where each number comes from</span></div>
+      <div class="table-wrap"><table class="rtable cvo-assume" id="cvo-assume"></table></div>
+      <h3 class="ol-h">Limits and open inputs</h3>
+      <ul class="method" id="cvo-open"></ul>
+      <h3 class="ol-h">Sources</h3>
+      <ul class="method cvo-src" id="cvo-src"></ul>
+      <details class="ol-method"><summary>How the model works</summary><div id="cvo-method"></div></details>
+    </div>
+  </section>
+
   <!-- CALCULATOR -->
   <!-- BIDDING DESK: landed cost now and at delivery, tenders and EPC on one rupee basis -->
   <section class="page" id="page-bid" data-page="bid" hidden>
@@ -504,13 +543,14 @@
   <footer class="foot">
     <p>Method: every price links to the public source it comes from and shows its date. Daily prices from Chinese sources are converted to US$ at a fixed rate close to this year's average; the long histories (lithium futures since 2023) use each day's ECB rate. Raw-material prices from China (lithium, cathode, anode, electrolyte) are quoted there including 13% VAT and are shown that way; cell and system prices have the VAT removed so they compare with international prices. Copper and aluminium are LME cash prices, refreshed every night. Changes compare the latest reading with the one about a week earlier from the same source. Pack prices come from BloombergNEF's annual survey (December 2026).</p>
     <p><b>Automatic updates:</b> this website updates itself every day at 4:00 am IST. Chinese markets open later, so each morning shows the previous trading day’s prices; weekend updates mainly add news.</p>
-    <p class="muted">Built only from public sources. A market summary, not investment or purchasing advice.</p>
+    <p class="muted">Prices and news are built only from public sources. The CV outlook is a model: its judgement inputs are marked as such on that page. A market summary, not investment or purchasing advice.</p>
   </footer>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="tip" id="tip" hidden></div>
-<script src="assets/d3.min.js?v=202612111034"></script>
-<script src="assets/app.js?v=202612111034"></script>
-<script src="assets/search.js?v=202612111034"></script>
+<script src="assets/d3.min.js?v=202612141430"></script>
+<script src="assets/cvo-engine.js?v=202612141430"></script>
+<script src="assets/app.js?v=202612141430"></script>
+<script src="assets/search.js?v=202612141430"></script>
 </body>
 </html>

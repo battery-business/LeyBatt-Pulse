@@ -1388,7 +1388,7 @@
     else { li.append(meta, hl('h', n.headline, n.url)); if (n.so) li.appendChild(soLine(n)); }
     li.appendChild(src);
     if (n.weight) li.classList.add('w' + n.weight);
-    if (feed) src.appendChild(shareBtn('news?story=' + n.id, 'Link', 'Story link'));
+    if (feed) { src.insertBefore(document.createTextNode(`Published ${n.day || shortDay(parse(n.date))} · `), src.firstChild); src.appendChild(shareBtn('news?story=' + n.id, 'Link', 'Story link')); }
     return li;
   }
   function renderNews() {
@@ -1407,21 +1407,22 @@
     });
     const q = S.news.q.toLowerCase();
     const list0 = all.filter((n) => (!S.news.cat || (n.category || 'News') === S.news.cat) && (!S.news.effect || (S.news.effect === 'high' ? n.weight >= 3 : ['up', 'down', 'flat'].includes(S.news.effect) ? n.direction === S.news.effect : n.seg === S.news.effect)) && (!q || [n.headline, n.sources, n.category, n.effect].join(' ').toLowerCase().includes(q)));
-    const list = list0.sort((a, b) => d3.descending(a.date, b.date) || (b.weight || 0) - (a.weight || 0) || d3.descending(a.id, b.id)); // newest day first; within a day, what matters most to us first
+    const list = list0.sort((a, b) => d3.descending(addedOn(a), addedOn(b)) || (b.weight || 0) - (a.weight || 0) || d3.descending(a.date, b.date) || d3.descending(a.id, b.id)); // grouped by the day each story reached the site; within a day, the most important first
     const key = [S.news.cat, S.news.effect, q].join('|'); if (S.news.key !== key) { S.news.key = key; S.news.shown = 20; }
     const ist = new Date(Date.now() + 5.5 * 36e5); const todayISO = ist.toISOString().slice(0, 10);
     const yISO = new Date(+ist - 864e5).toISOString().slice(0, 10);
     const recent = cur.filter((n) => addedOn(n) >= yISO).length;
     S.news.recent = recent;
     $('#news-status').textContent = S.news.old ? (list.length === all.length ? `${all.length} older stories, moved out of the main feed after 14 days (low impact) or 30 days; newest first.` : `${list.length} of ${all.length} older stories match.`)
-      : (list.length === all.length ? `${all.length} stories, newest first; within each day, the most important first.` : `${list.length} of ${all.length} stories match.`);
+      : (list.length === all.length ? `${all.length} stories, grouped by the day they were added; most important first.` : `${list.length} of ${all.length} stories match.`);
     const ul = $('#news-list'); ul.replaceChildren();
     if (!list.length) ul.appendChild(el('li', 'empty', 'No stories match. Clear the search or pick another topic.'));
     let lastDay = null;
     list.slice(0, S.news.shown).forEach((n) => {
-      if (n.date !== lastDay) {
-        lastDay = n.date;
-        const lab = n.date === todayISO ? 'Today' : n.date === yISO ? 'Yesterday' : d3.utcFormat('%A %-d %B')(parse(n.date));
+      const ad = addedOn(n);
+      if (ad !== lastDay) {
+        lastDay = ad;
+        const lab = ad === todayISO ? 'Added today' : ad === yISO ? 'Added yesterday' : 'Added ' + d3.utcFormat('%A %-d %B')(parse(ad));
         ul.appendChild(el('li', 'day-head', lab));
       }
       ul.appendChild(newsItem(n, true));

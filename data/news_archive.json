@@ -1,5 +1,101 @@
 [
  {
+  "id": "n335",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Janus puts its first battery-swap electric semi to work in the US: a converted Volvo VNR with up to 600 kWh of swappable packs, about 370 miles loaded and four-minute swaps; 124 conversions are committed in North America",
+  "seg": "CVs",
+  "so": "A working heavy-truck swap model abroad: a reference point for swap-based e-truck corridors such as India's port pilots.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Truck swapping",
+  "direction": "flat",
+  "source": "Electrek",
+  "url": "https://electrek.co/2026/12/01/coming-to-america-first-janus-electric-semi-gets-to-work-in-the-us/",
+  "sources": "Electrek",
+  "added": "2026-12-04",
+  "archived": "2026-12-16"
+ },
+ {
+  "id": "n326",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Prevost unveils the H3-45 Electric coach for North America with six 90 kWh packs (540 kWh gross, 459 kWh net), up to about 400 km claimed, and CCS1 and MCS charging",
+  "seg": "CVs",
+  "so": "A 540 kWh coach built from six standard 90 kWh packs: modular packs shared across a group's trucks and buses keep growing in size.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Large coach pack",
+  "direction": "up",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/12/01/prevost-unveils-battery-electric-coach-for-north-america/",
+  "sources": "electrive",
+  "added": "2026-12-03",
+  "archived": "2026-12-16"
+ },
+ {
+  "id": "n323",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Chinese sodium-ion capacity moves toward volume: Ronbay starts a 50,000 t/yr sodium cathode plant in Hubei, Green Storage files a 10 GWh sodium cell and pack base in Zhuhai, and Chaowei's first 2 GWh phase in Anqing is running",
+  "seg": "Batteries",
+  "so": "Several GWh of Chinese sodium-ion lines start up: a cheaper alternative chemistry for two-wheelers and small storage gets closer to scale.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "R&D & new products",
+  "effect": "Sodium-ion scale-up",
+  "direction": "down",
+  "source": "EnergyTrend",
+  "url": "https://www.energytrend.com/news/20261201-52654.html",
+  "sources": "EnergyTrend",
+  "added": "2026-12-02",
+  "archived": "2026-12-16"
+ },
+ {
+  "id": "n322",
+  "date": "2026-12-01",
+  "day": "1 Dec",
+  "headline": "Germany's four grid operators offer connections to 36 large battery projects totalling 12.4 GW, out of 346 applications asking for 156 GW; with earlier approvals close to 79 GW of batteries could connect",
+  "seg": "BESS",
+  "so": "Europe's largest market clears 12.4 GW of big batteries for grid connection: more demand pulling on global storage cell supply.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Energy storage",
+  "effect": "12.4 GW grid offers",
+  "direction": "up",
+  "source": "ESS News",
+  "url": "https://www.ess-news.com/2026/12/01/germany-awards-12-4-gw-of-grid-connections-to-large-scale-batteries/",
+  "sources": "ESS News",
+  "added": "2026-12-02",
+  "archived": "2026-12-16"
+ },
+ {
   "id": "n315",
   "date": "2026-11-30",
   "day": "30 Nov",

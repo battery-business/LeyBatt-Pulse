@@ -51,10 +51,10 @@
   "id": "evcell",
   "layer": "EV cell",
   "label": "EV prismatic LFP cell (230 / 324 Ah class)",
-  "price": "$52.8",
+  "price": "$51.5",
   "unit": "per kWh",
-  "asof": "11 Nov",
-  "move": "−2.6% vs 22 Oct",
+  "asof": "15 Dec",
+  "move": "−2.5% vs 11 Nov",
   "direction": "down",
   "source": "TrendForce",
   "url": "https://www.trendforce.com/price/battery-price"

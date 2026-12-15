@@ -2213,28 +2213,6 @@
   "added": "2026-12-04"
  },
  {
-  "id": "n335",
-  "date": "2026-12-01",
-  "day": "1 Dec",
-  "headline": "Janus puts its first battery-swap electric semi to work in the US: a converted Volvo VNR with up to 600 kWh of swappable packs, about 370 miles loaded and four-minute swaps; 124 conversions are committed in North America",
-  "seg": "CVs",
-  "so": "A working heavy-truck swap model abroad: a reference point for swap-based e-truck corridors such as India's port pilots.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 1,
-  "category": "E-buses & e-trucks",
-  "effect": "Truck swapping",
-  "direction": "flat",
-  "source": "Electrek",
-  "url": "https://electrek.co/2026/12/01/coming-to-america-first-janus-electric-semi-gets-to-work-in-the-us/",
-  "sources": "Electrek",
-  "added": "2026-12-04"
- },
- {
   "id": "n336",
   "date": "2026-12-01",
   "day": "1 Dec",
@@ -2280,28 +2258,6 @@
   "sources": "Blacklitt · HDFC Sky · Autocar Professional",
   "source2": "HDFC Sky",
   "url2": "https://hdfcsky.com/news/tata-motors-reports-18percent-yoy-growth-in-november-2026-commercial-vehicle-sales-to-42028-units",
-  "added": "2026-12-03"
- },
- {
-  "id": "n326",
-  "date": "2026-12-01",
-  "day": "1 Dec",
-  "headline": "Prevost unveils the H3-45 Electric coach for North America with six 90 kWh packs (540 kWh gross, 459 kWh net), up to about 400 km claimed, and CCS1 and MCS charging",
-  "seg": "CVs",
-  "so": "A 540 kWh coach built from six standard 90 kWh packs: modular packs shared across a group's trucks and buses keep growing in size.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "E-buses & e-trucks",
-  "effect": "Large coach pack",
-  "direction": "up",
-  "source": "electrive",
-  "url": "https://www.electrive.com/2026/12/01/prevost-unveils-battery-electric-coach-for-north-america/",
-  "sources": "electrive",
   "added": "2026-12-03"
  },
  {
@@ -2569,54 +2525,6 @@
   "sources": "ESS News · Saur Energy",
   "source2": "Saur Energy",
   "url2": "https://www.saurenergy.com/solar-energy-news/acmes-operational-bess-capacity-reaches-698-gwh-12855213",
-  "added": "2026-12-02"
- },
- {
-  "id": "n322",
-  "date": "2026-12-01",
-  "day": "1 Dec",
-  "headline": "Germany's four grid operators offer connections to 36 large battery projects totalling 12.4 GW, out of 346 applications asking for 156 GW; with earlier approvals close to 79 GW of batteries could connect",
-  "seg": "BESS",
-  "so": "Europe's largest market clears 12.4 GW of big batteries for grid connection: more demand pulling on global storage cell supply.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "Energy storage",
-  "effect": "12.4 GW grid offers",
-  "direction": "up",
-  "source": "ESS News",
-  "url": "https://www.ess-news.com/2026/12/01/germany-awards-12-4-gw-of-grid-connections-to-large-scale-batteries/",
-  "sources": "ESS News",
-  "added": "2026-12-02"
- },
- {
-  "id": "n323",
-  "date": "2026-12-01",
-  "day": "1 Dec",
-  "headline": "Chinese sodium-ion capacity moves toward volume: Ronbay starts a 50,000 t/yr sodium cathode plant in Hubei, Green Storage files a 10 GWh sodium cell and pack base in Zhuhai, and Chaowei's first 2 GWh phase in Anqing is running",
-  "seg": "Batteries",
-  "so": "Several GWh of Chinese sodium-ion lines start up: a cheaper alternative chemistry for two-wheelers and small storage gets closer to scale.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "R&D & new products",
-  "effect": "Sodium-ion scale-up",
-  "direction": "down",
-  "source": "EnergyTrend",
-  "url": "https://www.energytrend.com/news/20261201-52654.html",
-  "sources": "EnergyTrend",
   "added": "2026-12-02"
  },
  {
@@ -4590,5 +4498,109 @@
   "url2": "https://news.metal.com/newscontent/NKAMSYWAFG4JNZXB2Z5XZ6AJLKSKAIOMV5E3XTY-brazilian-spodumene-price-in-china-falls-44-in-a-month",
   "sources": "SMM",
   "added": "2026-12-11"
+ },
+ {
+  "id": "n425",
+  "date": "2026-12-15",
+  "day": "15 Dec",
+  "headline": "China's EV battery installations hit a record 123.3 GWh in November (+31.8% on the year), the first month above 100 GWh; LFP takes 88.2%, CATL 42.7% and BYD 18.7%; storage battery exports more than double to 23.1 GWh",
+  "seg": "Batteries",
+  "so": "Record Chinese battery demand and booming storage exports keep cell lines busy, limiting how far cell prices can fall into 2027.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "cost",
+    "s": 0
+   }
+  ],
+  "weight": 2,
+  "category": "Cell makers & competitors",
+  "effect": "Record demand",
+  "direction": "up",
+  "source": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/15/china-ev-battery-installations-exceed-100-gwh-first-time/",
+  "sources": "CnEVPost",
+  "source2": "CnEVPost",
+  "url2": "https://cnevpost.com/2026/12/15/top-ev-battery-makers-share-china-nov-2026/",
+  "added": "2026-12-16"
+ },
+ {
+  "id": "n426",
+  "date": "2026-12-15",
+  "day": "15 Dec",
+  "headline": "Madhya Pradesh relaunches state bus services as the Mukhyamantri Sugam Parivahan Seva, flagging off 30 air-conditioned PM e-Bus Sewa electric buses on three Ujjain routes; the state targets 15,000 buses running statewide by 2029",
+  "seg": "CVs",
+  "so": "Madhya Pradesh restarts state-run buses with e-buses first: its 15,000-bus target for 2029 is a large new pool of possible e-bus demand.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "E-bus demand",
+  "direction": "up",
+  "source": "Indian Masterminds",
+  "url": "https://indianmasterminds.com/news/madhya-pradesh-sugam-transport-service-15000-buses-258585/",
+  "sources": "Indian Masterminds · The NewsMill",
+  "source2": "The NewsMill",
+  "url2": "https://thenewsmill.com/2026/12/mp-cm-mohan-yadav-flags-off-30-electric-buses-in-ujjain/",
+  "added": "2026-12-16"
+ },
+ {
+  "id": "n427",
+  "date": "2026-12-15",
+  "day": "15 Dec",
+  "headline": "Australia cuts AU$3.2 billion from its Cheaper Home Batteries Program over five years from 2027-28, lowers support for larger systems from March and April 2027 and closes the scheme a year early, at the end of 2029",
+  "seg": "BESS",
+  "so": "Smaller subsidies in one of the fastest-growing home battery markets: slower demand for home storage systems from 2027.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": -1
+   },
+   {
+    "k": "policy",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Energy storage",
+  "effect": "Less subsidy",
+  "direction": "down",
+  "source": "Energy-Storage.News",
+  "url": "https://www.energy-storage.news/australia-trims-cheaper-home-batteries-program-by-au3-2-billion-in-myefo/",
+  "sources": "Energy-Storage.News",
+  "added": "2026-12-16"
+ },
+ {
+  "id": "n428",
+  "date": "2026-12-15",
+  "day": "15 Dec",
+  "headline": "Fraunhofer ISI: in about 70% of Europe's 2025 battery-electric car market, 57% of cars used South Korean cells and 37% Chinese cells; the EU Industrial Accelerator Act is expected to help European cell makers only a little",
+  "seg": "Batteries",
+  "so": "Asian cell makers keep Europe's EV battery market; proposed EU local-content rules are seen changing little in the near term.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": 0
+   },
+   {
+    "k": "policy",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "Cell makers & competitors",
+  "effect": "Market share",
+  "direction": "flat",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/12/15/study-asian-manufacturers-dominate-europes-ev-battery-supply/",
+  "sources": "electrive",
+  "added": "2026-12-16"
  }
 ]

@@ -34,6 +34,13 @@
    "source": "TrendForce",
    "url": "https://www.trendforce.com/price/battery-price",
    "note": "Square LFP EV cell, down 2.44% from the previous reading (22 Oct)"
+  },
+  {
+   "date": "2026-12-15",
+   "usd_kwh": 51.5,
+   "source": "TrendForce",
+   "url": "https://www.trendforce.com/price/battery-price",
+   "note": "Square LFP EV cell, down 2.5% from the previous reading (11 Nov)"
   }
  ],
  "formats": [
@@ -57,10 +64,10 @@
   }
  ],
  "ess_benchmark": {
-  "date": "2026-11-11",
-  "usd_kwh": 50.2,
+  "date": "2026-12-15",
+  "usd_kwh": 48.2,
   "source": "TrendForce",
   "url": "https://www.trendforce.com/price/battery-price",
-  "note": "Square LFP storage cell, same TrendForce table, unchanged"
+  "note": "Square LFP storage cell, same TrendForce table, down 3.95% from the previous reading (11 Nov)"
  }
 }

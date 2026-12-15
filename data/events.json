@@ -714,5 +714,14 @@
   "url": "https://www.ess-news.com/2026/12/14/spc-energy-establishes-production-of-cylindrical-sodium-ion-battery-cells-in-germany/",
   "short": "SPC sodium-ion plant handover",
   "weight": 1
+ },
+ {
+  "date": "2027-04-01",
+  "what": "Australia's Cheaper Home Batteries Program covers only the first 25 kWh of a system, with support for larger systems falling each quarter",
+  "kind": "Rule change",
+  "source": "Energy-Storage.News",
+  "url": "https://www.energy-storage.news/australia-trims-cheaper-home-batteries-program-by-au3-2-billion-in-myefo/",
+  "short": "Australia home battery subsidy cut starts",
+  "weight": 1
  }
 ]

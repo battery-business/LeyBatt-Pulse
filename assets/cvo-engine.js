@@ -25,7 +25,7 @@
     var ov = overrides || {};
     var I = clone(model.inputs), S = model.scenarios[scenarioName || 'Base'];
     if (!S) throw new Error('Unknown scenario ' + scenarioName);
-    ['fx', 'discount', 'inflation', 'theta', 'subRate', 'subStart', 'subEnd', 'fadeYears', 'costSens', 'parityMargin'].forEach(function (k) {
+    ['fx', 'discount', 'inflation', 'theta', 'subRate', 'subStart', 'subEnd', 'fadeYears', 'costSens', 'parityMargin', 'lngLoss'].forEach(function (k) {
       if (ov[k] != null) I[k] = ov[k];
     });
     if (ov.fuelEsc) for (var f in ov.fuelEsc) I.fuelPrice[f].esc = ov.fuelEsc[f];
@@ -61,7 +61,7 @@
           else if (f === 'FCEV') base = vd.D + (v.D - vd.D) * S.costMult.FCEV[k];
           else base = v.D * S.costMult[CM_KEY[f]][k];
           var np = Math.max(0.1, base - sub);
-          var fuel = v.H * price[f][k] / v.F, rm = v.H * v.I, ins = np * 1e5 * v.J;
+          var fuel = v.H * price[f][k] / v.F / (f === 'LNG' ? 1 - (I.lngLoss || 0) : 1), rm = v.H * v.I, ins = np * 1e5 * v.J; // LNG: fuel bought, net of boil-off, venting and refuelling losses
           var resid = np * 1e5 * v.K / Math.pow(1 + r, life);
           var repl = 0;
           if (f === 'BEV' && v.M < life) repl = v.L * batINR[Math.min(k + v.M, n - 1)] / Math.pow(1 + r, v.M);

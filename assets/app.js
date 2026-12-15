@@ -1779,6 +1779,7 @@
     { id: 'subEnd', sh: (v) => `subsidy until ${v}`,  k: 'se', label: 'Last year of the subsidy', base: (I) => I.subEnd, min: 2025, max: 2035, step: 1, fmt: (v) => String(v), put: (o, v) => { o.subEnd = v; }, note: 'PM E-DRIVE runs to March 2028.' },
     { id: 'costSens', sh: (v) => `cost sensitivity ${v}`,  k: 'cs', label: 'How strongly buyers react to cost', base: (I) => I.costSens, min: 1, max: 8, step: 0.5, fmt: (v) => String(v), put: (o, v) => { o.costSens = v; }, note: '' },
     { id: 'parityMargin', sh: (v) => (v === 0 ? 'no head start over diesel' : `must be ${Math.round(v * 100)}% cheaper than diesel`),  k: 'pm', label: 'Head start needed over diesel before barriers fade', base: (I) => I.parityMargin, min: 0, max: 0.2, step: 0.01, fmt: (v) => (v === 0 ? 'None' : `${Math.round(v * 100)}% cheaper`), put: (o, v) => { o.parityMargin = v; }, note: '' },
+    { id: 'lngLoss', k: 'll', sh: (v) => `LNG losses ${(v * 100).toFixed(1)}%`, label: 'LNG lost before the engine (boil-off, venting, refuelling)', base: (I) => I.lngLoss || 0, min: 0, max: 0.08, step: 0.005, fmt: (v) => (v * 100).toFixed(1) + '%', put: (o, v) => { o.lngLoss = v; }, note: 'The current model has none. 2% has been proposed to the model owners; 0.5–5% is the published range.' },
     { id: 'discount', sh: (v) => `cost of money ${(v * 100).toFixed(1)}%`,  k: 'r', label: 'Buyer’s cost of money (real)', base: (I) => I.discount, min: 0.06, max: 0.14, step: 0.005, fmt: (v) => (v * 100).toFixed(1) + '%', put: (o, v) => { o.discount = v; }, note: '' },
   ];
   function ensureCvo(cb) {

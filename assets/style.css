@@ -1280,7 +1280,6 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px 
 .newslist .us, .feed .us { margin: 4px 0 2px; font-size: 14px; line-height: 1.45; color: var(--fg); background: var(--soft); border-radius: 10px; padding: 7px 10px; }
 .newslist .us b { font-weight: 700; }
 .newslist.compact .us, .ov-news .us { font-size: 13px; padding: 5px 8px; }
-.feed .story.w1 .h { color: var(--muted); }
 .ns-about { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .ns-about summary { cursor: pointer; font-weight: 600; }
 .ns-about ul { margin: 6px 0 0; padding-left: 18px; }

@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=202612151225">
+<link rel="stylesheet" href="assets/style.css?v=202612151240">
 </head>
 <body>
 <button class="skip" id="skip" type="button">Skip to content</button>
@@ -163,22 +163,15 @@
     <div class="panel news-panel">
      <div class="news-layout">
      <div class="news-main">
-      <div class="toolbar">
+      <div class="toolbar news-tools">
         <input class="search" id="news-search" type="search" placeholder="Search news" aria-label="Search news">
-        <select class="select" id="news-effect" aria-label="Filter by effect">
-          <option value="">All stories</option>
-          <option value="high">High impact</option>
-          <option value="CVs">CVs (e-buses, e-trucks)</option>
-          <option value="EVs">EVs</option>
-          <option value="Batteries">Batteries</option>
-          <option value="BESS">BESS</option>
-        </select>
-        <div class="seg" id="news-span" role="group" aria-label="Which stories"><button type="button" data-v="">Current</button><button type="button" data-v="old">Older stories</button></div>
+        <select class="select" id="news-topic" aria-label="Topic"><option value="">All topics</option></select>
       </div>
-      <div class="chips chips-scroll" id="news-cats" role="group" aria-label="Topic"></div>
+      <div class="nf" id="news-filters" role="group" aria-label="Filter stories"></div>
       <p class="sub" id="news-status"></p>
       <ul class="newslist feed" id="news-list"></ul>
       <button class="btn more-btn" type="button" id="news-more" hidden></button>
+      <button class="btn link news-older" type="button" id="news-older"></button>
       <p class="sub foot-note">Items marked "not verified" are headlines only.</p>
      </div>
      <aside class="news-side" id="news-side" aria-label="This week in the news"></aside>
@@ -565,10 +558,10 @@
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="tip" id="tip" hidden></div>
-<script src="assets/d3.min.js?v=202612151225"></script>
-<script src="assets/cvo-engine.js?v=202612151225"></script>
-  <script src="assets/cvo-check.js?v=202612151225"></script>
-<script src="assets/app.js?v=202612151225"></script>
-<script src="assets/search.js?v=202612151225"></script>
+<script src="assets/d3.min.js?v=202612151240"></script>
+<script src="assets/cvo-engine.js?v=202612151240"></script>
+  <script src="assets/cvo-check.js?v=202612151240"></script>
+<script src="assets/app.js?v=202612151240"></script>
+<script src="assets/search.js?v=202612151240"></script>
 </body>
 </html>

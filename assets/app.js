@@ -16,7 +16,7 @@
     tab: 'overview',
     range: { lithium: 1827, cell: 0, sysweekly: 0, chain: 1827, metals: 1827, outlook: 0 },
     hidden: { lithium: new Set(), sys: new Set() },
-    news: { q: '', cat: '', effect: '', old: false },
+    news: { q: '', cat: '', seg: '', high: false, today: false, old: false },
     sub: 'all',
     raw: { q: '', key: null, dir: 1, stage: '' },
     gapFrom: '2026-04-20',
@@ -546,7 +546,7 @@
       b.append(top, el('span', 'ot-us', n.so), el('span', 'ot-h', `${n.short || clip(n.headline, 90)} · ${n.brief ? n.source + ' · summary ›' : n.source + ' ↗'}`));
       li.appendChild(b); ul.appendChild(li);
     });
-    const more = el('button', 'btn link', 'All high-impact stories →'); more.type = 'button'; more.addEventListener('click', () => { S.news.effect = 'high'; const ne = $('#news-effect'); if (ne) ne.value = 'high'; go('news'); }); c1.appendChild(more);
+    const more = el('button', 'btn link', 'All high-impact stories →'); more.type = 'button'; more.addEventListener('click', () => { Object.assign(S.news, { seg: '', high: true, today: false, cat: '', old: false }); go('news'); }); c1.appendChild(more);
     grid.appendChild(c1);
     // countdown
     const c2 = el('section', 'ot-col'); c2.appendChild(el('h3', null, 'Next 14 days'));
@@ -1393,28 +1393,50 @@
   }
   function renderNews() {
     const cur = sortedNews(); const all = S.news.old ? olderNews() : cur;
-    $$('#news-span button').forEach((b) => { b.setAttribute('aria-pressed', String((b.dataset.v === 'old') === S.news.old));
-      if (!b.dataset.ready) { b.dataset.ready = '1'; b.addEventListener('click', () => { S.news.old = b.dataset.v === 'old'; S.news.cat = ''; S.news.key = null; if (S.news.old && !D.newsArchive) { $('#news-status').textContent = 'Loading older stories…'; loadArchive().then(() => renderNews()); } renderNews(); }); } });
-    const ob = $('#news-span button[data-v="old"]'); if (ob) ob.textContent = D.newsArchive ? `Older stories (${D.newsArchive.length})` : 'Older stories';
-    const cats = [...new Set(all.map((n) => n.category || 'News'))].sort((a, b) => all.filter((x) => x.category === b).length - all.filter((x) => x.category === a).length);
-    const chips = $('#news-cats'); chips.replaceChildren();
-    [['', 'All'], ...cats.map((c) => [c, c])].forEach(([val, lab]) => {
-      const n = val ? all.filter((x) => (x.category || 'News') === val).length : all.length;
-      const b = el('button', null, `${lab} (${n})`); b.type = 'button'; b.setAttribute('aria-pressed', String(S.news.cat === val));
-      if (val) b.style.setProperty('--cc', catColor(val));
-      b.addEventListener('click', () => { S.news.cat = val; renderNews(); });
-      chips.appendChild(b);
-    });
-    const q = S.news.q.toLowerCase();
-    const list0 = all.filter((n) => (!S.news.cat || (n.category || 'News') === S.news.cat) && (!S.news.effect || (S.news.effect === 'high' ? n.weight >= 3 : ['up', 'down', 'flat'].includes(S.news.effect) ? n.direction === S.news.effect : n.seg === S.news.effect)) && (!q || [n.headline, n.sources, n.category, n.effect].join(' ').toLowerCase().includes(q)));
-    const list = list0.sort((a, b) => d3.descending(addedOn(a), addedOn(b)) || (b.weight || 0) - (a.weight || 0) || d3.descending(a.date, b.date) || d3.descending(a.id, b.id)); // grouped by the day each story reached the site; within a day, the most important first
-    const key = [S.news.cat, S.news.effect, q].join('|'); if (S.news.key !== key) { S.news.key = key; S.news.shown = 20; }
     const ist = new Date(Date.now() + 5.5 * 36e5); const todayISO = ist.toISOString().slice(0, 10);
     const yISO = new Date(+ist - 864e5).toISOString().slice(0, 10);
+    if (S.news.old) S.news.today = false;
+    const q = S.news.q.toLowerCase();
+    const F = { // each filter on its own, so each control can count what it would show with the others applied
+      topic: (n) => !S.news.cat || (n.category || 'News') === S.news.cat,
+      text: (n) => !q || [n.headline, n.sources, n.category, n.effect, n.so].join(' ').toLowerCase().includes(q),
+      seg: (n) => !S.news.seg || n.seg === S.news.seg,
+      high: (n) => !S.news.high || (n.weight || 0) >= 3,
+      today: (n) => !S.news.today || addedOn(n) === todayISO,
+    };
+    const pass = (n, skip) => Object.entries(F).every(([k, f]) => k === skip || f(n));
+    // topic dropdown (secondary)
+    const sel = $('#news-topic'); const cats = [...new Set(all.map((n) => n.category || 'News'))].sort((a, b) => all.filter((x) => (x.category || 'News') === b).length - all.filter((x) => (x.category || 'News') === a).length);
+    if (S.news.cat && !cats.includes(S.news.cat)) S.news.cat = '';
+    sel.replaceChildren(); [['', 'All topics'], ...cats.map((c) => [c, c])].forEach(([v, lab]) => { const o = el('option', null, v ? `${lab} (${all.filter((n) => (n.category || 'News') === v && pass(n, 'topic')).length})` : lab); o.value = v; sel.appendChild(o); });
+    sel.value = S.news.cat;
+    // main row: who the story matters for, plus two switches
+    const fb = $('#news-filters'); fb.replaceChildren();
+    const segRow = el('div', 'nf-seg');
+    [['', 'All'], ['CVs', 'CVs'], ['Batteries', 'Batteries'], ['BESS', 'BESS'], ['EVs', 'EVs']].forEach(([v, lab]) => {
+      const b = el('button', 'nf-b'); b.type = 'button'; b.setAttribute('aria-pressed', String(S.news.seg === v));
+      b.append(el('span', null, lab), el('small', null, String(all.filter((n) => (!v || n.seg === v) && pass(n, 'seg')).length)));
+      b.addEventListener('click', () => { S.news.seg = v; renderNews(); }); segRow.appendChild(b);
+    });
+    const sw = el('div', 'nf-sw');
+    const tog = (key, lab, test) => { const b = el('button', 'nf-t'); b.type = 'button'; b.setAttribute('aria-pressed', String(S.news[key]));
+      b.append(el('i', 'nf-box'), el('span', null, lab), el('small', null, String(all.filter((n) => test(n) && pass(n, key)).length)));
+      b.addEventListener('click', () => { S.news[key] = !S.news[key]; renderNews(); }); sw.appendChild(b); };
+    tog('high', 'High impact only', (n) => (n.weight || 0) >= 3);
+    if (!S.news.old) tog('today', 'Added today', (n) => addedOn(n) === todayISO);
+    fb.append(segRow, sw);
+    const list0 = all.filter((n) => pass(n));
+    const list = list0.sort((a, b) => d3.descending(addedOn(a), addedOn(b)) || (b.weight || 0) - (a.weight || 0) || d3.descending(a.date, b.date) || d3.descending(a.id, b.id)); // grouped by the day each story reached the site; within a day, the most important first
+    const key = [S.news.cat, S.news.seg, S.news.high, S.news.today, S.news.old, q].join('|'); if (S.news.key !== key) { S.news.key = key; S.news.shown = 20; }
     const recent = cur.filter((n) => addedOn(n) >= yISO).length;
     S.news.recent = recent;
-    $('#news-status').textContent = S.news.old ? (list.length === all.length ? `${all.length} older stories, moved out of the main feed after 14 days (low impact) or 30 days; newest first.` : `${list.length} of ${all.length} older stories match.`)
-      : (list.length === all.length ? `${all.length} stories, grouped by the day they were added; most important first.` : `${list.length} of ${all.length} stories match.`);
+    const filtered = S.news.cat || S.news.seg || S.news.high || S.news.today || q;
+    $('#news-status').textContent = S.news.old ? `${list.length} older stories${filtered ? ' match' : ''}, moved out of the main list after 14 days (low impact) or 30 days.`
+      : filtered ? `${list.length} of ${all.length} stories match.` : `${all.length} stories, grouped by the day they were added; most important first.`;
+    // older stories: a link at the bottom
+    const ob = $('#news-older'); ob.textContent = S.news.old ? '← Back to current stories' : `See older stories${D.newsArchive ? ` (${D.newsArchive.length})` : ''} →`;
+    if (!ob.dataset.ready) { ob.dataset.ready = '1'; ob.addEventListener('click', () => { S.news.old = !S.news.old; S.news.cat = ''; S.news.key = null; const top = () => $('#page-news').scrollIntoView({ block: 'start' });
+      if (S.news.old && !D.newsArchive) { $('#news-status').textContent = 'Loading older stories…'; loadArchive().then(() => { renderNews(); top(); }); } else { renderNews(); top(); } }); }
     const ul = $('#news-list'); ul.replaceChildren();
     if (!list.length) ul.appendChild(el('li', 'empty', 'No stories match. Clear the search or pick another topic.'));
     let lastDay = null;
@@ -1443,14 +1465,14 @@
     const cnt = (d) => week.filter((n) => n.seg === d).length;
     const g = el('div', 'ns-split');
     [['CVs', 'CVs', '--teal'], ['EVs', 'EVs', '--l1'], ['Batteries', 'Batteries', '--l3'], ['BESS', 'BESS', '--l5']].forEach(([d, lab, col]) => {
-      const b = el('button', 'ns-stat'); b.type = 'button'; b.style.setProperty('--c', css(col)); b.setAttribute('aria-pressed', String(S.news.effect === d));
+      const b = el('button', 'ns-stat'); b.type = 'button'; b.style.setProperty('--c', css(col)); b.setAttribute('aria-pressed', String(S.news.seg === d));
       b.append(el('b', null, String(cnt(d))), el('span', null, lab));
-      b.addEventListener('click', () => { S.news.effect = S.news.effect === d ? '' : d; $('#news-effect').value = S.news.effect; renderNews(); });
+      b.addEventListener('click', () => { S.news.seg = S.news.seg === d ? '' : d; renderNews(); });
       g.appendChild(b);
     });
     c1.appendChild(g);
-    const hi = el('button', 'btn link small', S.news.effect === 'high' ? 'Show all stories' : 'High impact only →'); hi.type = 'button';
-    hi.addEventListener('click', () => { S.news.effect = S.news.effect === 'high' ? '' : 'high'; $('#news-effect').value = S.news.effect; renderNews(); }); c1.appendChild(hi);
+    const hi = el('button', 'btn link small', S.news.high ? 'Show all stories' : 'High impact only →'); hi.type = 'button';
+    hi.addEventListener('click', () => { S.news.high = !S.news.high; renderNews(); }); c1.appendChild(hi);
     if ((D.profile || {}).about) { const ab = el('details', 'ns-about'); ab.append(el('summary', null, 'How the "For CVs / EVs / batteries / BESS" lines work')); ab.appendChild(el('p', null, D.profile.about)); const ul = el('ul'); Object.values(D.profile.keys || {}).forEach((t) => ul.appendChild(el('li', null, t))); ab.appendChild(ul); c1.appendChild(ab); }
     // 2. alerts
     const al = all.filter((n) => n.alert && n.date >= new Date(+ist - 14 * 864e5).toISOString().slice(0, 10)).slice(0, 5);
@@ -4563,7 +4585,7 @@
     const flash = (id) => setTimeout(() => { const t = document.getElementById(id); if (!t) return; t.scrollIntoView({ behavior: 'auto', block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1800); }, 60);
     const sid = q.get('story');
     if (sid && S.tab === 'news') {
-      Object.assign(S.news, { q: '', cat: '', effect: '', old: false }); const ns = $('#news-search'); if (ns) ns.value = ''; const ne = $('#news-effect'); if (ne) ne.value = '';
+      Object.assign(S.news, { q: '', cat: '', seg: '', high: false, today: false, old: false }); const ns = $('#news-search'); if (ns) ns.value = '';
       const show = () => { renderNews(); if (!document.getElementById('story-' + sid)) { S.news.shown = 1e4; renderNews(); }
         flash('story-' + sid); setTimeout(() => openBrief(document.getElementById('story-' + sid)), 80); };
       if ((D.news || []).some((n) => n.id === sid)) show();
@@ -4588,7 +4610,7 @@
 
   // ---------- inputs ----------
   $('#news-search').addEventListener('input', (e) => { S.news.q = e.target.value; renderNews(); });
-  $('#news-effect').addEventListener('change', (e) => { S.news.effect = e.target.value; renderNews(); });
+  $('#news-topic').addEventListener('change', (e) => { S.news.cat = e.target.value; renderNews(); });
 
   // ---------- CSV ----------
   $$('[data-csv]').forEach((b) => b.addEventListener('click', () => {

@@ -726,5 +726,13 @@
   "source": "SMM daily review",
   "url": "https://news.metal.com/newscontent/AW4VCVW5NGN4GWB6LCL7CU4OJJ3IRLGLCHJWVPY-smm-lithium-carbonate-daily-review-on-december-11-the-average-spot-price-of-lithium-carbonate-fell-by-1050-yuanmt-while-the-most-traded-futures-contract-bottomed-out-and-closed-higher-on-reduced-positions",
   "note": "SMM battery-grade spot averaged about $12,780 on 11 Dec (range $12,540–$13,010), −1.2% vs 10 Dec; long-contract buyers hold back on restocking"
+ },
+ {
+  "date": "2026-12-14",
+  "series": "Spot",
+  "usd_t": 13020,
+  "source": "SMM cobalt-lithium morning meeting summary",
+  "url": "https://news.metal.com/newscontent/NU2OT6UCTRERRDZYMWDWI7TY3TBPTQ5VSZX3XXI-smm-cobalt-lithium-morning-meeting-summary-lithium-prices-rebound-cobalt-prices-pull-back-nickel-salts-remain-weak-downstream-demand-continues-to-diverge",
+  "note": "SMM battery-grade spot rebounded to about $13,020 on 14 Dec, +1.9% vs 11 Dec, as producers held back sales after weekly output fell 4.4% and inventory fell for a tenth week"
  }
 ]

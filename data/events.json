@@ -243,11 +243,11 @@
   "so": "One of the largest single storage-equipment buys yet closes; block sizes of 4.6–6.8 GWh favour large container suppliers."
  },
  {
-  "date": "2026-12-08",
-  "what": "SECI opens bids for its 800 MW / 3,200 MWh four-hour standalone storage tender (ESS-IV); offline bid papers due 7 Dec",
+  "date": "2026-12-16",
+  "what": "SECI opens bids for its 800 MW / 3,200 MWh four-hour standalone storage tender (ESS-IV): online bids closed 11 Dec, offline documents due 15 Dec, bids open 16 Dec (Amendment 04)",
   "kind": "India tender",
-  "source": "Saur Energy",
-  "url": "https://www.saurenergy.com/solar-energy-news/seci-extends-bidding-deadline-for-800-mw3200-mwh-standalone-bess-tender-12844723",
+  "source": "SECI tender page",
+  "url": "https://www.seci.co.in/tender-details/Ympx",
   "short": "SECI 3.2 GWh storage bids open",
   "weight": 3,
   "seg": "BESS",
@@ -669,5 +669,50 @@
   "weight": 2,
   "seg": "Batteries",
   "so": "Pack makers and importers need unique pack IDs and data records for every EV battery sold in India."
+ },
+ {
+  "date": "2026-12-31",
+  "what": "APSRTC aims to finalise tenders for 1,450 more e-buses for 29 depots by the end of December",
+  "kind": "India tender",
+  "source": "The South First",
+  "url": "https://thesouthfirst.com/andhrapradesh/apsrtc-to-induct-3000-ac-electric-and-cng-buses-by-december-2027-phase-out-diesel-fleet/",
+  "short": "APSRTC 1,450 e-bus tenders to be finalised",
+  "weight": 3,
+  "seg": "CVs",
+  "so": "Award of 1,450 e-buses in Andhra Pradesh: one of the larger Indian e-bus orders for 2027."
+ },
+ {
+  "date": "2027-03-01",
+  "precision": "month",
+  "what": "Mohali's 100 nine-metre AC e-buses due on the road (within about three months of 12 Dec, Punjab E-Bus Mission)",
+  "kind": "Event",
+  "source": "The Tribune",
+  "url": "https://www.tribuneindia.com/news/chandigarh/100-electric-ac-buses-to-ply-in-mohali-within-next-three-months",
+  "short": "Mohali's 100 e-buses due",
+  "weight": 2,
+  "seg": "CVs",
+  "so": "First city deliveries under Punjab's e-bus mission: a check on how fast state e-bus plans turn into buses."
+ },
+ {
+  "date": "2027-12-01",
+  "precision": "month",
+  "what": "APSRTC target: 3,000 air-conditioned electric and CNG buses inducted by December 2027",
+  "kind": "Event",
+  "source": "The South First",
+  "url": "https://thesouthfirst.com/andhrapradesh/apsrtc-to-induct-3000-ac-electric-and-cng-buses-by-december-2027-phase-out-diesel-fleet/",
+  "short": "APSRTC 3,000 e-/CNG bus target",
+  "weight": 2,
+  "seg": "CVs",
+  "so": "Andhra Pradesh's diesel-free fleet goal: sustained e-bus demand through 2027."
+ },
+ {
+  "date": "2027-02-01",
+  "precision": "month",
+  "what": "SPC Energy expects handover of the former Cellforce plant near Stuttgart for sodium-ion cell production",
+  "kind": "Supply",
+  "source": "ESS News",
+  "url": "https://www.ess-news.com/2026/12/14/spc-energy-establishes-production-of-cylindrical-sodium-ion-battery-cells-in-germany/",
+  "short": "SPC sodium-ion plant handover",
+  "weight": 1
  }
 ]

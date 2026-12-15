@@ -443,6 +443,24 @@
    "note": "Reference for 12 m city buses: 26 ordered by Los Angeles Metro, deliveries from 2028; 230 kW or 300 kW drive",
    "source": "electrive",
    "url": "https://www.electrive.com/2026/12/10/solaris-secures-order-for-26-electric-buses-from-los-angeles/"
+  },
+  {
+   "id": "v-propel-470etr",
+   "date": "2026-12-11",
+   "group": "Truck",
+   "maker": "Propel Industries",
+   "model": "470eTR",
+   "type": "4×2 electric tractor-trailer, 55 t GCW",
+   "pack_kwh": "385 (480 and 550 kWh versions offered)",
+   "kwh": 385,
+   "km": null,
+   "chemistry": null,
+   "cell_supplier": null,
+   "charging": "About 1 hour on suitable chargers",
+   "range_km": null,
+   "note": "350 kW motor; first batch for CJ Darcl Logistics, flagged off 11 Dec 2026 in Coimbatore",
+   "source": "The Covai Mail",
+   "url": "https://covaimail.com/propel-industries-flags-off-1st-batch-of-electric-tractor-trailers-for-cj-darcl-logistics/"
   }
  ]
 }

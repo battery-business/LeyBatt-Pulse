@@ -1,5 +1,399 @@
 [
  {
+  "id": "n410",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "APSRTC plans 3,000 air-conditioned electric and CNG buses by December 2027 and aims to finalise tenders for 1,450 more e-buses across 29 depots by the end of December; 1,050 PM e-Bus Sewa buses already sanctioned (750 for 12 depots, 300 for Tirupati)",
+  "seg": "CVs",
+  "so": "Andhra Pradesh lines up 1,450 more e-buses on top of 1,050 PM e-Bus Sewa buses: a big new block of Indian e-bus orders for 2027.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "E-bus demand",
+  "direction": "up",
+  "source": "The South First",
+  "url": "https://thesouthfirst.com/andhrapradesh/apsrtc-to-induct-3000-ac-electric-and-cng-buses-by-december-2027-phase-out-diesel-fleet/",
+  "sources": "The South First",
+  "alert": true,
+  "alert_reason": "1,450 e-bus tenders",
+  "short": "Andhra Pradesh's APSRTC to finalise tenders for 1,450 e-buses this month",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n411",
+  "date": "2026-12-12",
+  "day": "12 Dec",
+  "headline": "Propel Industries hands CJ Darcl Logistics its first 470eTR electric tractor-trailers: 55-tonne 4×2 tractor, 350 kW motor, 385 kWh pack (480 kWh and 550 kWh versions offered), about one hour to charge",
+  "seg": "CVs",
+  "so": "A homologated 55-tonne Indian e-tractor with a 385–550 kWh pack enters freight service: heavy e-trucks need very large packs per vehicle.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "E-truck demand",
+  "direction": "up",
+  "source": "The Covai Mail",
+  "url": "https://covaimail.com/propel-industries-flags-off-1st-batch-of-electric-tractor-trailers-for-cj-darcl-logistics/",
+  "sources": "The Covai Mail · Maritime Gateway",
+  "source2": "Maritime Gateway",
+  "url2": "https://www.maritimegateway.com/cj-darcl-logistics-inducts-first-propel-470etr-electric-tractor-trailers/",
+  "alert": true,
+  "alert_reason": "New Indian e-truck in service",
+  "short": "Propel's 55-tonne e-tractor with 385 kWh pack joins CJ Darcl's fleet",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n412",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "Olectra Greentech rolls out its 5,000th electric bus at its Hyderabad plant; its buses run in more than 55 cities in 10 states and 3 Union Territories and have covered over 800 million km",
+  "seg": "CVs",
+  "so": "India's first e-bus maker to 5,000 buses: Olectra's scale sets the pace in Indian e-bus bidding and battery buying.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "E-bus scale",
+  "direction": "up",
+  "source": "Telangana Today",
+  "url": "https://telanganatoday.com/olectra-rolls-out-5-000th-electric-bus-for-web",
+  "sources": "Telangana Today · V3Cars",
+  "source2": "V3Cars",
+  "url2": "https://www.v3cars.com/press-release/olectra-roll-out-5000th-electric-bus-india",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n413",
+  "date": "2026-12-12",
+  "day": "12 Dec",
+  "headline": "Mohali to run 100 nine-metre air-conditioned e-buses on 8 routes (198 km) within about three months under the Punjab E-Bus Mission; tender for a 5.5-acre charging depot in Sector 65-A due this month",
+  "seg": "CVs",
+  "so": "Punjab's e-bus plan moves to city level: 100 nine-metre e-buses and a charging depot for Mohali by about March 2027.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "E-bus demand",
+  "direction": "up",
+  "source": "The Tribune",
+  "url": "https://www.tribuneindia.com/news/chandigarh/100-electric-ac-buses-to-ply-in-mohali-within-next-three-months",
+  "sources": "The Tribune",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n414",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "Foton's joint venture with Guangxin and Tsingshan opens Indonesia's first new-energy heavy-truck plant at the IWIP park, North Maluku, building eAuman electric dump trucks for mines and ports (the export eAuman carries a 282 kWh CATL pack)",
+  "seg": "CVs",
+  "so": "Chinese makers now build electric heavy trucks in Southeast Asia: more competition for e-trucks in mining and port markets near India.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Competition",
+  "direction": "flat",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/12/14/indonesia-foton-joint-venture-opens-countrys-first-new-energy-heavy-duty-truck-plant/",
+  "sources": "electrive",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n415",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "KP Group's Sun Drops Energia starts building a 20 GWh battery park at Ajamnagar, Bharuch (Gujarat): 10 GWh of LFP cell making and 10 GWh of storage-system assembly; phase 1 of 5 GWh each costs about $541 million, plus a 50 MWh pilot line for sodium-ion and other chemistries",
+  "seg": "Batteries",
+  "so": "Another Indian LFP cell and BESS plant: storage assembly within 10 months and cells within 18 months of groundbreaking, adding local supply.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "Indian cell & pack makers",
+  "effect": "Local supply",
+  "direction": "down",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/kp-group-to-set-up-20-gwh-energy-storage-park-in-gujarat",
+  "sources": "Mercom India · SolarQuarter",
+  "source2": "SolarQuarter",
+  "url2": "https://solarquarter.com/2026/12/15/kp-group-begins-inr-5000-crore-battery-manufacturing-and-energy-storage-park-in-gujarat/",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n416",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "Chhattisgarh's electricity regulator (CSERC) amends its distributed renewable energy regulations to require battery storage for renewable projects of 5 MW and above, with monthly energy banking and seven-year incentives for projects with storage",
+  "seg": "BESS",
+  "so": "Another Indian state makes storage part of new renewable projects: more steady, smaller-scale demand for storage systems.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "policy",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "Storage demand",
+  "direction": "up",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/chhattisgarh-mandates-energy-storage-renewable-projects-above-5-mw",
+  "sources": "Mercom India",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n417",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "Rystad Energy expects 159 GW of new battery storage worldwide in 2027, making it the second-fastest-growing power technology ahead of onshore wind; solar additions seen at 462 GW (+4%)",
+  "seg": "BESS",
+  "so": "Global storage demand keeps growing strongly in 2027: storage cell lines stay busy, limiting how far cell prices can fall.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "cost",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "Energy storage",
+  "effect": "Storage demand",
+  "direction": "up",
+  "source": "ESS News",
+  "url": "https://www.ess-news.com/2026/12/14/rystad-forecasts-159-gw-of-new-battery-storage-and-462-gw-of-solar-in-2027/",
+  "sources": "ESS News",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n418",
+  "date": "2026-12-13",
+  "day": "13 Dec",
+  "headline": "Hithium launches a 10 MWh storage container with a matching 10 MW converter-transformer unit; it claims a 1 GWh four-hour plant needs 37% fewer units, 12% less land and 16% lower balance-of-system cost; deliveries from Q4 2027",
+  "seg": "BESS",
+  "so": "Containers grow to 10 MWh: fewer units and lower site cost per kWh for large four-hour storage plants from late 2027.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "R&D & new products",
+  "effect": "Lower system cost",
+  "direction": "down",
+  "source": "Hithium",
+  "url": "https://en.hithium.com/newsroom/latest/details/540.html",
+  "sources": "Hithium · Business News Today",
+  "source2": "Business News Today",
+  "url2": "https://business-news-today.com/can-hithiums-10-mwh-battery-container-change-the-economics-of-gigawatt-hour-energy-storage/",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n419",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "Energy Infinity starts production at its 54 GWh Yibin (Sichuan) base, with phase I (27 GWh) running and a 587 Ah storage cell rated for over 8,000 cycles as the main product; Sunwoda files plans for 9.6 GWh of 684 Ah storage-cell lines at Zaozhuang",
+  "seg": "Batteries",
+  "so": "More 587 Ah and 684 Ah capacity coming in China: large storage cells move into volume, adding supply and price pressure.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "cost",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Cell makers & competitors",
+  "effect": "Cell supply",
+  "direction": "down",
+  "source": "TaiyangNews",
+  "url": "https://taiyangnews.info/markets/china-solar-pv-news-snippets-december-14-2026",
+  "sources": "TaiyangNews",
+  "risk": [
+   {
+    "m": "cell_ess",
+    "k": "supply",
+    "s": -1
+   }
+  ],
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n420",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "Lithium carbonate rebounds: SMM's battery-grade spot rises 1.9% to about $13,020/t on 14 Dec after a 1.8% weekly fall; inventory falls for a tenth week and weekly output drops 4.4% on spodumene maintenance and salt-lake cuts",
+  "seg": "Batteries",
+  "so": "A one-day lithium bounce on lower output; SMM says buyers have not started restocking, so cell costs stay near current levels.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "Lithium & materials",
+  "effect": "Lithium bounce",
+  "direction": "up",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/NU2OT6UCTRERRDZYMWDWI7TY3TBPTQ5VSZX3XXI-smm-cobalt-lithium-morning-meeting-summary-lithium-prices-rebound-cobalt-prices-pull-back-nickel-salts-remain-weak-downstream-demand-continues-to-diverge",
+  "sources": "SMM",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n421",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "Zimbabwe's President Mnangagwa tells mining executives the rule that lithium must be processed in the country will not be reversed, after Chinese miners asked to delay the January 2027 ban on concentrate exports",
+  "seg": "Batteries",
+  "so": "No delay so far to Zimbabwe's concentrate export ban from January: less spodumene for Chinese converters in 2027.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": -1
+   },
+   {
+    "k": "cost",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "Lithium & materials",
+  "effect": "Supply risk",
+  "direction": "up",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/QRGK6AIBJIDLXWTCVOQPFOPGAZMXAGQILFGBLHY-smm-news-zimbabwes-president-reaffirms-domestic-lithium-processing-policy-ahead-of-2027-export-ban",
+  "sources": "SMM",
+  "risk": [
+   {
+    "m": "lithium",
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n422",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "SPC Energy, with Moll Batterien, buys Porsche's former Cellforce plant near Stuttgart to make about 22.8 million cylindrical sodium-ion cells a year (about 1 GWh) in a first phase; about €130 million investment, handover expected February 2027",
+  "seg": "Batteries",
+  "so": "Sodium-ion gets a European production site: an early alternative to lithium cells, still small in scale.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "R&D & new products",
+  "effect": "New chemistry",
+  "direction": "flat",
+  "source": "ESS News",
+  "url": "https://www.ess-news.com/2026/12/14/spc-energy-establishes-production-of-cylindrical-sodium-ion-battery-cells-in-germany/",
+  "sources": "ESS News",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n423",
+  "date": "2026-12-14",
+  "day": "14 Dec",
+  "headline": "BYD is expected to sign a protocol of intent in early January for a battery chain worth about $2 billion in Minas Gerais, Brazil, from lithium concentrate to carbonate, anodes and finished batteries (not confirmed by BYD)",
+  "seg": "Batteries",
+  "so": "BYD moves to build a lithium-to-battery chain outside China, a sign of more cell supply near the Americas.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Cell makers & competitors",
+  "effect": "New capacity",
+  "direction": "flat",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/753Y7H5DPYIY2BKYBDGBEMBODCZHQOY5CK7GJQI-smm-news-byd-to-sign-2b-battery-plant-deal-in-brazils-minas-gerais-tied-to-lithium-valley-resources",
+  "sources": "SMM",
+  "added": "2026-12-15"
+ },
+ {
+  "id": "n424",
+  "date": "2026-12-15",
+  "day": "15 Dec",
+  "headline": "Nio lets Firefly owners swap the 42 kWh LFP pack for the 60 kWh NMC pack (CLTC range 420 km to 560 km) through battery rental or a one-time payment, from 15 Dec",
+  "seg": "EVs",
+  "so": "Pack upgrades after purchase through swapping: a model that could reach fleets if swappable packs become standard.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "Packs & BMS",
+  "effect": "Pack upgrade",
+  "direction": "flat",
+  "source": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/15/nio-firefly-allows-upgrade-standard-range-batteries-long-range/",
+  "sources": "CnEVPost",
+  "added": "2026-12-15"
+ },
+ {
   "id": "n397",
   "date": "2026-12-11",
   "day": "11 Dec",
@@ -2274,34 +2668,6 @@
   "added": "2026-12-01"
  },
  {
-  "id": "n315",
-  "date": "2026-11-30",
-  "day": "30 Nov",
-  "headline": "Congo, which supplies about three-quarters of the world's cobalt, suspends cobalt exports from all mines from 30 Nov until further notice, with no exemption for quota holders",
-  "seg": "Batteries",
-  "so": "Cobalt supply halts at the source: higher costs for nickel-cobalt cells, which strengthens the price case for cobalt-free LFP.",
-  "impact": [
-   {
-    "k": "supply",
-    "s": -1
-   },
-   {
-    "k": "cost",
-    "s": -1
-   }
-  ],
-  "weight": 1,
-  "category": "Lithium & materials",
-  "effect": "Cobalt exports halted",
-  "direction": "up",
-  "source": "AP via BNN Bloomberg",
-  "url": "https://www.bnnbloomberg.ca/business/international/2026/11/30/worlds-biggest-producer-congo-suspends-export-of-cobalt-critical-for-rechargeable-batteries/",
-  "sources": "AP via BNN Bloomberg · Skillings",
-  "source2": "Skillings Mining Review",
-  "url2": "https://www.skillings.net/congos-cobalt-export-halt-starts-monday/",
-  "added": "2026-12-01"
- },
- {
   "id": "n308",
   "date": "2026-11-28",
   "day": "28 Nov",
@@ -3763,32 +4129,6 @@
   "sources": "FX168 · SMM",
   "source2": "SMM",
   "url2": "https://news.metal.com/newscontent/HSTCWRK6G2IXCYI4F4FFYLVUPQS2NEGA3RMOHJQ-smm-lithium-carbonate-daily-review-spot-lithium-carbonate-prices-pulled-back-on-november-16-while-futures-opened-lower-moved-lower-and-closed-down-with-increased-open-interest",
-  "added": "2026-11-17"
- },
- {
-  "id": "n232",
-  "date": "2026-11-14",
-  "day": "14 Nov",
-  "headline": "Waaree Energy Storage Solutions, a Waaree Energies subsidiary, starts commercial production on a 5.15 GWh-a-year battery pack line at Rola, Valsad, Gujarat, according to a stock-exchange filing",
-  "seg": "BESS",
-  "so": "Another multi-GWh Indian pack line is running: more local BESS pack supply for tenders that favour Indian-made content, still on imported cells.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "India BESS",
-  "effect": "5 GWh pack line",
-  "direction": "flat",
-  "source": "Business Upturn",
-  "url": "https://businessupturn.com/business/waaree-energies-subsidiary-commissions-new-5-15-gwh-battery-manufacturing-line/",
-  "sources": "Business Upturn",
   "added": "2026-11-17"
  },
  {

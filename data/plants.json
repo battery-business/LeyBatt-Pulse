@@ -310,6 +310,34 @@
    "note": "Board approved a $2 million technology reservation fee to C4V (US); the definitive licence is still to be negotiated. Separate deal to build packs in India for Near Prime Technologies, starting with a 16 kWh pack",
    "source": "Electrical Mirror",
    "url": "https://electricalmirror.net/prostarm-info-systems-bags-cell-technology-reservation-battery-pack-supply-pact-with-us-based-c4v-and-npt-for-india-bess-push/"
+  },
+  {
+   "id": "p-kp-sundrops-cells",
+   "date": "2026-12-14",
+   "company": "KP Group (Sun Drops Energia)",
+   "kind": "Cells",
+   "location": "Ajamnagar, Bharuch district, Gujarat",
+   "capacity": "10 GWh a year of LFP cells (phase 1: 5 GWh)",
+   "gwh": 10,
+   "stage": "Building",
+   "start": "Cells within 18 months of groundbreaking",
+   "note": "Phase 1 about $541 million (5 GWh cells + 5 GWh BESS); 50 MWh R&D pilot line for NMC, sodium-ion, lithium-sulphur and silicon-anode cells",
+   "source": "Mercom India",
+   "url": "https://www.mercomindia.com/kp-group-to-set-up-20-gwh-energy-storage-park-in-gujarat"
+  },
+  {
+   "id": "p-kp-sundrops-bess",
+   "date": "2026-12-14",
+   "company": "KP Group (Sun Drops Energia)",
+   "kind": "Storage systems",
+   "location": "Ajamnagar, Bharuch district, Gujarat",
+   "capacity": "10 GWh a year of BESS assembly (phase 1: 5 GWh)",
+   "gwh": 10,
+   "stage": "Building",
+   "start": "Within 10 months of groundbreaking",
+   "note": "Phase 1 about $541 million (5 GWh cells + 5 GWh BESS); 50 MWh R&D pilot line for NMC, sodium-ion, lithium-sulphur and silicon-anode cells",
+   "source": "Mercom India",
+   "url": "https://www.mercomindia.com/kp-group-to-set-up-20-gwh-energy-storage-park-in-gujarat"
   }
  ]
 }

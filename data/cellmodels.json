@@ -255,6 +255,36 @@
    "when": "160–170 Ah cells for customer evaluation in H1 2027 (reported)",
    "source": "Battery-Tech Network",
    "url": "https://battery-tech.net/battery-markets-news/gm-tests-pnt-sodium-ion-cells/"
+  },
+  {
+   "id": "c-energyinfinity-587",
+   "date": "2026-12-14",
+   "maker": "Energy Infinity (PHENEXS)",
+   "cell": "587 Ah storage cell",
+   "chemistry": "LFP",
+   "format": null,
+   "size": "587 Ah",
+   "spec": "Over 8,000 cycles (claimed)",
+   "use": "Storage",
+   "stage": "Mass production",
+   "when": "Yibin base started 9 Dec 2026 (phase I 27 GWh running); phase II production planned June 2027",
+   "source": "TaiyangNews",
+   "url": "https://taiyangnews.info/markets/china-solar-pv-news-snippets-december-14-2026"
+  },
+  {
+   "id": "c-sunwoda-684",
+   "date": "2026-12-14",
+   "maker": "Sunwoda",
+   "cell": "684 Ah storage cell (9.6 GWh of lines filed at Zaozhuang)",
+   "chemistry": "LFP",
+   "format": null,
+   "size": "684 Ah",
+   "spec": null,
+   "use": "Storage",
+   "stage": "Planned",
+   "when": "About 12 months of construction after approval",
+   "source": "TaiyangNews",
+   "url": "https://taiyangnews.info/markets/china-solar-pv-news-snippets-december-14-2026"
   }
  ]
 }

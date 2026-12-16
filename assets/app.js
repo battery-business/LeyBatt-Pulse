@@ -1539,6 +1539,96 @@
     const ev = (D.events || []).filter((e) => (e.risk || []).some((x) => x.m === m.id) && +parse(e.date) >= today && (+parse(e.date) - today) / 864e5 <= 60).sort((x, y) => d3.ascending(x.date, y.date))[0];
     return `${a.level} ${ax} risk${why ? ': ' + why : ''}${ev ? `. Next: ${ev.short || clip(ev.what, 60)} ${ev.precision === 'month' ? monthsAway(parse(ev.date), today).toLowerCase() : inDays(ev.date)}` : ''}.`;
   }
+  // ---------- Risk, what could change cost or supply: dated events and the 12-month range of a reference pack's cost ----------
+  const RK = { pack: 'truck' };
+  const RK_PACKS = [['truck', 'Heavy e-truck pack'], ['bus12', '12 m e-bus pack'], ['ess', 'Storage, per MWh']];
+  const RK_MAT = { lithium: 'Lithium', cathode: 'LFP cathode', graphite: 'Graphite anode', cell_ev: 'EV cells', cell_ess: 'Storage cells', copper: 'Copper', aluminium: 'Aluminium', electrolyte: 'Electrolyte' };
+  const inrL = (v, sign) => { const a = Math.abs(v); const s = sign && v > 0 ? '+' : v < 0 ? '−' : ''; return a >= 1e7 ? `${s}₹${(a / 1e7).toFixed(2)} crore` : `${s}₹${(a / 1e5).toFixed(a >= 1e6 ? 1 : 2)} lakh`; };
+  function rkPack(id) {
+    const pm = D.packmodel || {}; const pr = (pm.presets || []).find((x) => x.id === id); if (!pr) return null;
+    const d = { ...(pm.defaults || {}), ...((pm.profiles || {})[pr.profile] || {}) };
+    const r = packCalc({ kwh: pr.kwh, v: pr.v, cell: pr.cell, ah: pr.ah, p: null, d });
+    const per = id === 'ess' ? 1000 / r.kwh : 1; // storage is shown per MWh
+    const fx = ((D.markets || {}).fx || {}).usd_inr || (D.scen && D.scen.now && D.scen.now.inr) || 0;
+    return { id, label: (RK_PACKS.find((x) => x[0] === id) || [])[1], kwh: id === 'ess' ? 1000 : pr.kwh, fx, cellsUsd: r.cell.price.usd * r.kwh * per, totalUsd: r.total * per, cellMat: pr.cell === 'ev' ? 'cell_ev' : 'cell_ess', cellPrice: r.cell.price.usd };
+  }
+  const rkDays = (iso) => Math.round((parse(iso) - istToday()) / 864e5);
+  function renderRiskTop() {
+    const pb = $('#rk-pack'); if (!pb) return; pb.replaceChildren();
+    pb.appendChild(el('span', 'rk-pack-l', 'Costs shown for'));
+    RK_PACKS.forEach(([id, lab]) => { const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', String(RK.pack === id)); b.addEventListener('click', () => { RK.pack = id; renderRiskTop(); }); pb.appendChild(b); });
+    const P = rkPack(RK.pack);
+    // 1. dated events in the next 90 days that touch battery costs or supply
+    const ev = ((Array.isArray(D.events) ? D.events : (D.events || {}).events) || []).filter((x) => (x.risk || x.cost) && rkDays(x.date) >= 0 && rkDays(x.date) <= 90).sort((a, b) => d3.ascending(a.date, b.date));
+    $('#rk-up-sub').textContent = `Next 90 days · ${ev.length} dated ${ev.length === 1 ? 'change' : 'changes'} that touch battery costs or supply`;
+    const ul = $('#rk-up'); ul.replaceChildren();
+    if (!ev.length) ul.appendChild(el('li', 'empty', 'No dated rule changes or deadlines in the next 90 days.'));
+    ev.forEach((x) => {
+      const li = el('li', 'rk-ev'); const n = rkDays(x.date);
+      const when = el('div', 'rk-when'); when.append(el('b', null, x.precision === 'month' ? d3.utcFormat('%b %Y')(parse(x.date)) : d3.utcFormat('%-d %b')(parse(x.date))), el('span', null, n === 0 ? 'today' : x.precision === 'month' ? `from ${d3.utcFormat('%B')(parse(x.date))}` : `in ${n} day${n === 1 ? '' : 's'}`));
+      const body = el('div', 'rk-body'); body.appendChild(el('b', 'rk-what', x.short || x.what));
+      const tags = el('div', 'rk-tags'); const seen = new Set();
+      (x.risk || []).forEach((t) => { const k = t.m + t.k; if (seen.has(k) || !RK_MAT[t.m]) return; seen.add(k); tags.appendChild(el('span', 'rk-tag ' + t.k, `${RK_MAT[t.m]} · ${t.k}`)); });
+      if (tags.childNodes.length) body.appendChild(tags);
+      const eff = el('div', 'rk-eff');
+      if (x.cost && P && x.cost.on.includes(P.cellMat)) {
+        const lo = P.cellsUsd * P.fx * x.cost.pct_lo / 100, hi = P.cellsUsd * P.fx * x.cost.pct_hi / 100;
+        eff.classList.add('money'); eff.append(el('strong', null, `${lo ? inrL(lo, true) + ' to ' : 'Up to '}${inrL(hi, true)} per ${P.label.replace(/^Storage, per MWh$/, 'MWh of storage').replace(/ pack$/, ' pack').toLowerCase()}`), document.createTextNode(` · ${x.cost.pct_lo}–${x.cost.pct_hi}% on Chinese cells, depending on how much suppliers pass on.`));
+      } else if (x.cost) eff.textContent = `Affects ${x.cost.on.map((m) => RK_MAT[m]).join(' and ')}, not the pack shown.`;
+      else {
+        const ks = new Set((x.risk || []).map((t) => t.k));
+        eff.textContent = ks.has('supply') && !ks.has('price') ? 'No reliable cost figure: a supply risk.' : ks.has('supply') ? 'No reliable cost figure: a supply risk, with possible price effects.' : 'Price effect not quantified.';
+      }
+      body.appendChild(eff);
+      if (x.so) body.appendChild(el('p', 'rk-so', x.so));
+      const src = el('div', 'rk-src'); src.append(link(x.source || 'Source', x.url));
+      if (x.cost && x.cost.url) { src.append(document.createTextNode(' · cost basis: '), link('rule', x.cost.url)); if (x.cost.url2) { src.append(document.createTextNode(', '), link('pass-through', x.cost.url2)); } }
+      body.appendChild(src);
+      li.append(when, body); ul.appendChild(li);
+    });
+    // 2. the reference pack's cost and what could move it over 12 months
+    ensureScen(() => { if (S.tab === 'risk') rkExposure(P, ev); });
+  }
+  function rkExposure(P, ev) {
+    const box = $('#rk-exp'), today = $('#rk-today'), note = $('#rk-exp-note'); if (!box) return;
+    box.replaceChildren(); today.replaceChildren(); note.replaceChildren();
+    const X = D.scen; const R = X && X.results && X.results.base;
+    if (!P || !R) { box.appendChild(el('div', 'empty', 'The 12-month ranges are not available yet.')); return; }
+    const tot = P.totalUsd * P.fx, cells = P.cellsUsd * P.fx;
+    $('#rk-exp-sub').textContent = `${P.label}${P.id === 'ess' ? '' : `, ${Math.round(P.kwh)} kWh`} · base scenario, 8 in 10 outcomes`;
+    const t1 = el('div'); t1.append(el('span', null, 'Pack cost today'), el('b', null, inrL(tot)));
+    const t2 = el('div'); t2.append(el('span', null, 'of which cells'), el('b', null, `${inrL(cells)} · ${Math.round(cells / tot * 100)}%`));
+    today.append(t1, t2);
+    const m = (k) => R[k] && R[k].m12; const cm = m(P.cellMat), fm = m('inr'), now = X.now;
+    const rows = [];
+    if (cm) rows.push({ lab: P.cellMat === 'cell_ev' ? 'EV cell price (carries lithium)' : 'Storage cell price (carries lithium)', lo: (cm.p10 / now[P.cellMat] - 1) * cells, mid: (cm.p50 / now[P.cellMat] - 1) * cells, hi: (cm.p90 / now[P.cellMat] - 1) * cells, how: `Cell price ${fmtUsd1(now[P.cellMat])}/kWh today; Dec 2027 range ${fmtUsd1(cm.p10)}–${fmtUsd1(cm.p90)}` });
+    if (fm) rows.push({ lab: 'Rupee against the US$', lo: (fm.p10 / now.inr - 1) * tot, mid: (fm.p50 / now.inr - 1) * tot, hi: (fm.p90 / now.inr - 1) * tot, how: `₹${now.inr.toFixed(2)} today; Dec 2027 range ₹${fm.p10.toFixed(1)}–₹${fm.p90.toFixed(1)}` });
+    ev.filter((x) => x.cost && x.cost.on.includes(P.cellMat)).forEach((x) => rows.push({ lab: `${x.short || x.what} (${d3.utcFormat('%-d %b')(parse(x.date))})`, lo: cells * x.cost.pct_lo / 100, mid: null, hi: cells * x.cost.pct_hi / 100, how: `${x.cost.pct_lo}–${x.cost.pct_hi}% on Chinese cells`, event: true }));
+    rows.sort((a, b) => (b.hi - b.lo) - (a.hi - a.lo));
+    const W = box.clientWidth || 800, narrow = W < 600, rowH = narrow ? 62 : 46, L = narrow ? 8 : 300, Rm = 16, top = 26;
+    const H = top + rows.length * rowH + 24;
+    const ext = d3.max(rows, (r) => Math.max(Math.abs(r.lo), Math.abs(r.hi))) * (narrow ? 1.75 : 1.15) || 1;
+    const x = d3.scaleLinear([-ext, ext], [L, W - Rm]);
+    const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img')
+      .attr('aria-label', `What could move the ${P.label} cost in 12 months: ` + rows.map((r) => `${r.lab} ${inrL(r.lo, true)} to ${inrL(r.hi, true)}`).join('; '));
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top - 10).attr('y2', H - 18).attr('stroke', css('--fg')).attr('stroke-opacity', 0.35);
+    svg.append('text').attr('x', x(0)).attr('y', top - 14).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', css('--muted')).text('today');
+    svg.append('text').attr('x', x(-ext) + 2).attr('y', top - 14).attr('font-size', 11).attr('fill', css('--ok')).text('← cheaper');
+    svg.append('text').attr('x', x(ext) - 2).attr('y', top - 14).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', css('--bad')).text('dearer →');
+    rows.forEach((r, i) => {
+      const y = top + i * rowH + (narrow ? 26 : rowH / 2);
+      const g = svg.append('g');
+      if (narrow) g.append('text').attr('x', 8).attr('y', y - 14).attr('font-size', 12.5).attr('font-weight', 600).attr('fill', css('--fg')).text(r.lab);
+      else { g.append('text').attr('x', L - 14).attr('y', y - 2).attr('text-anchor', 'end').attr('font-size', 13).attr('font-weight', 600).attr('fill', css('--fg')).text(r.lab); g.append('text').attr('x', L - 14).attr('y', y + 13).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', css('--muted')).text(r.how); }
+      const c1 = css('--ok'), c2 = css('--bad');
+      if (r.lo < 0) g.append('rect').attr('x', x(r.lo)).attr('y', y - 8).attr('width', x(Math.min(0, r.hi)) - x(r.lo)).attr('height', 16).attr('rx', 3).attr('fill', c1).attr('fill-opacity', 0.75);
+      if (r.hi > 0) g.append('rect').attr('x', x(Math.max(0, r.lo))).attr('y', y - 8).attr('width', x(r.hi) - x(Math.max(0, r.lo))).attr('height', 16).attr('rx', 3).attr('fill', c2).attr('fill-opacity', r.event ? 0.45 : 0.75).attr('stroke', r.event ? c2 : null).attr('stroke-dasharray', r.event ? '4 3' : null);
+      if (r.mid != null) g.append('line').attr('x1', x(r.mid)).attr('x2', x(r.mid)).attr('y1', y - 11).attr('y2', y + 11).attr('stroke', css('--fg')).attr('stroke-width', 2);
+      g.append('text').attr('x', x(r.lo) - 6).attr('y', y + 4).attr('text-anchor', 'end').attr('font-size', 12).attr('font-weight', 600).attr('fill', r.lo < 0 ? c1 : css('--muted')).text(r.lo === 0 ? '₹0' : inrL(r.lo, true));
+      g.append('text').attr('x', x(r.hi) + 6).attr('y', y + 4).attr('font-size', 12).attr('font-weight', 600).attr('fill', r.hi > 0 ? c2 : css('--muted')).text(inrL(r.hi, true));
+    });
+    note.append(document.createTextNode(`Each bar is the change in this pack's cost by December 2027 if only that item moves: the range 8 in 10 simulated outcomes fall in (base scenario of the 3-year outlook below), with the middle marked. The dashed bar is a dated rule change. Pack cost is a China-built LFP pack from the Bidding desk's pack calculator at today's prices, in US$ converted at ₹${P.fx.toFixed(2)}, before Indian duty and GST. The rest of the pack (₹${((tot - cells) / 1e5).toFixed(1)} lakh: electronics, cooling, enclosure, assembly) has no public price series and is treated as steady.`));
+  }
   function renderRisk() {
     const R = D.risk;
     const det = $('#risk-detail'), tbl = $('#risk-table'), map = $('#risk-map');
@@ -1581,6 +1671,7 @@
     renderRiskIndia($('#risk-india'), R.india || {});
     renderRiskMethod($('#risk-method'), R);
     loadOutlook();
+    renderRiskTop();
   }
 
   // ---------- 2-3 year outlook (data/scenarios.json, written nightly by scripts/scenarios.py) ----------

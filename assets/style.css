@@ -2086,3 +2086,29 @@ button.sc-row { cursor: pointer; } button.sc-row:hover { background: var(--soft)
 .news-older { display: block; margin: 14px 0 0; }
 @media (max-width: 640px) { .news-tools { grid-template-columns: 1fr; } .nf-seg { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 16px; } .nf-b { flex-direction: column; align-items: center; gap: 0; padding: 6px 2px; font-size: 12.5px; border-radius: 12px; } }
 .news-tools .search { max-width: none; width: 100%; }
+
+/* Risk: what could change cost or supply */
+.rk-pack { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 12px; }
+.rk-pack-l { font-size: 13px; color: var(--muted); font-weight: 600; margin-right: 8px; }
+.rk-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; }
+.rk-ev { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.rk-ev:first-child { border-top: 0; }
+.rk-when { display: flex; flex-direction: column; }
+.rk-when b { font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.rk-when span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.rk-what { font-size: 15.5px; line-height: 1.35; }
+.rk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+.rk-tag { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--fg); }
+.rk-tag.supply { background: color-mix(in srgb, var(--plum) 12%, var(--panel)); color: var(--plum); }
+.rk-tag.price { background: color-mix(in srgb, var(--amber) 14%, var(--panel)); color: var(--warn); }
+.rk-eff { font-size: 13.5px; margin-top: 6px; color: var(--muted); }
+.rk-eff.money { color: var(--fg); }
+.rk-eff.money strong { color: var(--bad); font-size: 15px; }
+.rk-so { font-size: 13px; color: var(--muted); margin: 4px 0 0; line-height: 1.45; }
+.rk-src { font-size: 12px; color: var(--muted); margin-top: 4px; } .rk-src a { color: inherit; }
+.rk-today { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 8px 0 4px; }
+.rk-today div { display: flex; flex-direction: column; } .rk-today span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.rk-today b { font-family: var(--display); font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rk-note { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 6px 0 0; }
+.rk-up, .rk-exp { margin-bottom: 14px; }
+@media (max-width: 640px) { .rk-ev { grid-template-columns: 1fr; gap: 4px; } .rk-when { flex-direction: row; gap: 8px; align-items: baseline; } .rk-when b { font-size: 17px; } }

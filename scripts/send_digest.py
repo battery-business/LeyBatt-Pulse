@@ -366,34 +366,42 @@ def build(today):
                       f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{SOFT};border-radius:18px">{"".join(mrows)}</table></div><!--<![endif]-->'
                       f'</td></tr>')
 
-    # risk navigator: the four materials with the highest score (next 3 months)
-    risk = load("risk", {}) or {}
-    rmats = [m for m in risk.get("materials", []) if m.get("h3")]
-    rmats.sort(key=lambda m: -max(m["h3"]["price"]["score"] or 0, m["h3"]["supply"]["score"] or 0))
-    rmats = rmats[:4]
-    LV = {"Low": ("#e3f4ea", GREEN), "Elevated": ("#fdf0e1", AMBER), "High": ("#fde4e1", RED)}
+    # risk: dated changes in the next 45 days that touch battery costs or supply, with the cost per heavy e-truck pack where one is sourced
+    evs_all = load("events", []) or []
+    evs_all = evs_all if isinstance(evs_all, list) else evs_all.get("events", [])
+    rk_ev = sorted([x for x in evs_all if (x.get("risk") or x.get("cost")) and 0 <= (d(x["date"]) - today).days <= 45], key=lambda x: x["date"])
+    evc = sorted(((load("evcells", {}) or {}).get("series") or []), key=lambda x: x.get("date", ""))
+    fx = (((load("markets", {}) or {}).get("fx") or {}).get("usd_inr")) or 0
+    truck_cells_inr = (evc[-1]["usd_kwh"] * 450 * fx) if evc and fx else 0
+    MAT = {"lithium": "lithium", "cathode": "LFP cathode", "graphite": "graphite anode", "cell_ev": "EV cells", "cell_ess": "storage cells", "copper": "copper", "aluminium": "aluminium"}
 
-    def rchip(ax):
-        if not ax or ax.get("score") is None:
-            return f'<span style="font-size:12px;color:{MUTED}">not scored</span>'
-        bg, fg = LV.get(ax["level"], ("#ececf0", MUTED))
-        ch = ax.get("change")
-        arrow = "" if ch is None or abs(ch) < 0.05 else f'<span style="font-size:11px;color:{RED if ch > 0 else GREEN};font-weight:700"> {"▲" if ch > 0 else "▼"}{abs(ch):.1f}</span>'
-        return (f'<span style="display:inline-block;background:{bg};color:{fg};font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap">'
-                f'<b style="color:{INK};font-size:14px">{ax["score"]:.1f}</b> {E(ax["level"])}</span>{arrow}')
+    def rk_effect(x):
+        c = x.get("cost")
+        if c and truck_cells_inr and "cell_ev" in c.get("on", []):
+            hi = truck_cells_inr * c["pct_hi"] / 100
+            return f"Up to +₹{hi / 1e5:.2f} lakh per 450 kWh e-truck pack ({c['pct_lo']}–{c['pct_hi']}% on Chinese cells, depending on pass-through)", True
+        ks = {t["k"] for t in x.get("risk", [])}
+        return ("No reliable cost figure: a supply risk" + (", with possible price effects" if "price" in ks else "")), False
+
+    def rk_when(x):
+        n = (d(x["date"]) - today).days
+        return (d(x["date"]).strftime("%b %Y") if x.get("precision") == "month" else f"{d(x['date']).day} {d(x['date']).strftime('%b')}"), ("from " + d(x["date"]).strftime("%B") if x.get("precision") == "month" else ("today" if n == 0 else f"in {n} day{'s' if n != 1 else ''}"))
+
     risk_html = ""
-    if rmats:
-        rows_h = "".join(
-            f'<tr><td style="padding:10px 0 10px 16px;border-top:1px solid {LINE};font-size:14px;font-weight:700;color:{INK}">{E(m["short"])}</td>'
-            f'<td style="padding:10px 6px;border-top:1px solid {LINE}">{rchip(m["h3"]["price"])}</td>'
-            f'<td style="padding:10px 16px 10px 0;border-top:1px solid {LINE}">{rchip(m["h3"]["supply"])}</td></tr>' for m in rmats)
-        risk_html = (f'<tr><td style="padding:2px 24px 0" class="px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{SOFT};border-radius:18px">'
-                     f'<tr><td style="font-size:11px;color:{MUTED};text-transform:uppercase;letter-spacing:.6px;padding:14px 0 8px 16px">Material</td>'
-                     f'<td style="font-size:11px;color:{MUTED};text-transform:uppercase;letter-spacing:.6px;padding:14px 6px 8px">Price risk</td>'
-                     f'<td style="font-size:11px;color:{MUTED};text-transform:uppercase;letter-spacing:.6px;padding:14px 16px 8px 0">Supply risk</td></tr>{rows_h}'
-                     f'<tr><td colspan="3" style="height:6px;font-size:0;line-height:0">&nbsp;</td></tr></table>'
-                     f'<div style="font-size:12px;color:{MUTED};margin-top:10px">Scored 0–10 for the next 3 months (Low &lt;4, Elevated 4–6.4, High 6.5+); ▲▼ change in a week. '
-                     f'<a href="{SITE}#risk" style="color:{ACCENT};font-weight:600;text-decoration:none">See what drives each score ›</a></div></td></tr>')
+    if rk_ev:
+        rows_h = ""
+        for x in rk_ev:
+            w1, w2 = rk_when(x)
+            eff, money = rk_effect(x)
+            mats = sorted({MAT.get(t["m"], t["m"]) for t in x.get("risk", [])} | {MAT.get(m, m) for m in (x.get("cost") or {}).get("on", [])})
+            rows_h += (f'<tr><td valign="top" style="padding:12px 0 12px 16px;border-top:1px solid {LINE};width:86px"><div style="font-size:15px;font-weight:800;color:{INK}">{E(w1)}</div><div style="font-size:11px;color:{MUTED}">{E(w2)}</div></td>'
+                       f'<td valign="top" style="padding:12px 16px 12px 10px;border-top:1px solid {LINE}"><div style="font-size:14px;font-weight:700;color:{INK}">{E(x.get("short") or x.get("what"))}</div>'
+                       f'<div style="font-size:13px;margin-top:3px;color:{RED if money else MUTED};{"font-weight:700" if money else ""}">{E(eff)}</div>'
+                       f'<div style="font-size:12px;color:{MUTED};margin-top:3px">Touches {E(", ".join(mats))} · <a href="{E(x.get("url", ""))}" style="color:{MUTED}">{E(x.get("source", "Source"))}</a></div></td></tr>')
+        risk_html = (f'<tr><td style="padding:2px 24px 0" class="px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{SOFT};border-radius:18px">{rows_h}'
+                     f'<tr><td colspan="2" style="height:6px;font-size:0;line-height:0">&nbsp;</td></tr></table>'
+                     f'<div style="font-size:12px;color:{MUTED};margin-top:10px">Dated rule changes in the next 45 days that touch battery costs or supply. '
+                     f'<a href="{SITE}#risk" style="color:{ACCENT};font-weight:600;text-decoration:none">See what a pack’s cost could do ›</a></div></td></tr>')
 
     # CV outlook check: shown only on a day a check status changed (scripts/cvo_check.js records the changes)
     cvo_changes = [c for c in ((load("cvo_observed", {}) or {}).get("changes") or []) if 0 <= (today - d(c["date"])).days <= 1]
@@ -556,7 +564,7 @@ def build(today):
     body_html = f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">
 <style>{mq}</style></head>
 <body style="margin:0;padding:0;background:{BG}">
-<!--LP-BODY-START--><div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:{BG};opacity:0">{E(" ".join(note.split()[:28])) if note else "Battery prices, risk scores and news"} - Leyland Pulse briefing</div><style>{mq}</style>
+<!--LP-BODY-START--><div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:{BG};opacity:0">{E(" ".join(note.split()[:28])) if note else "Battery prices, risks and news"} - Leyland Pulse briefing</div><style>{mq}</style>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG};font-family:{FONT}"><tr><td align="center" style="padding:24px 10px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
 <tr><td style="padding:20px 24px 18px" class="px">
@@ -580,7 +588,7 @@ def build(today):
 <tr><td style="padding:6px 24px 0;font-size:12.5px" class="px"><a href="{SITE}#news" style="color:{ACCENT};font-weight:600;text-decoration:none">All stories, most important first ›</a></td></tr>
 {section("Next 14 days") if soon_html else ""}
 {soon_html}
-{section("Risk navigator") if risk_html else ""}
+{section("Coming up: what could change cost or supply") if risk_html else ""}
 {risk_html}
 {section("CV outlook check") if cvo_html else ""}
 {cvo_html}
@@ -614,9 +622,8 @@ def build(today):
     for r in []:
         ch = "–" if r["chg"] is None else signed(r["chg"]) + (" " + r["vs"] if r["vs"] else "")
         t.append(f"- {r['label']}: {r['value']}{r['unit']} ({ch}) {r['date']}{'' if r['new'] else ', no new reading'}")
-    if rmats:
-        fmt = lambda ax: "not scored" if ax.get("score") is None else f"{ax['score']:.1f} {ax['level']}"  # noqa: E731
-        t += ["", "Risk navigator (next 3 months, 0-10):"] + [f"- {m['short']}: price {fmt(m['h3']['price'])}, supply {fmt(m['h3']['supply'])}" for m in rmats] + [f"  Details: {SITE}#risk"]
+    if rk_ev:
+        t += ["", "Coming up: what could change cost or supply:"] + [f"- {rk_when(x)[0]} ({rk_when(x)[1]}): {x.get('short') or x.get('what')}. {rk_effect(x)[0]}." for x in rk_ev] + [f"  Details: {SITE}#risk"]
     if cvo_changes:
         t += ["", "CV outlook check:"] + [f"- {c['text']} ({c.get('url', '')})" for c in cvo_changes] + [f"  Details: {SITE}#cvo"]
     if top:

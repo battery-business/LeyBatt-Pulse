@@ -371,7 +371,6 @@
     }
     price('4-h system', L.system, 'chain/systems', 'system');
     // the three highest risk scores (Risk Navigator, next 3 months)
-    riskStripItems().forEach(({ m, ax, a }) => out.push({ k: 'risk', name: `${m.short} ${ax}`, score: a.score, level: a.level, change: a.change, id: m.id, tip: `${m.name}: ${ax} risk ${a.score}/10 (${a.level}), next 3 months` }));
     // dates in the next three weeks
     const today = istToday();
     const evs = (D.events || []).filter((e) => e.precision !== 'month' && +parse(e.end || e.date) >= today && (+parse(e.date) - today) / 864e5 <= 21)
@@ -686,7 +685,7 @@
       const score = el('div', 'rw-score'); score.append(riskChip(a), riskDelta(a));
       b.append(name, score);
       if (top) b.appendChild(el('div', 'rw-why', `Main driver: ${top.label.toLowerCase()}${top.detail ? ' — ' + clip(top.detail, 90) : ''}`));
-      b.addEventListener('click', () => { RISK.sel = m.id; RISK.h = 'h3'; go('risk'); });
+      b.addEventListener('click', () => { RISK.sel = m.id; RISK.h = 'h3'; RISK.open = true; go('risk'); });
       const li = el('li'); li.appendChild(b); ul.appendChild(li);
     });
   }
@@ -1548,7 +1547,7 @@
     const pm = D.packmodel || {}; const pr = (pm.presets || []).find((x) => x.id === id); if (!pr) return null;
     const d = { ...(pm.defaults || {}), ...((pm.profiles || {})[pr.profile] || {}) };
     const r = packCalc({ kwh: pr.kwh, v: pr.v, cell: pr.cell, ah: pr.ah, p: null, d });
-    const per = id === 'ess' ? 1000 / r.kwh : 1; // storage is shown per MWh
+    const per = id === 'ess' ? 1000 / r.kwh : pr.kwh / r.kwh; // storage per MWh; vehicle packs scaled to their nominal size
     const fx = ((D.markets || {}).fx || {}).usd_inr || (D.scen && D.scen.now && D.scen.now.inr) || 0;
     return { id, label: (RK_PACKS.find((x) => x[0] === id) || [])[1], kwh: id === 'ess' ? 1000 : pr.kwh, fx, cellsUsd: r.cell.price.usd * r.kwh * per, totalUsd: r.total * per, cellMat: pr.cell === 'ev' ? 'cell_ev' : 'cell_ess', cellPrice: r.cell.price.usd };
   }
@@ -1629,49 +1628,63 @@
     });
     note.append(document.createTextNode(`Each bar is the change in this pack's cost by December 2027 if only that item moves: the range 8 in 10 simulated outcomes fall in (base scenario of the 3-year outlook below), with the middle marked. The dashed bar is a dated rule change. Pack cost is a China-built LFP pack from the Bidding desk's pack calculator at today's prices, in US$ converted at ₹${P.fx.toFixed(2)}, before Indian duty and GST. The rest of the pack (₹${((tot - cells) / 1e5).toFixed(1)} lakh: electronics, cooling, enclosure, assembly) has no public price series and is treated as steady.`));
   }
-  function renderRisk() {
-    const R = D.risk;
-    const det = $('#risk-detail'), tbl = $('#risk-table'), map = $('#risk-map');
-    if (!R || !R.materials) { fail(map, 'Risk scores are not available yet'); tbl.replaceChildren(); det.replaceChildren(); return; }
-    const mats = R.materials;
-    if (!RISK.sel || !mats.some((m) => m.id === RISK.sel)) {
-      const top = [...mats].sort((a, b) => Math.max(b.h3.price.score || 0, b.h3.supply.score || 0) - Math.max(a.h3.price.score || 0, a.h3.supply.score || 0))[0];
-      RISK.sel = top && top.id;
-    }
-    // horizon switch
-    const seg = $('#risk-h'); seg.replaceChildren();
-    Object.entries(R.horizons).forEach(([k, h]) => {
-      const b = el('button', null, h.label); b.type = 'button'; b.setAttribute('aria-pressed', String(RISK.h === k));
-      b.addEventListener('click', () => { RISK.h = k; renderRisk(); }); seg.appendChild(b);
-    });
-    const b3 = el('button', 'h-jump', 'Next 3 years \u2193'); b3.type = 'button'; b3.title = 'Possible prices to late 2029 under four scenarios';
-    b3.addEventListener('click', () => jumpOutlook(RISK.sel)); seg.appendChild(b3);
-    $('#risk-asof').textContent = `Scored ${d3.utcFormat('%-d %b %Y')(parse(R.asof))}`;
-    // table
-    tbl.replaceChildren();
-    const th = el('thead'); const hr = el('tr');
-    ['Material', 'Price risk', 'Supply risk', 'Why, in one line'].forEach((t) => hr.appendChild(el('th', null, t))); th.appendChild(hr); tbl.appendChild(th);
+  // ---------- Risk, material by material: today, the 12-month range, how concentrated supply is, the next dated change, and what to do ----------
+  const RK_SCEN = { lithium: 'lithium', cathode: 'cathode', cell_ess: 'cell_ess', cell_ev: 'cell_ev', copper: 'copper', aluminium: 'aluminium' };
+  function rkMaterials() {
+    const box = $('#rk-mats'); if (!box) return; box.replaceChildren();
+    const R = D.risk; const X = D.scen; const B = X && X.results && X.results.base;
+    if (!R || !R.materials) { box.appendChild(el('div', 'empty', 'Not available yet.')); return; }
+    const evs = ((Array.isArray(D.events) ? D.events : (D.events || {}).events) || []).filter((x) => (x.risk || x.cost) && rkDays(x.date) >= 0 && rkDays(x.date) <= 90).sort((a, b) => d3.ascending(a.date, b.date));
+    const tbl = el('table', 'rtable rk-mt'); const th = el('thead'); const hr = el('tr');
+    ['Material', 'Today', 'Next 12 months', 'Where it comes from', 'Next dated change', 'What to do'].forEach((t) => hr.appendChild(el('th', null, t))); th.appendChild(hr); tbl.appendChild(th);
     const tb = el('tbody');
-    mats.forEach((m) => {
-      const r = m[RISK.h]; const tr = el('tr', m.id === RISK.sel ? 'sel' : null); tr.tabIndex = 0;
-      const n = el('td', 'rname'); n.append(el('b', null, m.short), el('span', null, m.group));
-      const p = el('td'); p.append(riskChip(r.price), riskDelta(r.price));
-      const s = el('td'); s.append(riskChip(r.supply), riskDelta(r.supply));
-      tr.append(n, p, s, el('td', 'rwhy', riskWhy(m, r)));
-      const pick = () => { RISK.sel = m.id; renderRisk(); $('#risk-detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-      tr.addEventListener('click', pick); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-      tb.appendChild(tr);
+    R.materials.forEach((m) => {
+      const k = RK_SCEN[m.id]; const m12 = k && B && B[k] && B[k].m12; const now = k && X ? X.now[k] : m.now && m.now.value;
+      const isCell = /^cell/.test(m.id); const f = (v) => (isCell ? fmtUsd1(v) : fmtUsd0(v));
+      const tr = el('tr', m.id === RISK.sel && RISK.open ? 'sel' : null); tr.tabIndex = 0;
+      const n = el('td', 'rname'); n.append(el('b', null, m.name.replace(/ carbonate$/, '')), el('span', null, m.group)); tr.appendChild(n);
+      const t = el('td', 'rk-now'); t.append(el('b', null, now != null ? f(now) + m.unit : '—')); tr.appendChild(t);
+      // 12-month range from the base scenario
+      const r = el('td', 'rk-rng'); let p90 = null;
+      if (m12 && now) {
+        const pc = (v) => { const p = (v / now - 1) * 100; return (p >= 0 ? '+' : '−') + Math.abs(p).toFixed(0) + '%'; };
+        p90 = (m12.p90 / now - 1) * 100;
+        const bar = el('div', 'rk-bar'); const lo = Math.min(m12.p10 / now - 1, -0.6), sc = (v) => `${Math.max(0, Math.min(100, ((v / now - 1) + 0.6) / 1.2 * 100))}%`;
+        const fill = el('i', 'rk-fill'); fill.style.left = sc(m12.p10); fill.style.width = `calc(${sc(m12.p90)} - ${sc(m12.p10)})`; bar.appendChild(fill);
+        const z = el('i', 'rk-zero'); z.style.left = sc(now); bar.appendChild(z); const md = el('i', 'rk-mid'); md.style.left = sc(m12.p50); bar.appendChild(md);
+        r.append(el('span', 'rk-r1', `${pc(m12.p10)} to ${pc(m12.p90)}`), bar, el('span', 'rk-r2', `middle ${pc(m12.p50)} · ${f(m12.p10)}–${f(m12.p90)}`)); void lo;
+      } else r.append(el('span', 'rk-r2', 'No public price series, so no range. Supply is the risk to watch.'));
+      tr.appendChild(r);
+      // concentration, stated as a fact
+      const c = ((m.h3 && m.h3.supply && m.h3.supply.drivers) || []).find((d) => d.key === 'concentration');
+      const cc = el('td', 'rk-conc'); if (c) { cc.append(document.createTextNode(String(c.detail).split(' (')[0].split(';')[0] + '. ')); if (c.url) cc.appendChild(link('Source', c.url)); } tr.appendChild(cc);
+      // next dated change touching this material
+      const e = evs.find((x) => (x.risk || []).some((t2) => t2.m === m.id) || (x.cost && x.cost.on.includes(m.id)));
+      const ec = el('td', 'rk-next'); if (e) { const d = rkDays(e.date); ec.append(el('b', null, e.precision === 'month' ? d3.utcFormat('%b %Y')(parse(e.date)) : `${d3.utcFormat('%-d %b')(parse(e.date))} · in ${d} day${d === 1 ? '' : 's'}`), el('span', null, e.short || e.what)); } else ec.append(el('span', 'muted', 'None in the next 90 days')); tr.appendChild(ec);
+      // what to do: simple, stated rules
+      const conc = c ? c.score : 0; const soon = e && rkDays(e.date) <= 45; let act, txt;
+      if (soon && e.cost && e.cost.on.includes(m.id)) { act = 'act'; txt = `Agree with suppliers how the change is priced before ${d3.utcFormat('%-d %b')(parse(e.date))}; check what is already on order.`; }
+      else if (soon && (e.risk || []).some((t2) => t2.m === m.id && t2.k === 'supply') && conc >= 8) { act = 'act'; txt = `Ask suppliers about export licences and lead times before ${d3.utcFormat('%-d %b')(parse(e.date))}; know the fallback source.`; }
+      else if ((p90 != null && p90 >= 25) || e) { act = 'watch'; txt = p90 != null && p90 >= 25 ? `1 in 10 chance of ${Math.round(p90)}%+ higher within a year: watch weekly, avoid long fixed-price deals.` : 'A dated change is coming: watch the news on it.'; }
+      else { act = 'steady'; txt = 'No dated change coming and a narrow range: buy as usual.'; }
+      const ac = el('td', 'rk-act'); ac.append(el('span', 'rk-pill ' + act, act === 'act' ? 'Act now' : act === 'watch' ? 'Watch' : 'Steady'), el('span', null, txt)); tr.appendChild(ac);
+      const pick = () => { RISK.sel = m.id; RISK.open = true; renderRisk(); const d = $('#risk-detail'); if (d) d.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); };
+      tr.addEventListener('click', (ev) => { if (ev.target.closest('a')) return; pick(); }); tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+      tr.title = 'Show the evidence for ' + m.short; tb.appendChild(tr);
     });
-    tbl.appendChild(tb);
-    const lg = $('#risk-legend'); lg.replaceChildren();
-    [['Low', '0 – 3.9'], ['Elevated', '4 – 6.4'], ['High', '6.5 – 10']].forEach(([l, r]) => { const s = el('span', 'lv-' + l.toLowerCase()); s.append(el('i'), document.createTextNode(`${l} ${r}`)); lg.appendChild(s); });
-    lg.appendChild(el('span', 'note', '▲▼ change since a week ago'));
-    drawRiskMap(map, mats);
-    renderRiskDetail(det, mats.find((m) => m.id === RISK.sel), R);
-    renderRiskIndia($('#risk-india'), R.india || {});
-    renderRiskMethod($('#risk-method'), R);
-    loadOutlook();
+    tbl.appendChild(tb); const w = el('div', 'table-wrap'); w.appendChild(tbl); box.appendChild(w);
+    box.appendChild(el('p', 'rk-note', `Ranges: base scenario of the three-year outlook below, December 2027 against today, 8 in 10 simulated outcomes, middle marked. "What to do" follows three stated rules: act when a dated change on that material is within 45 days (a cost change, or a supply change where one country makes 80%+); watch when one outcome in ten is 25%+ dearer, or a dated change is within 90 days; otherwise steady. General buying practice, not a recommendation. Click a row for the evidence.`));
+  }
+  function renderRisk() {
+    const R = D.risk; const det = $('#risk-detail');
+    if (!R || !R.materials) { const b = $('#rk-mats'); if (b) fail(b, 'Risk data is not available yet'); if (det) det.replaceChildren(); renderRiskTop(); return; }
+    const mats = R.materials;
+    if (!RISK.sel || !mats.some((m) => m.id === RISK.sel)) RISK.sel = mats[0].id;
+    RISK.h = 'h3';
     renderRiskTop();
+    ensureScen(() => { if (S.tab === 'risk') rkMaterials(); });
+    if (det) { det.hidden = !RISK.open; det.replaceChildren(); if (RISK.open) { const bar = el('div', 'rk-evh'); const x = el('button', 'btn link', 'Hide the evidence \u2191'); x.type = 'button'; x.addEventListener('click', () => { RISK.open = false; renderRisk(); $('#rk-mats').scrollIntoView({ block: 'start' }); }); bar.append(el('span', null, 'Evidence behind the row you picked: the inputs, their sources and how they have moved.'), x); det.appendChild(bar); const inner = el('div'); det.appendChild(inner); renderRiskDetail(inner, mats.find((m) => m.id === RISK.sel), R); } }
+    loadOutlook();
   }
 
   // ---------- 2-3 year outlook (data/scenarios.json, written nightly by scripts/scenarios.py) ----------
@@ -3750,10 +3763,10 @@
     stocks: { icon: 'trend', color: '--l2', eyebrow: 'Stocks', title: 'Battery makers on the stock market',
       say: () => 'End-of-day share prices of the big Chinese, Hong Kong and Korean cell makers, in US$, with how far each has moved over a day, a week, a month and a year.',
       key: () => { const rs = ((D.stocks || {}).rows || []).filter((r) => r.chg_1d != null); if (!rs.length) return null; const t = d3.greatest(rs, (r) => Math.abs(r.chg_1d)); return { label: `Biggest move today: ${t.name} (${t.market === 'Hong Kong' && t.pair ? 'Hong Kong' : t.market})`, value: (t.chg_1d > 0 ? '+' : '') + t.chg_1d.toFixed(1) + '%', unit: '', move: `Closed ${shortDay(parse(t.date))}` }; } },
-    risk: { icon: 'shield', color: '--l1', eyebrow: 'Risk', title: 'Where the risk sits',
-      say: () => 'Price and supply risk for battery materials and cells, scored 0\u201310 from a buyer\u2019s point of view every morning, plus a three-year outlook.',
+    risk: { icon: 'shield', color: '--l1', eyebrow: 'Risk', title: 'What could change cost or supply',
+      say: () => 'Dated rule changes that touch battery costs or supply, what a pack\u2019s cost could do over the next year, and each material\u2019s outlook, from public sources every morning.',
       extra: () => { const a = el('a', 'ol-jump', 'See the next three years \u2193'); a.href = '#risk'; a.id = 'ol-jump'; return a; },
-      key: () => { const ms = (D.risk || {}).materials || []; let best = null; ms.forEach((m) => ['price', 'supply'].forEach((ax) => { const r = (m.h3 || {})[ax]; if (r && r.score != null && (!best || r.score > best.s)) best = { s: r.score, m, ax, lvl: r.level }; })); if (!best) return null; return { label: 'Highest risk, next 3 months', value: best.s.toFixed(1), unit: '/10', move: `${best.m.short} ${best.ax} risk \u00b7 ${best.lvl}`, dir: 'up' }; } },
+      key: () => { const ev = ((Array.isArray(D.events) ? D.events : (D.events || {}).events) || []).filter((x) => (x.risk || x.cost) && rkDays(x.date) >= 0).sort((a, b) => d3.ascending(a.date, b.date))[0]; if (!ev) return null; const d = rkDays(ev.date); return { label: 'Next dated change', value: String(d), unit: d === 1 ? ' day' : ' days', move: ev.short || ev.what, dir: 'up' }; } },
     storage: { icon: 'grid', color: '--l5', eyebrow: 'Bidding desk · India tenders', title: 'India\u2019s battery storage tenders',
       say: () => 'What state utilities pay for grid batteries, tender by tender, and what Indian storage projects cost to build.',
       key: () => { const t = stTenders(); const l = t[t.length - 1]; if (!l) return null; return { label: 'Latest tender, lowest bid', value: `\u20b9${l.low}`, unit: ' lakh/MW-month', move: `${l.agency}, ${d3.utcFormat('%-d %b %Y')(parse(l.date))}` }; } },
@@ -4552,7 +4565,7 @@
         const b = el('button', 'chp-rcard'); b.type = 'button';
         b.append(el('b', null, m.short));
         const r1 = el('span', 'rr'); r1.append(el('span', 'l', 'Price'), riskChip(m.h3.price)); const r2 = el('span', 'rr'); r2.append(el('span', 'l', 'Supply'), riskChip(m.h3.supply));
-        b.append(r1, r2); b.addEventListener('click', () => { RISK.sel = m.id; go('risk'); }); g.appendChild(b);
+        b.append(r1, r2); b.addEventListener('click', () => { RISK.sel = m.id; RISK.open = true; go('risk'); }); g.appendChild(b);
       });
       s.appendChild(g);
     }

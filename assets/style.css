@@ -2112,3 +2112,29 @@ button.sc-row { cursor: pointer; } button.sc-row:hover { background: var(--soft)
 .rk-note { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 6px 0 0; }
 .rk-up, .rk-exp { margin-bottom: 14px; }
 @media (max-width: 640px) { .rk-ev { grid-template-columns: 1fr; gap: 4px; } .rk-when { flex-direction: row; gap: 8px; align-items: baseline; } .rk-when b { font-size: 17px; } }
+/* Risk: material by material */
+.rk-mt td { vertical-align: top; padding-top: 14px; padding-bottom: 14px; }
+.rk-mt tbody tr { cursor: pointer; } .rk-mt tbody tr:hover { background: var(--soft); } .rk-mt tbody tr.sel { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.rk-mt .rname b { display: block; font-size: 14px; } .rk-mt .rname span { font-size: 12px; color: var(--muted); }
+.rk-now b { font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap; }
+.rk-rng { min-width: 11rem; }
+.rk-r1 { display: block; font-weight: 700; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.rk-r2 { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.rk-bar { position: relative; height: 8px; border-radius: 999px; background: var(--soft); margin: 6px 0 2px; }
+.rk-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.rk-zero { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--muted); }
+.rk-mid { position: absolute; top: -2px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--panel); border: 2.5px solid var(--accent); }
+.rk-conc { font-size: 13px; line-height: 1.45; max-width: 16rem; } .rk-conc a { color: var(--muted); font-size: 12px; }
+.rk-next { font-size: 13px; max-width: 14rem; } .rk-next b { display: block; font-size: 12.5px; } .rk-next span { display: block; line-height: 1.4; } .rk-next .muted { color: var(--muted); }
+.rk-act { font-size: 13px; line-height: 1.45; max-width: 18rem; } .rk-act > span:last-child { display: block; margin-top: 4px; }
+.rk-pill { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+.rk-pill.act { background: color-mix(in srgb, var(--bad) 14%, var(--panel)); color: var(--bad); }
+.rk-pill.watch { background: color-mix(in srgb, var(--amber) 16%, var(--panel)); color: var(--warn); }
+.rk-pill.steady { background: color-mix(in srgb, var(--ok) 14%, var(--panel)); color: var(--ok); }
+.rk-mats-p { margin-bottom: 14px; }
+.rk-evh { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .rk-mt thead { display: none; } .rk-mt, .rk-mt tbody, .rk-mt tr, .rk-mt td { display: block; width: 100%; }
+  .rk-mt tr { padding: 10px 0; border-bottom: 1px solid var(--line); } .rk-mt td { padding: 4px 0 !important; border: 0 !important; max-width: none; }
+  .rk-mt .rname { display: flex; align-items: baseline; gap: 8px; } .rk-mt .rname b { display: inline; font-size: 15px; }
+}

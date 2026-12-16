@@ -242,20 +242,6 @@
   </section>
 
   <section class="page" id="page-risk" data-page="risk" hidden>
-    <div class="panel risk-head">
-      <div class="rh-top">
-        <div>
-          <h2 class="rh-title">Risk Navigator</h2>
-          <p class="sub" id="risk-sub">Price and supply risk for what we buy, scored 0–10 from a buyer's point of view. Rescored every morning.</p>
-        </div>
-        <div class="seg" id="risk-h" role="group" aria-label="Time horizon"></div>
-      </div>
-      <ol class="rflow" aria-label="How to use it">
-        <li><span class="n">1</span><span><b>Awareness</b> Where the risk sits today</span></li>
-        <li><span class="n">2</span><span><b>Investigation</b> What is driving each score</span></li>
-        <li><span class="n">3</span><span><b>Action</b> Typical responses at that level</span></li>
-      </ol>
-    </div>
     <div class="rk-pack seg" id="rk-pack" role="group" aria-label="Reference pack"></div>
     <div class="panel rk-up" style="--sec:var(--amber)">
       <div class="panel-head"><h2>Coming up: what could change cost or supply</h2><span class="sub" id="rk-up-sub"></span></div>
@@ -267,19 +253,11 @@
       <div class="chart" id="rk-exp"></div>
       <p class="rk-note" id="rk-exp-note"></p>
     </div>
-    <div class="risk-grid">
-      <div class="panel" style="--sec:var(--accent)">
-        <div class="panel-head"><h2>Risk map</h2><span class="sub">Click a material to see why</span></div>
-        <div id="risk-map" class="chart risk-map"></div>
-        <p class="sub" id="risk-map-note"></p>
-      </div>
-      <div class="panel" style="--sec:var(--accent)">
-        <div class="panel-head"><h2>Scores</h2><span class="sub" id="risk-asof"></span></div>
-        <div class="table-wrap"><table class="rtable" id="risk-table"></table></div>
-        <div class="rlegend" id="risk-legend"></div>
-      </div>
+    <div class="panel rk-mats-p" style="--sec:var(--accent)">
+      <div class="panel-head"><h2>Material by material</h2><span class="sub">Today, the next 12 months, and what to do</span></div>
+      <div id="rk-mats"></div>
     </div>
-    <div class="panel risk-detail" id="risk-detail"></div>
+    <div class="panel risk-detail" id="risk-detail" hidden></div>
     <section class="panel outlook" id="outlook" aria-labelledby="ol-title">
       <div class="panel-head"><h2 id="ol-title">The next three years</h2><span class="sub" id="ol-asof"></span></div>
       <p class="sub ol-lead">Possible prices to late 2029 under four scenarios, from a model run every night on real price history and published forecasts. These are ranges, not predictions: the method, its track record and every source are at the bottom.</p>

@@ -91,6 +91,13 @@
   "url": "https://infolink-group.com/spot-price-energy-storage"
  },
  {
+  "m": "cell_ess",
+  "date": "2026-12-16",
+  "v": 44.9,
+  "source": "InfoLink weekly",
+  "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261216"
+ },
+ {
   "m": "cell_ev",
   "date": "2026-10-22",
   "v": 54.2,
@@ -318,6 +325,13 @@
   "m": "lithium",
   "date": "2026-12-16",
   "v": 13319,
+  "source": "Guangzhou futures close, at the ECB rate",
+  "url": "https://finance.sina.com.cn/futures/quotes/LC0.shtml"
+ },
+ {
+  "m": "lithium",
+  "date": "2026-12-17",
+  "v": 13548,
   "source": "Guangzhou futures close, at the ECB rate",
   "url": "https://finance.sina.com.cn/futures/quotes/LC0.shtml"
  }

@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-17",
- "generated": "2026-12-16T22:37:38+00:00",
+ "generated": "2026-12-17T03:19:24+00:00",
  "horizons": {
   "h3": {
    "label": "Next 3 months",
@@ -2749,23 +2749,23 @@
    },
    "h3": {
     "price": {
-     "score": 1.9,
+     "score": 2.0,
      "level": "Low",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 1.0,
-       "detail": "1 month −13.0% · 3 months −20.8% (rising prices push the score up)",
+       "score": 1.2,
+       "detail": "1 month −12.0% · 3 months −19.9% (rising prices push the score up)",
        "key": "momentum",
        "weight": 50,
        "prev": 1.8,
        "prev_detail": "1 month −12.3% · 3 months −13.8% (rising prices push the score up)",
-       "moved": -0.4
+       "moved": -0.3
       },
       {
        "label": "How much the price swings",
        "score": 3.0,
-       "detail": "About 21% a year, from 125 price moves in the last 6 months",
+       "detail": "About 22% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 33,
        "prev": 2.9,
@@ -2832,7 +2832,7 @@
       }
      ],
      "prev_date": "2026-12-10",
-     "change": -0.5
+     "change": -0.4
     },
     "supply": {
      "score": 1.6,
@@ -2873,27 +2873,27 @@
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 126
+    "obs180": 127
    },
    "h12": {
     "price": {
-     "score": 2.2,
+     "score": 2.3,
      "level": "Low",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 1.0,
-       "detail": "1 month −13.0% · 3 months −20.8% (rising prices push the score up)",
+       "score": 1.2,
+       "detail": "1 month −12.0% · 3 months −19.9% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
        "prev": 1.8,
        "prev_detail": "1 month −12.3% · 3 months −13.8% (rising prices push the score up)",
-       "moved": -0.26
+       "moved": -0.2
       },
       {
        "label": "How much the price swings",
        "score": 3.0,
-       "detail": "About 21% a year, from 125 price moves in the last 6 months",
+       "detail": "About 22% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 50,
        "prev": 2.9,
@@ -2960,7 +2960,7 @@
       }
      ],
      "prev_date": "2026-12-10",
-     "change": -0.4
+     "change": -0.3
     },
     "supply": {
      "score": 1.4,
@@ -3001,7 +3001,7 @@
      "change": 0.0
     },
     "confidence": "Medium",
-    "obs180": 126
+    "obs180": 127
    },
    "trend": [
     [
@@ -3131,7 +3131,7 @@
     ],
     [
      "2026-12-17",
-     1.9,
+     2.0,
      1.6
     ]
    ]
@@ -3154,28 +3154,28 @@
    },
    "h3": {
     "price": {
-     "score": 3.4,
-     "level": "Low",
+     "score": 4.0,
+     "level": "Elevated",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 2.0,
-       "detail": "1 month −9.5% · 3 months −15.7% (rising prices push the score up)",
+       "score": 3.2,
+       "detail": "1 month −4.4% · 3 months −11.0% (rising prices push the score up)",
        "key": "momentum",
        "weight": 50,
        "prev": 4.1,
        "prev_detail": "1 month −1.8% · 3 months −5.9% (rising prices push the score up)",
-       "moved": -1.05
+       "moved": -0.45
       },
       {
        "label": "How much the price swings",
-       "score": 5.8,
-       "detail": "About 37% a year, from 125 price moves in the last 6 months",
+       "score": 6.0,
+       "detail": "About 38% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 33,
        "prev": 4.9,
        "prev_detail": "About 32% a year, from 127 price moves in the last 6 months",
-       "moved": 0.3
+       "moved": 0.36
       },
       {
        "label": "Rupee against the US$",
@@ -3237,7 +3237,7 @@
       }
      ],
      "prev_date": "2026-12-10",
-     "change": -0.8
+     "change": -0.2
     },
     "supply": {
      "score": 2.4,
@@ -3278,32 +3278,32 @@
      "change": 0.0
     },
     "confidence": "Low",
-    "obs180": 126
+    "obs180": 127
    },
    "h12": {
     "price": {
-     "score": 4.0,
+     "score": 4.5,
      "level": "Elevated",
      "drivers": [
       {
        "label": "Recent price trend",
-       "score": 2.0,
-       "detail": "1 month −9.5% · 3 months −15.7% (rising prices push the score up)",
+       "score": 3.2,
+       "detail": "1 month −4.4% · 3 months −11.0% (rising prices push the score up)",
        "key": "momentum",
        "weight": 33,
        "prev": 4.1,
        "prev_detail": "1 month −1.8% · 3 months −5.9% (rising prices push the score up)",
-       "moved": -0.69
+       "moved": -0.3
       },
       {
        "label": "How much the price swings",
-       "score": 5.8,
-       "detail": "About 37% a year, from 125 price moves in the last 6 months",
+       "score": 6.0,
+       "detail": "About 38% a year, from 126 price moves in the last 6 months",
        "key": "volatility",
        "weight": 50,
        "prev": 4.9,
        "prev_detail": "About 32% a year, from 127 price moves in the last 6 months",
-       "moved": 0.45
+       "moved": 0.55
       },
       {
        "label": "Rupee against the US$",
@@ -3365,7 +3365,7 @@
       }
      ],
      "prev_date": "2026-12-10",
-     "change": -0.3
+     "change": 0.2
     },
     "supply": {
      "score": 2.5,
@@ -3406,7 +3406,7 @@
      "change": 0.0
     },
     "confidence": "Low",
-    "obs180": 126
+    "obs180": 127
    },
    "trend": [
     [
@@ -3536,7 +3536,7 @@
     ],
     [
      "2026-12-17",
-     3.4,
+     4.0,
      2.4
     ]
    ]
@@ -3578,7 +3578,7 @@
    "material": "copper",
    "name": "Copper",
    "from": "2018-01-02",
-   "to": "2026-12-15",
+   "to": "2026-12-16",
    "samples": 213,
    "step_days": 14,
    "cut_low": 4.1,
@@ -3609,7 +3609,7 @@
    "material": "aluminium",
    "name": "Aluminium",
    "from": "2018-01-02",
-   "to": "2026-12-15",
+   "to": "2026-12-16",
    "samples": 213,
    "step_days": 14,
    "cut_low": 4.1,

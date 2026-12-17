@@ -1,5 +1,82 @@
 [
  {
+  "id": "n349",
+  "date": "2026-12-03",
+  "day": "3 Dec",
+  "headline": "China's passenger NEV retail sales fall 10% year on year to 1.189 million in November (CPCA preliminary), the 11th straight yearly drop but up 7% on October; NEV share of retail hits a record 70.2%",
+  "seg": "EVs",
+  "so": "China's EV retail is still shrinking year on year: weaker home demand for EV cells keeps pressure on cell and lithium prices.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": -1
+   },
+   {
+    "k": "cost",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "EV market",
+  "effect": "China EV sales down",
+  "direction": "down",
+  "source": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/03/china-nov-2026-nev-retail-preliminary-cpca/",
+  "sources": "CnEVPost",
+  "added": "2026-12-06",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "n339",
+  "date": "2026-12-03",
+  "day": "3 Dec",
+  "headline": "Lithium carbonate rebounds: SMM's battery-grade spot rises 4.7% in a week to about $13,190/t on 3 Dec and Guangzhou's most-traded contract gains 5.1% to about $13,210/t, on short covering and steady output",
+  "seg": "Batteries",
+  "so": "Lithium bounces off its yearly low; a short-covering rally, not yet a turn in storage-cell prices, which still eased this week.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Lithium & materials",
+  "effect": "Lithium rebound",
+  "direction": "up",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/5LULQHWQ2WE7VNYHPHO7QPEEPVM56GEHDTWBE4I-lithium-carbonate-prices-surge-47-weekly-driven-by-short-covering-and-stable-production",
+  "sources": "SMM",
+  "added": "2026-12-04",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "n337",
+  "date": "2026-12-03",
+  "day": "3 Dec",
+  "headline": "CATL signs to supply a 95 MW / 895 MWh nine-hour battery project in Campania, Italy, for ZE Energy (operation planned for 2028), and Hyperstrong ships 860 MWh of storage to two Romanian solar parks",
+  "seg": "BESS",
+  "so": "Chinese suppliers win long-duration European storage, including a rare nine-hour design, keeping export demand for storage cells strong.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Energy storage",
+  "effect": "Export orders",
+  "direction": "up",
+  "source": "EnergyTrend",
+  "url": "https://www.energytrend.com/news/20261203-52674.html",
+  "sources": "EnergyTrend",
+  "added": "2026-12-04",
+  "archived": "2026-12-18"
+ },
+ {
   "id": "n350",
   "date": "2026-12-02",
   "day": "2 Dec",
@@ -513,6 +590,29 @@
   "archived": "2026-12-04"
  },
  {
+  "date": "2026-11-17",
+  "day": "17 Nov",
+  "headline": "Atria Mobility runs megawatt charging for intercity e-buses on the 600 km Bengaluru–Hyderabad route: two stations with a 1.5 MW and a 360 kW charger each fill a 13.5 m bus in about 15 minutes; Fresh Bus's sleepers there carry 420 kWh packs, and about 20 sites are planned within two years",
+  "seg": "CVs",
+  "so": "Megawatt charging in about 15 minutes makes 400 kWh-plus intercity e-buses practical on long routes without oversized packs.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "MW bus charging",
+  "direction": "up",
+  "source": "EMobility+",
+  "url": "https://emobilityplus.com/2026/11/17/atria-mobility-commissions-worlds-first-megawatt-scale-ev-charging-corridor-for-600-km-intercity-bus-travel/",
+  "sources": "EMobility+",
+  "id": "n244",
+  "added": "2026-11-20",
+  "archived": "2026-12-18"
+ },
+ {
   "id": "n242",
   "date": "2026-11-17",
   "day": "17 Nov",
@@ -534,6 +634,62 @@
   "sources": "electrive",
   "added": "2026-11-18",
   "archived": "2026-12-02"
+ },
+ {
+  "id": "n241",
+  "date": "2026-11-17",
+  "day": "17 Nov",
+  "headline": "Meghalaya's power regulator requires net-metered distributed renewable systems above 10 kW to use a hybrid inverter and carry battery storage of at least 20% of the system's daily generation",
+  "seg": "BESS",
+  "so": "A state rule putting batteries into every mid-size rooftop system: small but steady new demand for behind-the-meter storage.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "policy",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Regulation & trade",
+  "effect": "Storage mandate",
+  "direction": "up",
+  "source": "Mercom India",
+  "url": "https://www.mercomindia.com/daily-news-wrap-up-guvnl-names-winner-of-1-gw-4-gwh-battery-storage-auction",
+  "sources": "Mercom India",
+  "added": "2026-11-18",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "n240",
+  "date": "2026-11-17",
+  "day": "17 Nov",
+  "headline": "Havells shows its first battery storage range at REI Expo 2026, built with Norway's Pixii: modular PowerShaper and PowerNode systems from 3 kW to 125 kW for homes, businesses and industry, a utility-scale MegaNode to follow, a 10-year warranty and plans to make batteries locally",
+  "seg": "BESS",
+  "so": "A large Indian electrical brand enters commercial and industrial storage: more competition and wider dealer reach for small BESS in India.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "New BESS entrant",
+  "direction": "flat",
+  "source": "IndexBox",
+  "url": "https://www.indexbox.io/blog/havells-india-unveils-battery-energy-storage-systems-at-rei-expo-2026/",
+  "sources": "IndexBox · pv magazine India",
+  "source2": "pv magazine India",
+  "url2": "https://www.pv-magazine-india.com/2026/11/17/havells-unveils-battery-energy-storage-systems/",
+  "added": "2026-11-18",
+  "archived": "2026-12-18"
  },
  {
   "id": "n237",

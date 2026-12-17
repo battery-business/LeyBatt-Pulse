@@ -345,7 +345,17 @@
   "kind": "Rule change",
   "source": "CnEVPost",
   "url": "https://cnevpost.com/2026/10/12/china-cuts-nev-export-tax-rebates/",
-  "cost": {"on": ["cell_ev", "cell_ess"], "pct_lo": 0, "pct_hi": 6, "basis": "The last 6% of China's battery export VAT rebate is removed on 1 Jan 2027 (Ministry of Finance notice, 9 Jan 2026). How much reaches buyers depends on whether exporters pass it on: Chinese makers were reported to be renegotiating export contracts, while Caixin expects a limited effect on battery prices.", "url": "https://english.henan.gov.cn/2026/01-10/3308135.html", "url2": "https://en.jiemian.com/article/14014040.html"},
+  "cost": {
+   "on": [
+    "cell_ev",
+    "cell_ess"
+   ],
+   "pct_lo": 0,
+   "pct_hi": 6,
+   "basis": "The last 6% of China's battery export VAT rebate is removed on 1 Jan 2027 (Ministry of Finance notice, 9 Jan 2026). How much reaches buyers depends on whether exporters pass it on: Chinese makers were reported to be renegotiating export contracts, while Caixin expects a limited effect on battery prices.",
+   "url": "https://english.henan.gov.cn/2026/01-10/3308135.html",
+   "url2": "https://en.jiemian.com/article/14014040.html"
+  },
   "short": "China ends 6% battery export VAT rebate",
   "risk": [
    {
@@ -724,5 +734,16 @@
   "url": "https://www.energy-storage.news/australia-trims-cheaper-home-batteries-program-by-au3-2-billion-in-myefo/",
   "short": "Australia home battery subsidy cut starts",
   "weight": 1
+ },
+ {
+  "date": "2026-12-31",
+  "what": "APSRTC's revised deadline to finish charging works at its PM e-Bus Sewa depots and induct the 750 sanctioned e-buses; the corporation is expected to miss it, with 10 of 12 depots unfinished",
+  "kind": "India tender",
+  "source": "The Times of India",
+  "url": "https://timesofindia.indiatimes.com/city/vijayawada/apsrtc-to-miss-yet-another-deadline-for-induction-of-750-electric-buses/articleshow/136828403.cms",
+  "short": "APSRTC 750 e-bus depot deadline",
+  "weight": 2,
+  "seg": "CVs",
+  "so": "A likely slip past this date pushes 700 PM e-Bus Sewa buses and their packs into 2027."
  }
 ]

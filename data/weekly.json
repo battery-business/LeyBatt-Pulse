@@ -322,5 +322,21 @@
   "url": "https://infolink-group.com/spot-price-energy-storage",
   "source2": "InfoLink weekly article",
   "url2": "https://infolink-group.com/energy-article/ess-spot-price-20261209"
+ },
+ {
+  "date": "2026-12-16",
+  "lithium_usd_t": 12990,
+  "cell314": 44.9,
+  "cell314_lo": 41.6,
+  "cell314_hi": 48.2,
+  "cell100": 49.5,
+  "cell280": 44.9,
+  "dc_2h": 63.4,
+  "ac_1h": 110.9,
+  "ac_2h": 76.6,
+  "ac_4h": 70.0,
+  "note": "Lithium spot edges up 0.6%; 100 Ah cells down 1.3% on inventory pressure while 280 Ah and 314 Ah cells and all system prices are unchanged vs 9 Dec",
+  "source": "InfoLink weekly",
+  "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261216"
  }
 ]

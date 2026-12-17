@@ -734,5 +734,29 @@
   "source": "SMM cobalt-lithium morning meeting summary",
   "url": "https://news.metal.com/newscontent/NU2OT6UCTRERRDZYMWDWI7TY3TBPTQ5VSZX3XXI-smm-cobalt-lithium-morning-meeting-summary-lithium-prices-rebound-cobalt-prices-pull-back-nickel-salts-remain-weak-downstream-demand-continues-to-diverge",
   "note": "SMM battery-grade spot rebounded to about $13,020 on 14 Dec, +1.9% vs 11 Dec, as producers held back sales after weekly output fell 4.4% and inventory fell for a tenth week"
+ },
+ {
+  "date": "2026-12-16",
+  "series": "Spot",
+  "usd_t": 12990,
+  "source": "InfoLink weekly",
+  "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261216",
+  "note": "InfoLink battery-grade lithium carbonate spot average, up 0.6% on the week"
+ },
+ {
+  "date": "2026-12-17",
+  "series": "Futures",
+  "usd_t": 13540,
+  "source": "SMM weekly analysis (GFEX most-traded contract, after rollover)",
+  "url": "https://news.metal.com/newscontent/JK43OD3T5E63KSUAURUDAFLZFDCJ2FBBAG2C4PQ-lithium-carbonate-prices-rebound-58-exceed-90000-yuan-supply-declines-destocking-continues",
+  "note": "Most-traded contract settled up 5.5% vs the 11 Dec close as output fell and stocks were drawn down"
+ },
+ {
+  "date": "2026-12-17",
+  "series": "Spot",
+  "usd_t": 13520,
+  "source": "SMM weekly analysis",
+  "url": "https://news.metal.com/newscontent/JK43OD3T5E63KSUAURUDAFLZFDCJ2FBBAG2C4PQ-lithium-carbonate-prices-rebound-58-exceed-90000-yuan-supply-declines-destocking-continues",
+  "note": "SMM battery-grade spot average up 5.8% vs 11 Dec as China output fell 3.8% on the week and inventory dropped 2.4%"
  }
 ]

@@ -1857,32 +1857,6 @@
   "added": "2026-12-05"
  },
  {
-  "id": "n349",
-  "date": "2026-12-03",
-  "day": "3 Dec",
-  "headline": "China's passenger NEV retail sales fall 10% year on year to 1.189 million in November (CPCA preliminary), the 11th straight yearly drop but up 7% on October; NEV share of retail hits a record 70.2%",
-  "seg": "EVs",
-  "so": "China's EV retail is still shrinking year on year: weaker home demand for EV cells keeps pressure on cell and lithium prices.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": -1
-   },
-   {
-    "k": "cost",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "EV market",
-  "effect": "China EV sales down",
-  "direction": "down",
-  "source": "CnEVPost",
-  "url": "https://cnevpost.com/2026/12/03/china-nov-2026-nev-retail-preliminary-cpca/",
-  "sources": "CnEVPost",
-  "added": "2026-12-06"
- },
- {
   "id": "n342",
   "date": "2026-12-03",
   "day": "3 Dec",
@@ -1935,32 +1909,6 @@
   "added": "2026-12-04"
  },
  {
-  "id": "n337",
-  "date": "2026-12-03",
-  "day": "3 Dec",
-  "headline": "CATL signs to supply a 95 MW / 895 MWh nine-hour battery project in Campania, Italy, for ZE Energy (operation planned for 2028), and Hyperstrong ships 860 MWh of storage to two Romanian solar parks",
-  "seg": "BESS",
-  "so": "Chinese suppliers win long-duration European storage, including a rare nine-hour design, keeping export demand for storage cells strong.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 1,
-  "category": "Energy storage",
-  "effect": "Export orders",
-  "direction": "up",
-  "source": "EnergyTrend",
-  "url": "https://www.energytrend.com/news/20261203-52674.html",
-  "sources": "EnergyTrend",
-  "added": "2026-12-04"
- },
- {
   "id": "n338",
   "date": "2026-12-03",
   "day": "3 Dec",
@@ -1988,28 +1936,6 @@
   "source": "Caixin Global",
   "url": "https://www.caixinglobal.com/2026-12-03/in-depth-chinas-battery-expansion-boom-tests-beijings-push-to-curb-overcapacity-102511337.html",
   "sources": "Caixin Global",
-  "added": "2026-12-04"
- },
- {
-  "id": "n339",
-  "date": "2026-12-03",
-  "day": "3 Dec",
-  "headline": "Lithium carbonate rebounds: SMM's battery-grade spot rises 4.7% in a week to about $13,190/t on 3 Dec and Guangzhou's most-traded contract gains 5.1% to about $13,210/t, on short covering and steady output",
-  "seg": "Batteries",
-  "so": "Lithium bounces off its yearly low; a short-covering rally, not yet a turn in storage-cell prices, which still eased this week.",
-  "impact": [
-   {
-    "k": "cost",
-    "s": -1
-   }
-  ],
-  "weight": 1,
-  "category": "Lithium & materials",
-  "effect": "Lithium rebound",
-  "direction": "up",
-  "source": "SMM",
-  "url": "https://news.metal.com/newscontent/5LULQHWQ2WE7VNYHPHO7QPEEPVM56GEHDTWBE4I-lithium-carbonate-prices-surge-47-weekly-driven-by-short-covering-and-stable-production",
-  "sources": "SMM",
   "added": "2026-12-04"
  },
  {
@@ -3808,82 +3734,6 @@
   "added": "2026-11-20"
  },
  {
-  "date": "2026-11-17",
-  "day": "17 Nov",
-  "headline": "Atria Mobility runs megawatt charging for intercity e-buses on the 600 km Bengaluru–Hyderabad route: two stations with a 1.5 MW and a 360 kW charger each fill a 13.5 m bus in about 15 minutes; Fresh Bus's sleepers there carry 420 kWh packs, and about 20 sites are planned within two years",
-  "seg": "CVs",
-  "so": "Megawatt charging in about 15 minutes makes 400 kWh-plus intercity e-buses practical on long routes without oversized packs.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "E-buses & e-trucks",
-  "effect": "MW bus charging",
-  "direction": "up",
-  "source": "EMobility+",
-  "url": "https://emobilityplus.com/2026/11/17/atria-mobility-commissions-worlds-first-megawatt-scale-ev-charging-corridor-for-600-km-intercity-bus-travel/",
-  "sources": "EMobility+",
-  "id": "n244",
-  "added": "2026-11-20"
- },
- {
-  "id": "n240",
-  "date": "2026-11-17",
-  "day": "17 Nov",
-  "headline": "Havells shows its first battery storage range at REI Expo 2026, built with Norway's Pixii: modular PowerShaper and PowerNode systems from 3 kW to 125 kW for homes, businesses and industry, a utility-scale MegaNode to follow, a 10-year warranty and plans to make batteries locally",
-  "seg": "BESS",
-  "so": "A large Indian electrical brand enters commercial and industrial storage: more competition and wider dealer reach for small BESS in India.",
-  "impact": [
-   {
-    "k": "competition",
-    "s": -1
-   },
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "India BESS",
-  "effect": "New BESS entrant",
-  "direction": "flat",
-  "source": "IndexBox",
-  "url": "https://www.indexbox.io/blog/havells-india-unveils-battery-energy-storage-systems-at-rei-expo-2026/",
-  "sources": "IndexBox · pv magazine India",
-  "source2": "pv magazine India",
-  "url2": "https://www.pv-magazine-india.com/2026/11/17/havells-unveils-battery-energy-storage-systems/",
-  "added": "2026-11-18"
- },
- {
-  "id": "n241",
-  "date": "2026-11-17",
-  "day": "17 Nov",
-  "headline": "Meghalaya's power regulator requires net-metered distributed renewable systems above 10 kW to use a hybrid inverter and carry battery storage of at least 20% of the system's daily generation",
-  "seg": "BESS",
-  "so": "A state rule putting batteries into every mid-size rooftop system: small but steady new demand for behind-the-meter storage.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "policy",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "Regulation & trade",
-  "effect": "Storage mandate",
-  "direction": "up",
-  "source": "Mercom India",
-  "url": "https://www.mercomindia.com/daily-news-wrap-up-guvnl-names-winner-of-1-gw-4-gwh-battery-storage-auction",
-  "sources": "Mercom India",
-  "added": "2026-11-18"
- },
- {
   "id": "n176",
   "date": "2026-11-06",
   "day": "6 Nov",
@@ -4543,5 +4393,217 @@
   "url": "https://www.ess-news.com/2026/12/15/africa-to-add-over-1-5-gw-of-batteries-in-2026/",
   "sources": "ESS News",
   "added": "2026-12-17"
+ },
+ {
+  "id": "n433",
+  "date": "2026-12-16",
+  "day": "16 Dec",
+  "headline": "Chennai's MTC opens bids for 1,000 twelve-metre AC electric buses on 12-year gross-cost contracts: Pune's Traveltime Mobility is lowest at ₹67.50/km, below the ₹80.86/km MTC pays on its current AC e-bus contracts; Sai Green, Ferrgra, OHM Global (Ashok Leyland) and PMI follow",
+  "seg": "CVs",
+  "so": "A 1,000-bus city tender settling about 17% below existing AC e-bus rates shows how hard per-km prices are being squeezed in Indian e-bus contracts.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": -1
+   },
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "E-bus price pressure",
+  "direction": "down",
+  "source": "DT Next",
+  "url": "https://www.dtnext.in/news/chennai/lesser-than-existing-contract-rate-mtc-1000-ac-e-buses-tender-traveltime-lowest-bidder-quotes-rs-6750km",
+  "sources": "DT Next",
+  "alert": true,
+  "alert_reason": "1,000 e-bus tender L1",
+  "short": "Chennai 1,000 AC e-bus tender: lowest bid ₹67.50/km, below current rates",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "n434",
+  "date": "2026-12-16",
+  "day": "16 Dec",
+  "headline": "India weighs raising import duty on electric trucks to 40% from 10% after SIAM asked for parity with diesel trucks, Mint reports; SANY sold 932 medium and heavy e-trucks in India in 2026 against Montra's 516 and Tata Motors' 134, and PM E-DRIVE has registered only 379 e-trucks",
+  "seg": "CVs",
+  "so": "A 40% duty would shield Indian e-truck makers from cheaper Chinese imports but could raise e-truck prices while volumes are still tiny.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": -1
+   },
+   {
+    "k": "competition",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "Regulation & trade",
+  "effect": "Possible duty rise",
+  "direction": "up",
+  "source": "Mint",
+  "url": "https://www.livemint.com/industry/centre-weighs-40-import-duty-on-electric-trucks-as-chinese-rivals-gain-ground-11797324568437.html",
+  "sources": "Mint",
+  "alert": true,
+  "alert_reason": "E-truck import duty review",
+  "short": "India weighs 40% import duty on electric trucks, up from 10%",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "n435",
+  "date": "2026-12-16",
+  "day": "16 Dec",
+  "headline": "ICCT: global zero-emission truck and bus sales rose 48% to over 290,000 in H1 2026, 99.6% battery-electric; China sold 253,197, India's ZE share was 1.5%, and India's PMI (959) and JBM (810) were among the top 10 ZE bus makers",
+  "seg": "CVs",
+  "so": "Battery-electric is winning heavy vehicles almost everywhere, and two Indian bus makers now rank among the world's ten largest zero-emission bus sellers.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "CV battery demand",
+  "direction": "up",
+  "source": "ICCT",
+  "url": "https://theicct.org/publication/global-ev-market-monitor-trucks-buses-h12026/",
+  "sources": "ICCT",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "n436",
+  "date": "2026-12-17",
+  "day": "17 Dec",
+  "headline": "Andhra Pradesh's APSRTC is set to miss its 31 Dec deadline for the 750 PM e-Bus Sewa electric buses: charging works are done at only 2 of 12 depots and 50 buses run so far, in Visakhapatnam",
+  "seg": "CVs",
+  "so": "Depot charging, not bus supply, is holding back PM e-Bus Sewa deliveries, pushing e-bus deliveries and pack demand into 2027.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "E-buses & e-trucks",
+  "effect": "E-bus delivery delay",
+  "direction": "down",
+  "source": "The Times of India",
+  "url": "https://timesofindia.indiatimes.com/city/vijayawada/apsrtc-to-miss-yet-another-deadline-for-induction-of-750-electric-buses/articleshow/136828403.cms",
+  "sources": "The Times of India",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "n437",
+  "date": "2026-12-17",
+  "day": "17 Dec",
+  "headline": "Lithium carbonate rebounds: SMM's battery-grade spot rises 5.8% in the week to about $13,520/t on 17 Dec and the Guangzhou most-traded contract settles 5.5% higher, as China's weekly output falls 3.8% and stocks drop 2.4%",
+  "seg": "Batteries",
+  "so": "Lithium is back above its early-December range, adding a little cost support under cell prices after weeks of declines.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Lithium & materials",
+  "effect": "Lithium up",
+  "direction": "up",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/JK43OD3T5E63KSUAURUDAFLZFDCJ2FBBAG2C4PQ-lithium-carbonate-prices-rebound-58-exceed-90000-yuan-supply-declines-destocking-continues",
+  "sources": "SMM",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "n438",
+  "date": "2026-12-16",
+  "day": "16 Dec",
+  "headline": "CATL signs to supply Tener liquid-cooled storage systems for the 313 MW / about 1.64 GWh La Alegría solar-plus-storage project of Copenhagen Infrastructure Partners, Mexico's first GWh-scale storage order",
+  "seg": "BESS",
+  "so": "Another GWh-scale overseas order shows storage demand outside China keeps growing even as China's own prices stay weak.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Energy storage",
+  "effect": "Storage demand",
+  "direction": "up",
+  "source": "CnEVPost",
+  "url": "https://cnevpost.com/2026/12/16/catl-wins-energy-storage-order-mexico/",
+  "sources": "CnEVPost",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "n439",
+  "date": "2026-12-16",
+  "day": "16 Dec",
+  "headline": "China's NEA opens consultation on draft Management Specifications for New Energy Storage Projects, revising rules on construction standards, operating safety and grid connection, InfoLink reports",
+  "seg": "BESS",
+  "so": "Tighter project rules in China put more weight on safety and reliability in storage procurement, not only the lowest price.",
+  "impact": [
+   {
+    "k": "policy",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Regulation & trade",
+  "effect": "Storage rules tighten",
+  "direction": "flat",
+  "source": "InfoLink",
+  "url": "https://www.infolink-group.com/energy-article/ess-spot-price-20261216",
+  "sources": "InfoLink",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "n440",
+  "date": "2026-12-17",
+  "day": "17 Dec",
+  "headline": "CATL publishes seven solid-state battery patent applications on cathode–electrolyte contact, a built-in reference electrode for cell monitoring and fibre-reinforced sulfide electrolyte membranes; it is still at 20 Ah test cells, aiming for small-scale output in 2027",
+  "seg": "Batteries",
+  "so": "Solid-state cells remain years from volume use, so LFP stays the cell choice for vehicle and storage packs in the near term.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "R&D & new products",
+  "effect": "Solid-state R&D",
+  "direction": "flat",
+  "source": "electrive",
+  "url": "https://www.electrive.com/2026/12/17/catl-advances-solid-state-battery-development-with-seven-patent-applications/",
+  "sources": "electrive",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "n441",
+  "date": "2026-12-16",
+  "day": "16 Dec",
+  "headline": "Changan's NEVO Q06 is the first production car with NXP's 'software-free' battery pack: battery management software runs in the vehicle's domain controller while the pack keeps NXP BMA7318 cell-monitoring and BMA6002 gateway chips",
+  "seg": "Batteries",
+  "so": "Moving BMS software out of the pack could let one software stack serve several pack designs, changing what pack suppliers deliver.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "Packs & BMS",
+  "effect": "New BMS architecture",
+  "direction": "flat",
+  "source": "Gasgoo",
+  "url": "https://autonews.gasgoo.com/articles/news/changan-nxp-move-battery-management-software-out-of-battery-pack-2133124303637643265",
+  "sources": "Gasgoo",
+  "added": "2026-12-18"
  }
 ]

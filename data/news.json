@@ -1685,30 +1685,6 @@
   "added": "2026-12-07"
  },
  {
-  "id": "n352",
-  "date": "2026-12-04",
-  "day": "4 Dec",
-  "headline": "Brazil holds its first battery storage capacity auctions: about 2.2 GW contracted in the 2 Dec local-content round (15-year contracts from 2028, at least four hours of storage), with a second round open to imported equipment on 4 Dec; WEG and Moura are expanding local battery plants",
-  "seg": "BESS",
-  "so": "A new four-hour storage market opens in Brazil with contracts from 2028: more global demand for storage cells and containers.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 1,
-  "category": "Energy storage",
-  "effect": "New storage market",
-  "direction": "up",
-  "source": "Bloomberg via Energy Connects",
-  "url": "https://www.energyconnects.com/news/utilities/2026/december/brazil-s-battery-push-won-t-solve-its-excess-renewables-problem/",
-  "source2": "S&P Global",
-  "url2": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/120326-brazil-contracts-22-gw-in-battery-storage-in-auction-to-curb-renewable-curtailment",
-  "sources": "Bloomberg via Energy Connects · S&P Global",
-  "added": "2026-12-07"
- },
- {
   "id": "n348",
   "date": "2026-12-04",
   "day": "4 Dec",
@@ -3631,109 +3607,6 @@
   "added": "2026-11-20"
  },
  {
-  "date": "2026-11-18",
-  "day": "18 Nov",
-  "headline": "Adani Cement flags off its first heavy electric trucks at its Sanghi plant in Gujarat to haul clinker and cement, the start of a planned 410-truck fleet it says will save about 11 million litres of diesel a year (truck maker and battery size not given)",
-  "seg": "CVs",
-  "so": "A 410-truck electric fleet plan from one cement maker: heavy e-truck demand in India is moving from pilots to fleet-scale orders.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "E-buses & e-trucks",
-  "effect": "410 e-trucks planned",
-  "direction": "up",
-  "source": "India Blooms",
-  "url": "https://indiablooms.com/finance/adani-cement-goes-electric-410-heavy-duty-ev-trucks-to-replace-diesel-guzzlers/details",
-  "sources": "India Blooms · IANS",
-  "source2": "IANS via Social News XYZ",
-  "url2": "https://www.socialnews.xyz/2026/11/18/adani-cement-deploys-heavy-duty-electric-trucks-at-gujarats-sanghi-plant/",
-  "id": "n243",
-  "added": "2026-11-20"
- },
- {
-  "date": "2026-11-18",
-  "day": "18 Nov",
-  "headline": "POWERGRID tenders 100 MW / 400 MWh build-own-operate battery storage packages at Rayalaseema and NP Kunta in Andhra Pradesh, part of the state's 1,250 MW / 5,000 MWh four-hour programme; bids for the five Rayalaseema packages are due 20 Nov and for NP Kunta (AP BESS 06) on 23 Nov",
-  "seg": "BESS",
-  "so": "Andhra Pradesh's 5 GWh four-hour storage programme reaches bidding: more Indian demand for storage containers and cells in 2027-28.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   }
-  ],
-  "weight": 3,
-  "category": "India BESS",
-  "effect": "5 GWh tendered",
-  "direction": "up",
-  "source": "Power Peak Digest",
-  "url": "https://powerpeakdigest.com/powergrid-tenders-rayalaseema-bess-project/",
-  "sources": "Power Peak Digest · SolarQuarter",
-  "source2": "SolarQuarter",
-  "url2": "https://solarquarter.com/2026/11/18/powergrid-invites-bids-for-100-mw-400-mwh-battery-energy-storage-project-in-andhra-pradesh/",
-  "alert": true,
-  "alert_reason": "5 GWh Andhra tender",
-  "short": "POWERGRID tenders Andhra storage packages in a 5 GWh programme",
-  "id": "n246",
-  "added": "2026-11-20"
- },
- {
-  "date": "2026-11-18",
-  "day": "18 Nov",
-  "headline": "SECI opens a rolling empanelment of battery-storage makers, suppliers and integrators in four tiers by project size (up to 100 MWh to 600–1,000 MWh); empanelled firms then bid project by project in reverse auctions, with applications opened monthly for a year",
-  "seg": "BESS",
-  "so": "SECI moves to a standing list of storage suppliers: faster, repeated reverse auctions that should keep storage system prices under pressure.",
-  "impact": [
-   {
-    "k": "demand",
-    "s": 1
-   },
-   {
-    "k": "competition",
-    "s": -1
-   }
-  ],
-  "weight": 2,
-  "category": "India BESS",
-  "effect": "Supplier empanelment",
-  "direction": "down",
-  "source": "SolarQuarter",
-  "url": "https://solarquarter.com/2026/11/18/seci-launches-rolling-empanelment-tender-for-grid-scale-bess-suppliers-across-india/",
-  "sources": "SolarQuarter",
-  "id": "n247",
-  "added": "2026-11-20"
- },
- {
-  "date": "2026-11-18",
-  "day": "18 Nov",
-  "headline": "Ola Electric says its own cells could cost about 20% less than bought-in 2170 cells at scale, but only 10–15% less at 85% yield and no saving at 70%; NMC yields are in the mid-70s%, and in-house LFP cells should go into its vehicles by March 2027",
-  "seg": "Batteries",
-  "so": "India's first ACC PLI cell maker still runs below break-even yields: Indian-made cells stay costlier than imports until yields pass about 85%.",
-  "impact": [
-   {
-    "k": "cost",
-    "s": 0
-   },
-   {
-    "k": "supply",
-    "s": 1
-   }
-  ],
-  "weight": 2,
-  "category": "Indian cell & pack makers",
-  "effect": "Yield ramp",
-  "direction": "flat",
-  "source": "Business Today",
-  "url": "https://www.businesstoday.in/auto/story/ola-electric-expects-20-cost-advantage-from-in-house-battery-cells-bhavish-aggarwal-568232-2026-11-18",
-  "sources": "Business Today",
-  "id": "n250",
-  "added": "2026-11-20"
- },
- {
   "id": "n176",
   "date": "2026-11-06",
   "day": "6 Nov",
@@ -4605,5 +4478,183 @@
   "url": "https://autonews.gasgoo.com/articles/news/changan-nxp-move-battery-management-software-out-of-battery-pack-2133124303637643265",
   "sources": "Gasgoo",
   "added": "2026-12-18"
+ },
+ {
+  "id": "n442",
+  "date": "2026-12-18",
+  "day": "18 Dec",
+  "headline": "Lithium carbonate extends its rebound: SMM's battery-grade spot averages about $13,710/t on 18 Dec (+1.4% vs 17 Dec), while Guangzhou's most-traded LC2705 spikes intraday and closes about $13,660 (+0.7%)",
+  "seg": "Batteries",
+  "so": "Lithium is now about 7% above its 11 Dec level, which takes away room for further storage and EV cell price cuts in January.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": -1
+   }
+  ],
+  "weight": 1,
+  "category": "Lithium & materials",
+  "effect": "Lithium up",
+  "direction": "up",
+  "source": "SMM",
+  "url": "https://news.metal.com/newscontent/7CLNOK2NPZWRKVKFPSED7QZV7Z2JJVIG5UZQIWY-smm-lithium-carbonate-daily-review-on-december-18-the-average-spot-price-of-lithium-carbonate-rose-by-1250-yuanmt-while-the-most-traded-futures-contract-shot-up-and-then-pulled-back-closing-higher-with-increased-open-interest",
+  "sources": "SMM",
+  "added": "2026-12-19"
+ },
+ {
+  "id": "n443",
+  "date": "2026-12-18",
+  "day": "18 Dec",
+  "headline": "CATL sues the US Defense Department in a Washington federal court to get off the Section 1260H 'Chinese military company' list, saying the label is arbitrary and has cost it US partners; from 2027 the Pentagon may not buy CATL products even through third parties",
+  "seg": "Batteries",
+  "so": "A legal fight over the world's largest cell maker's American status: American pack and storage buyers still face uncertainty over CATL-based supply.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": -1
+   },
+   {
+    "k": "policy",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "Cell makers & competitors",
+  "effect": "US market access",
+  "direction": "flat",
+  "source": "CarNewsChina",
+  "url": "https://carnewschina.com/2026/12/18/worlds-largest-battery-maker-catl-sues-the-pentagon-over-chinese-military-company-label",
+  "sources": "CarNewsChina",
+  "added": "2026-12-19"
+ },
+ {
+  "id": "n444",
+  "date": "2026-12-18",
+  "day": "18 Dec",
+  "headline": "Benchmark: 368 GWh of grid-scale battery storage will be completed worldwide in 2026 (+34%), China's share falls below half for the first time since 2021, and storage takes 59% of new lithium-ion cell output; sodium-ion only 3 GWh this year, 59 GWh by 2030",
+  "seg": "BESS",
+  "so": "Storage now takes most new cell output, so storage demand, not EVs, increasingly sets LFP cell prices and capacity plans.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "cost",
+    "s": 0
+   }
+  ],
+  "weight": 2,
+  "category": "Energy storage",
+  "effect": "Storage demand up",
+  "direction": "up",
+  "source": "Energy-Storage.News",
+  "url": "https://www.energy-storage.news/gigawatt-hour-scale-projects-and-growth-outside-of-china-defined-2026-in-battery-storage-benchmark-says/",
+  "sources": "Energy-Storage.News",
+  "risk": [
+   {
+    "m": "cell_ess",
+    "k": "price",
+    "s": 1
+   }
+  ],
+  "added": "2026-12-19"
+ },
+ {
+  "id": "n445",
+  "date": "2026-12-18",
+  "day": "18 Dec",
+  "headline": "US safety regulator NHTSA lists a recall of 2026–2027 Thomas Built Saf-T-Liner C2 Jouley electric school buses (Daimler Truck North America) because an inverter can fail and cut drive power; owners to be told once a repair is ready",
+  "seg": "CVs",
+  "short": "Thomas Built recalls Jouley e-school buses over inverter faults",
+  "so": "A drivetrain fault, not a battery one, but it shows uptime risk is now a key test in electric bus buying decisions.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Bus recall",
+  "direction": "flat",
+  "source": "GCN",
+  "url": "https://gcn.com/electric-school-buses-inverter-recall-nhtsa/24078",
+  "sources": "GCN",
+  "added": "2026-12-19"
+ },
+ {
+  "id": "n446",
+  "date": "2026-12-15",
+  "day": "15 Dec",
+  "headline": "Japan's EV Motors Japan, which supplied 190 electric buses to Osaka Metro for Expo 2025, stopped operating on 7 Dec with debts of about 5.7 billion Japanese yen; Osaka Metro booked about $41.5 million of losses on the buses",
+  "seg": "CVs",
+  "so": "A small e-bus maker's collapse leaves an operator with orphaned buses: supplier strength and after-sales backing matter in e-bus tenders.",
+  "impact": [
+   {
+    "k": "competition",
+    "s": 1
+   },
+   {
+    "k": "demand",
+    "s": 0
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "Maker failure",
+  "direction": "flat",
+  "source": "Custer Consulting (citing DIGITIMES)",
+  "url": "https://custerconsulting.com/world-electric-trucks-and-buses-moved-into-fleets-in-december-2026-as-a-windrose-e700-logged-332-749-kilometers-in-272-days-and-bayer-took-23-mercedes-benz-ecitaro-buses-for-ulm/",
+  "sources": "Custer Consulting · DIGITIMES",
+  "added": "2026-12-19"
+ },
+ {
+  "id": "n447",
+  "date": "2026-12-15",
+  "day": "15 Dec",
+  "headline": "German operator Bayer takes 23 Mercedes-Benz eCitaro electric buses for routes it runs for Ulm's utility from January 2027; 20 are articulated buses with seven battery packs each",
+  "seg": "CVs",
+  "so": "Articulated city e-buses now carry seven packs each, a sign of how much battery a high-capacity bus needs for a full day.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "E-buses & e-trucks",
+  "effect": "E-bus order",
+  "direction": "up",
+  "source": "Custer Consulting (citing Automotive World)",
+  "url": "https://custerconsulting.com/world-electric-trucks-and-buses-moved-into-fleets-in-december-2026-as-a-windrose-e700-logged-332-749-kilometers-in-272-days-and-bayer-took-23-mercedes-benz-ecitaro-buses-for-ulm/",
+  "sources": "Custer Consulting · Automotive World",
+  "added": "2026-12-19"
+ },
+ {
+  "id": "n448",
+  "date": "2026-12-17",
+  "day": "17 Dec",
+  "headline": "Sudeep Pharma's Sudeep Advanced Materials signs a ₹1,200 crore MoU with Gujarat for a battery materials plant at Dahej planned at 200,000 tonnes a year in phases; the 25,000-tonne first phase is being built, with output due by June 2027 (material not named)",
+  "seg": "Batteries",
+  "so": "Another Indian battery-chemicals plant aims to cut reliance on China for cell materials, though the product is not yet disclosed.",
+  "impact": [
+   {
+    "k": "supply",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "Indian cell & pack makers",
+  "effect": "New materials plant",
+  "direction": "flat",
+  "source": "The Battery Magazine",
+  "url": "https://www.thebatterymagazine.com/sudeep-pharma-1200-crore-battery-materials-plant-gujarat/",
+  "sources": "The Battery Magazine",
+  "added": "2026-12-19"
  }
 ]

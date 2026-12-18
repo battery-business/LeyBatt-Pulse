@@ -745,5 +745,15 @@
   "weight": 2,
   "seg": "CVs",
   "so": "A likely slip past this date pushes 700 PM e-Bus Sewa buses and their packs into 2027."
+ },
+ {
+  "date": "2027-06-01",
+  "precision": "month",
+  "what": "Sudeep Advanced Materials' first 25,000-tonne phase of its Dahej (Gujarat) battery materials plant is due to start production",
+  "kind": "Supply",
+  "source": "The Battery Magazine",
+  "url": "https://www.thebatterymagazine.com/sudeep-pharma-1200-crore-battery-materials-plant-gujarat/",
+  "short": "Sudeep Dahej battery materials plant starts",
+  "weight": 1
  }
 ]

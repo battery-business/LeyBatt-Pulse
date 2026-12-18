@@ -1,5 +1,30 @@
 [
  {
+  "id": "n352",
+  "date": "2026-12-04",
+  "day": "4 Dec",
+  "headline": "Brazil holds its first battery storage capacity auctions: about 2.2 GW contracted in the 2 Dec local-content round (15-year contracts from 2028, at least four hours of storage), with a second round open to imported equipment on 4 Dec; WEG and Moura are expanding local battery plants",
+  "seg": "BESS",
+  "so": "A new four-hour storage market opens in Brazil with contracts from 2028: more global demand for storage cells and containers.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 1,
+  "category": "Energy storage",
+  "effect": "New storage market",
+  "direction": "up",
+  "source": "Bloomberg via Energy Connects",
+  "url": "https://www.energyconnects.com/news/utilities/2026/december/brazil-s-battery-push-won-t-solve-its-excess-renewables-problem/",
+  "source2": "S&P Global",
+  "url2": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/120326-brazil-contracts-22-gw-in-battery-storage-in-auction-to-curb-renewable-curtailment",
+  "sources": "Bloomberg via Energy Connects · S&P Global",
+  "added": "2026-12-07",
+  "archived": "2026-12-19"
+ },
+ {
   "id": "n349",
   "date": "2026-12-03",
   "day": "3 Dec",
@@ -588,6 +613,113 @@
   "sources": "electrive",
   "added": "2026-11-22",
   "archived": "2026-12-04"
+ },
+ {
+  "date": "2026-11-18",
+  "day": "18 Nov",
+  "headline": "Ola Electric says its own cells could cost about 20% less than bought-in 2170 cells at scale, but only 10–15% less at 85% yield and no saving at 70%; NMC yields are in the mid-70s%, and in-house LFP cells should go into its vehicles by March 2027",
+  "seg": "Batteries",
+  "so": "India's first ACC PLI cell maker still runs below break-even yields: Indian-made cells stay costlier than imports until yields pass about 85%.",
+  "impact": [
+   {
+    "k": "cost",
+    "s": 0
+   },
+   {
+    "k": "supply",
+    "s": 1
+   }
+  ],
+  "weight": 2,
+  "category": "Indian cell & pack makers",
+  "effect": "Yield ramp",
+  "direction": "flat",
+  "source": "Business Today",
+  "url": "https://www.businesstoday.in/auto/story/ola-electric-expects-20-cost-advantage-from-in-house-battery-cells-bhavish-aggarwal-568232-2026-11-18",
+  "sources": "Business Today",
+  "id": "n250",
+  "added": "2026-11-20",
+  "archived": "2026-12-19"
+ },
+ {
+  "date": "2026-11-18",
+  "day": "18 Nov",
+  "headline": "SECI opens a rolling empanelment of battery-storage makers, suppliers and integrators in four tiers by project size (up to 100 MWh to 600–1,000 MWh); empanelled firms then bid project by project in reverse auctions, with applications opened monthly for a year",
+  "seg": "BESS",
+  "so": "SECI moves to a standing list of storage suppliers: faster, repeated reverse auctions that should keep storage system prices under pressure.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   },
+   {
+    "k": "competition",
+    "s": -1
+   }
+  ],
+  "weight": 2,
+  "category": "India BESS",
+  "effect": "Supplier empanelment",
+  "direction": "down",
+  "source": "SolarQuarter",
+  "url": "https://solarquarter.com/2026/11/18/seci-launches-rolling-empanelment-tender-for-grid-scale-bess-suppliers-across-india/",
+  "sources": "SolarQuarter",
+  "id": "n247",
+  "added": "2026-11-20",
+  "archived": "2026-12-19"
+ },
+ {
+  "date": "2026-11-18",
+  "day": "18 Nov",
+  "headline": "POWERGRID tenders 100 MW / 400 MWh build-own-operate battery storage packages at Rayalaseema and NP Kunta in Andhra Pradesh, part of the state's 1,250 MW / 5,000 MWh four-hour programme; bids for the five Rayalaseema packages are due 20 Nov and for NP Kunta (AP BESS 06) on 23 Nov",
+  "seg": "BESS",
+  "so": "Andhra Pradesh's 5 GWh four-hour storage programme reaches bidding: more Indian demand for storage containers and cells in 2027-28.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "India BESS",
+  "effect": "5 GWh tendered",
+  "direction": "up",
+  "source": "Power Peak Digest",
+  "url": "https://powerpeakdigest.com/powergrid-tenders-rayalaseema-bess-project/",
+  "sources": "Power Peak Digest · SolarQuarter",
+  "source2": "SolarQuarter",
+  "url2": "https://solarquarter.com/2026/11/18/powergrid-invites-bids-for-100-mw-400-mwh-battery-energy-storage-project-in-andhra-pradesh/",
+  "alert": true,
+  "alert_reason": "5 GWh Andhra tender",
+  "short": "POWERGRID tenders Andhra storage packages in a 5 GWh programme",
+  "id": "n246",
+  "added": "2026-11-20",
+  "archived": "2026-12-19"
+ },
+ {
+  "date": "2026-11-18",
+  "day": "18 Nov",
+  "headline": "Adani Cement flags off its first heavy electric trucks at its Sanghi plant in Gujarat to haul clinker and cement, the start of a planned 410-truck fleet it says will save about 11 million litres of diesel a year (truck maker and battery size not given)",
+  "seg": "CVs",
+  "so": "A 410-truck electric fleet plan from one cement maker: heavy e-truck demand in India is moving from pilots to fleet-scale orders.",
+  "impact": [
+   {
+    "k": "demand",
+    "s": 1
+   }
+  ],
+  "weight": 3,
+  "category": "E-buses & e-trucks",
+  "effect": "410 e-trucks planned",
+  "direction": "up",
+  "source": "India Blooms",
+  "url": "https://indiablooms.com/finance/adani-cement-goes-electric-410-heavy-duty-ev-trucks-to-replace-diesel-guzzlers/details",
+  "sources": "India Blooms · IANS",
+  "source2": "IANS via Social News XYZ",
+  "url2": "https://www.socialnews.xyz/2026/11/18/adani-cement-deploys-heavy-duty-electric-trucks-at-gujarats-sanghi-plant/",
+  "id": "n243",
+  "added": "2026-11-20",
+  "archived": "2026-12-19"
  },
  {
   "date": "2026-11-17",

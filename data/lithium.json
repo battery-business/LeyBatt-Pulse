@@ -758,5 +758,21 @@
   "source": "SMM weekly analysis",
   "url": "https://news.metal.com/newscontent/JK43OD3T5E63KSUAURUDAFLZFDCJ2FBBAG2C4PQ-lithium-carbonate-prices-rebound-58-exceed-90000-yuan-supply-declines-destocking-continues",
   "note": "SMM battery-grade spot average up 5.8% vs 11 Dec as China output fell 3.8% on the week and inventory dropped 2.4%"
+ },
+ {
+  "date": "2026-12-18",
+  "series": "Futures",
+  "usd_t": 13660,
+  "source": "SMM daily review (GFEX most-traded contract LC2705)",
+  "url": "https://news.metal.com/newscontent/7CLNOK2NPZWRKVKFPSED7QZV7Z2JJVIG5UZQIWY-smm-lithium-carbonate-daily-review-on-december-18-the-average-spot-price-of-lithium-carbonate-rose-by-1250-yuanmt-while-the-most-traded-futures-contract-shot-up-and-then-pulled-back-closing-higher-with-increased-open-interest",
+  "note": "GFEX most-traded LC2705 spiked to about $14,060 intraday, then fell back to close about $13,660 on 18 Dec, +0.7% vs the 17 Dec close, with open interest up"
+ },
+ {
+  "date": "2026-12-18",
+  "series": "Spot",
+  "usd_t": 13710,
+  "source": "SMM daily review",
+  "url": "https://news.metal.com/newscontent/7CLNOK2NPZWRKVKFPSED7QZV7Z2JJVIG5UZQIWY-smm-lithium-carbonate-daily-review-on-december-18-the-average-spot-price-of-lithium-carbonate-rose-by-1250-yuanmt-while-the-most-traded-futures-contract-shot-up-and-then-pulled-back-closing-higher-with-increased-open-interest",
+  "note": "SMM battery-grade spot averaged about $13,710 on 18 Dec (range $13,520–$13,900), +1.4% vs 17 Dec, as some buyers kept restocking and producers held firm quotes"
  }
 ]
